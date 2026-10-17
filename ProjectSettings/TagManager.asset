@@ -61,5 +61,8 @@ TagManager:
   - name: Character
     uniqueID: 3472059553
     locked: 0
+  - name: Character1
+    uniqueID: 3463070491
+    locked: 0
   m_RenderingLayers:
   - Default

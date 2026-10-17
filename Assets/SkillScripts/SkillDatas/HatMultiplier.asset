@@ -16,11 +16,12 @@ MonoBehaviour:
   skillID: HatM
   skillName: Crown Hat Restoration
   description: Massively increases the cash value of washed Hats.
-  icon: {fileID: -2813404834788075698, guid: 1a900dc008e6b8c4daa11753829093cf, type: 3}
+  icon: {fileID: -5721377609531310003, guid: 5338c7cdfcb53cf43b0e256ee17b1657, type: 3}
   maxLevel: 20
   baseCost: 95
   costs: 5f00000082000000b4000000fa00000059010000db0100008a02000084030000e2040000bd06000047090000cb0c0000ad1100009c180000982100007c2e000010400000ac580000447a0000c0a80000
   effectType: 32
+  prerequisiteSkill: {fileID: 0}
   targetLaundry: {fileID: 11400000, guid: e81dc8e049e498243b63354c43ee7b21, type: 2}
   levelsValue:
   - 0.55

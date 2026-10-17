@@ -77,7 +77,7 @@ SpriteRenderer:
   m_SortingLayerID: -1468921179
   m_SortingLayer: 3
   m_SortingOrder: 555
-  m_Sprite: {fileID: -8394303408161278247, guid: 133c942461724224cb779245bc1e6e59, type: 3}
+  m_Sprite: {fileID: 2118223333165189086, guid: 7e42df4f23322d248a53a7c57030b1a6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -102,11 +102,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   reachDistance: 0.25
   idlePoint: {fileID: 0}
+  separationRadius: 0.55
+  separationWeight: 1.8
   botRenderer: {fileID: 6303488163845627996}
   flipSpriteWithDirection: 1
-  blinkSprites:
-  - {fileID: -8394303408161278247, guid: 133c942461724224cb779245bc1e6e59, type: 3}
-  - {fileID: 5237286931994505381, guid: 133c942461724224cb779245bc1e6e59, type: 3}
-  - {fileID: -7849773629538959263, guid: 133c942461724224cb779245bc1e6e59, type: 3}
-  - {fileID: 753140259013561844, guid: 133c942461724224cb779245bc1e6e59, type: 3}
+  blinkSprites: []
   animationFps: 4

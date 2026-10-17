@@ -82,7 +82,7 @@ SpriteRenderer:
   m_SortingLayerID: -822907743
   m_SortingLayer: 6
   m_SortingOrder: 2
-  m_Sprite: {fileID: -5829057378251777325, guid: 27debf743dfbe3644937993d046786f0, type: 3}
+  m_Sprite: {fileID: -1413226041128304214, guid: dc3f216da18722b4f9eede5c430c7f14, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -132,10 +132,10 @@ MonoBehaviour:
   moveSpeed: 11.94
   spriteRenderer: {fileID: 1902988638444369715}
   walkFrames:
-  - {fileID: -5829057378251777325, guid: 27debf743dfbe3644937993d046786f0, type: 3}
-  - {fileID: 8597012245478024586, guid: 27debf743dfbe3644937993d046786f0, type: 3}
-  - {fileID: -8045297448148428063, guid: 27debf743dfbe3644937993d046786f0, type: 3}
-  - {fileID: -3749419975663675365, guid: 27debf743dfbe3644937993d046786f0, type: 3}
+  - {fileID: -1413226041128304214, guid: dc3f216da18722b4f9eede5c430c7f14, type: 3}
+  - {fileID: 4850424268024422767, guid: dc3f216da18722b4f9eede5c430c7f14, type: 3}
+  - {fileID: 6314666975925262028, guid: dc3f216da18722b4f9eede5c430c7f14, type: 3}
+  - {fileID: 4470718480319780839, guid: dc3f216da18722b4f9eede5c430c7f14, type: 3}
   animationFps: 10
   originalLookLeft: 0
 --- !u!114 &6612538895993092733
