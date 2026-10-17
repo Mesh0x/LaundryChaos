@@ -1,0 +1,351 @@
+fileFormatVersion: 2
+guid: b41dd11f8824fdf4e8da7d6499fcc5a3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8117174420880432902
+    second: "Geni\u015F aral\u0131kl\u0131 \xE7ama\u015F\u0131r makinesi sprite dizisi_0"
+  - first:
+      213: 5313403544148395103
+    second: "Geni\u015F aral\u0131kl\u0131 \xE7ama\u015F\u0131r makinesi sprite dizisi_1"
+  - first:
+      213: -5455567249935190405
+    second: "Geni\u015F aral\u0131kl\u0131 \xE7ama\u015F\u0131r makinesi sprite dizisi_2"
+  - first:
+      213: -5197987818167906460
+    second: "Geni\u015F aral\u0131kl\u0131 \xE7ama\u015F\u0131r makinesi sprite dizisi_3"
+  - first:
+      213: -3804004072825322773
+    second: "Geni\u015F aral\u0131kl\u0131 \xE7ama\u015F\u0131r makinesi sprite dizisi_4"
+  - first:
+      213: -882415811699785001
+    second: "Geni\u015F aral\u0131kl\u0131 \xE7ama\u015F\u0131r makinesi sprite dizisi_5"
+  - first:
+      213: -1561010433931382268
+    second: "Geni\u015F aral\u0131kl\u0131 \xE7ama\u015F\u0131r makinesi sprite dizisi_6"
+  - first:
+      213: -4414374684070219283
+    second: "Geni\u015F aral\u0131kl\u0131 \xE7ama\u015F\u0131r makinesi sprite dizisi_7"
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 40
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: "Geni\u015F aral\u0131kl\u0131 \xE7ama\u015F\u0131r makinesi sprite dizisi_0"
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 240
+        width: 200
+        height: 272
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af0e88feed00a5f80800000000000000
+      internalID: -8117174420880432902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Geni\u015F aral\u0131kl\u0131 \xE7ama\u015F\u0131r makinesi sprite dizisi_1"
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 240
+        width: 201
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f54444d2f500db940800000000000000
+      internalID: 5313403544148395103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Geni\u015F aral\u0131kl\u0131 \xE7ama\u015F\u0131r makinesi sprite dizisi_2"
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 241
+        width: 201
+        height: 273
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b76bb53bd7ee944b0800000000000000
+      internalID: -5455567249935190405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Geni\u015F aral\u0131kl\u0131 \xE7ama\u015F\u0131r makinesi sprite dizisi_3"
+      rect:
+        serializedVersion: 2
+        x: 837
+        y: 244
+        width: 196
+        height: 268
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46f4b479e990dd7b0800000000000000
+      internalID: -5197987818167906460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Geni\u015F aral\u0131kl\u0131 \xE7ama\u015F\u0131r makinesi sprite dizisi_4"
+      rect:
+        serializedVersion: 2
+        x: 1107
+        y: 246
+        width: 196
+        height: 266
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be28b134376753bc0800000000000000
+      internalID: -3804004072825322773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Geni\u015F aral\u0131kl\u0131 \xE7ama\u015F\u0131r makinesi sprite dizisi_5"
+      rect:
+        serializedVersion: 2
+        x: 1379
+        y: 240
+        width: 197
+        height: 276
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d242779e7701c3f0800000000000000
+      internalID: -882415811699785001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Geni\u015F aral\u0131kl\u0131 \xE7ama\u015F\u0131r makinesi sprite dizisi_6"
+      rect:
+        serializedVersion: 2
+        x: 1651
+        y: 242
+        width: 196
+        height: 274
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40277dae74d265ae0800000000000000
+      internalID: -1561010433931382268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Geni\u015F aral\u0131kl\u0131 \xE7ama\u015F\u0131r makinesi sprite dizisi_7"
+      rect:
+        serializedVersion: 2
+        x: 1886
+        y: 240
+        width: 259
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de1748afc9dfcb2c0800000000000000
+      internalID: -4414374684070219283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: f20696e1b2d7194439377294ca75860b
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      "Geni\u015F aral\u0131kl\u0131 \xE7ama\u015F\u0131r makinesi sprite dizisi_0": -8117174420880432902
+      "Geni\u015F aral\u0131kl\u0131 \xE7ama\u015F\u0131r makinesi sprite dizisi_1": 5313403544148395103
+      "Geni\u015F aral\u0131kl\u0131 \xE7ama\u015F\u0131r makinesi sprite dizisi_2": -5455567249935190405
+      "Geni\u015F aral\u0131kl\u0131 \xE7ama\u015F\u0131r makinesi sprite dizisi_3": -5197987818167906460
+      "Geni\u015F aral\u0131kl\u0131 \xE7ama\u015F\u0131r makinesi sprite dizisi_4": -3804004072825322773
+      "Geni\u015F aral\u0131kl\u0131 \xE7ama\u015F\u0131r makinesi sprite dizisi_5": -882415811699785001
+      "Geni\u015F aral\u0131kl\u0131 \xE7ama\u015F\u0131r makinesi sprite dizisi_6": -1561010433931382268
+      "Geni\u015F aral\u0131kl\u0131 \xE7ama\u015F\u0131r makinesi sprite dizisi_7": -4414374684070219283
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

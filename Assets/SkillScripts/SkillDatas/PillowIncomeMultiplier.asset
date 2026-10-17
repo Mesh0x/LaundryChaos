@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d76c53aeba9c1d74db867bb150b67c70, type: 3}
+  m_Name: PillowIncomeMultiplier
+  m_EditorClassIdentifier: 
+  freeUnlockInEditor: 0
+  skillID: PillowMP
+  skillName: Velvet Pillow Fluffing
+  description: Massively increases the cash value of washed Pillows.
+  icon: {fileID: 2210061233522986453, guid: 5338c7cdfcb53cf43b0e256ee17b1657, type: 3}
+  maxLevel: 20
+  baseCost: 125
+  costs: 7d000000af000000f00000004f010000d10100008a02000084030000e2040000d6060000790900002f0d0000431200006419000028230000383100005c440000ec5e0000a483000034b70000e8fd0000
+  effectType: 34
+  targetLaundry: {fileID: 11400000, guid: 9f2e6ade9401aff41813fc1058c85b9b, type: 2}
+  levelsValue:
+  - 0.55
+  - 0.99
+  - 1.5
+  - 2.07
+  - 2.68
+  - 3.33
+  - 4.02
+  - 4.73
+  - 5.47
+  - 6.24
+  - 7.03
+  - 7.84
+  - 8.68
+  - 9.53
+  - 10.4
+  - 11.29
+  - 12.19
+  - 13.11
+  - 14.05
+  - 15

@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d76c53aeba9c1d74db867bb150b67c70, type: 3}
+  m_Name: ShortIncomeMultiplier
+  m_EditorClassIdentifier: 
+  freeUnlockInEditor: 0
+  skillID: Skirt Multiplier
+  skillName: Sport Shorts Treatment
+  description: Massively increases the cash value of washed Shorts.
+  icon: {fileID: -7077052581152043054, guid: 5338c7cdfcb53cf43b0e256ee17b1657, type: 3}
+  maxLevel: 20
+  baseCost: 70
+  costs: 460000005f00000082000000af000000f000000045010000bd010000580200003903000065040000f505000002080000f00a0000d80e000050140000581b000080250000c832000024450000245e0000
+  effectType: 36
+  targetLaundry: {fileID: 11400000, guid: c239f0d3baf45b4489ead3a282cb0246, type: 2}
+  levelsValue:
+  - 0.55
+  - 0.99
+  - 1.5
+  - 2.07
+  - 2.68
+  - 3.33
+  - 4.02
+  - 4.73
+  - 5.47
+  - 6.24
+  - 7.03
+  - 7.84
+  - 8.68
+  - 9.53
+  - 10.4
+  - 11.29
+  - 12.19
+  - 13.11
+  - 14.05
+  - 15

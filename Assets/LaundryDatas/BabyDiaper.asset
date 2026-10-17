@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7581686d473899d4085e4aba9bf8f83d, type: 3}
+  m_Name: BabyDiaper
+  m_EditorClassIdentifier: 
+  laundryName: BabyDiaper
+  cashValue: 25
+  prefab: {fileID: 9125290477588905189, guid: a93e261117a1da84da72637e35781eac, type: 3}
+  randomizeColor: 1
+  isUnlocked: 0
+  unlockCost: 100
+  spawnWeight: 100

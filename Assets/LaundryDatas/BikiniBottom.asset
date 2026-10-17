@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7581686d473899d4085e4aba9bf8f83d, type: 3}
+  m_Name: BikiniBottom
+  m_EditorClassIdentifier: 
+  laundryName: BikiniBottom
+  cashValue: 50
+  prefab: {fileID: 9125290477588905189, guid: ce22c71854a6ff94d847ac13a83775d0, type: 3}
+  randomizeColor: 0
+  isUnlocked: 1
+  unlockCost: 100
+  spawnWeight: 100

@@ -1,0 +1,397 @@
+using System;
+using UnityEngine;
+
+[CreateAssetMenu(menuName = "Skill Tree/Skill")]
+public class SkillData : ScriptableObject
+{
+    [Header("Editör Test / Hile Modu")]
+    [Tooltip("Aktif edilirse bu yetenek oyun içinde 0 (Bedava) olur.")]
+    public bool freeUnlockInEditor = false;
+
+    [Header("Info")]
+    public string skillID;
+    public string skillName;
+
+    [TextArea(2, 4)]
+    public string description;
+    public Sprite icon;
+
+    [Header("Upgrade & Cost Settings")]
+    public int maxLevel = 20;
+    public int baseCost = 100;
+    public int[] costs;
+
+    public enum SkillEffectType
+    {
+        MachineSpeed            = 0,
+        BasketSpeed             = 1,
+        IncomeMultiplier        = 2, 
+        ExtraXPReward           = 3,
+        MaxGroundLimit          = 4,
+        MachineCapacity         = 5,
+        WorkerThrowSpeed        = 6,
+
+        DirectToMachine         = 7,
+        LaundryFlySpeed         = 8,
+        GroundDecayDuration     = 9,
+        CriticalCashChance      = 10,
+        InstantWashChance       = 11,
+        SecondMachine           = 12,
+        MagnetCursor            = 13,
+
+        HumanThrowSpeed         = 20,
+        TigerThrowSpeed         = 21,
+        AutoWash                = 22,
+        LaundryIncomeMultiplier = 23,
+
+        SockIncomeMultiplier      = 30, 
+        BriefIncomeMultiplier     = 35, 
+        TShirtIncomeMultiplier    = 31, 
+        ShortIncomeMultiplier     = 36, 
+        HatIncomeMultiplier       = 32, 
+        PillowIncomeMultiplier    = 34, 
+        PantIncomeMultiplier      = 33, 
+        SkirtGirlIncomeMultiplier = 37, 
+        TigerPostIncomeMultiplier = 38, 
+
+        // --- KİRLİLİK & KARGA SİSTEMİ ---
+        DirtinessMultiplier         = 40,
+        GroundDirtinessAccumulation = 41,
+        DetergentPerDirtiness       = 42,
+        CrowPoopFrequency           = 43,
+        CrowPoopPotency             = 44,
+        CrowCount                   = 45  // Sahadaki aktif karga sayısı (1 -> maxLevel)
+    }
+
+    [Header("Effect Settings")]
+    public SkillEffectType effectType;
+
+    [Header("Prerequisite / Ön Koşul Bağlantısı")]
+    [Tooltip("Bu yeteneğin açılabilmesi için önce hangi yeteneğin en az 1 seviye olması gerekir? (Boşsa şart yok)")]
+    public SkillData prerequisiteSkill;
+
+    [Header("Laundry Specific Binding (Kıyafet Şartı)")]
+    public LaundryData targetLaundry;
+
+    public float[] levelsValue;
+
+    public bool IsPrerequisiteMet()
+    {
+        if (IsLaundrySpecificSkill())
+        {
+            if (targetLaundry == null || !targetLaundry.isUnlocked) return false;
+        }
+
+        if (prerequisiteSkill != null)
+        {
+            if (SkillTreeGraphBuilder1.Instance == null) return false;
+            if (SkillTreeGraphBuilder1.Instance.GetLevel(prerequisiteSkill) <= 0) return false;
+        }
+
+        return true;
+    }
+
+    public bool IsLaundrySpecificSkill()
+    {
+        return (int)effectType >= 30 && (int)effectType <= 38;
+    }
+
+    public bool IsOneTimeSkill()
+    {
+        return effectType == SkillEffectType.DirectToMachine ||
+               effectType == SkillEffectType.SecondMachine   ||
+               effectType == SkillEffectType.AutoWash        ||
+               effectType == SkillEffectType.MagnetCursor;
+    }
+
+    public float CalculateTotalValue(int currentLevel)
+    {
+        if (currentLevel <= 0) return 0f;
+        if (!IsPrerequisiteMet()) return 0f;
+        if (IsOneTimeSkill()) return 1.0f;
+
+        if (levelsValue != null && levelsValue.Length >= currentLevel)
+        {
+            return levelsValue[currentLevel - 1];
+        }
+
+        return CalculateCurveValue(currentLevel, Mathf.Max(1, maxLevel));
+    }
+
+    private void GetEconomyParameters(out int recommendedBaseCost, out float costGrowthMultiplier)
+    {
+        switch (effectType)
+        {
+            case SkillEffectType.MaxGroundLimit:
+                recommendedBaseCost = 10; costGrowthMultiplier = 1.22f; break;
+            case SkillEffectType.GroundDecayDuration:
+                recommendedBaseCost = 15; costGrowthMultiplier = 1.24f; break;
+            case SkillEffectType.LaundryFlySpeed:
+                recommendedBaseCost = 15; costGrowthMultiplier = 1.25f; break;
+            case SkillEffectType.BasketSpeed:
+                recommendedBaseCost = 20; costGrowthMultiplier = 1.26f; break;
+            case SkillEffectType.ExtraXPReward:
+                recommendedBaseCost = 30; costGrowthMultiplier = 1.30f; break;
+
+            case SkillEffectType.MachineCapacity:
+                recommendedBaseCost = 35; costGrowthMultiplier = 1.34f; break;
+            case SkillEffectType.MachineSpeed:
+                recommendedBaseCost = 40; costGrowthMultiplier = 1.36f; break;
+            case SkillEffectType.HumanThrowSpeed:
+            case SkillEffectType.WorkerThrowSpeed:
+                recommendedBaseCost = 45; costGrowthMultiplier = 1.36f; break;
+
+            // Kirlilik ve Karga Becerileri
+            case SkillEffectType.GroundDirtinessAccumulation:
+                recommendedBaseCost = 25; costGrowthMultiplier = 1.30f; break;
+            case SkillEffectType.CrowCount:
+                // Her yeni karga ekleme maliyeti
+                recommendedBaseCost = 60; costGrowthMultiplier = 1.45f; break;
+            case SkillEffectType.CrowPoopFrequency:
+                recommendedBaseCost = 30; costGrowthMultiplier = 1.30f; break;
+            case SkillEffectType.DirtinessMultiplier:
+                recommendedBaseCost = 45; costGrowthMultiplier = 1.35f; break;
+            case SkillEffectType.CrowPoopPotency:
+                recommendedBaseCost = 50; costGrowthMultiplier = 1.35f; break;
+            case SkillEffectType.DetergentPerDirtiness:
+                recommendedBaseCost = 85; costGrowthMultiplier = 1.40f; break;
+
+            case SkillEffectType.SockIncomeMultiplier:      
+                recommendedBaseCost = 20; costGrowthMultiplier = 1.32f; break;
+            case SkillEffectType.BriefIncomeMultiplier:     
+                recommendedBaseCost = 35; costGrowthMultiplier = 1.34f; break;
+            case SkillEffectType.TShirtIncomeMultiplier:    
+                recommendedBaseCost = 50; costGrowthMultiplier = 1.35f; break;
+            case SkillEffectType.ShortIncomeMultiplier:     
+                recommendedBaseCost = 70; costGrowthMultiplier = 1.36f; break;
+            case SkillEffectType.HatIncomeMultiplier:       
+                recommendedBaseCost = 95; costGrowthMultiplier = 1.38f; break;
+            case SkillEffectType.PillowIncomeMultiplier:    
+                recommendedBaseCost = 125; costGrowthMultiplier = 1.39f; break;
+            case SkillEffectType.PantIncomeMultiplier:      
+                recommendedBaseCost = 165; costGrowthMultiplier = 1.41f; break;
+            case SkillEffectType.SkirtGirlIncomeMultiplier: 
+                recommendedBaseCost = 215; costGrowthMultiplier = 1.43f; break;
+            case SkillEffectType.TigerPostIncomeMultiplier: 
+                recommendedBaseCost = 280; costGrowthMultiplier = 1.45f; break;
+
+            case SkillEffectType.CriticalCashChance:
+                recommendedBaseCost = 80; costGrowthMultiplier = 1.42f; break;
+            case SkillEffectType.InstantWashChance:
+                recommendedBaseCost = 110; costGrowthMultiplier = 1.44f; break;
+            case SkillEffectType.IncomeMultiplier:
+            case SkillEffectType.LaundryIncomeMultiplier:
+                recommendedBaseCost = 120; costGrowthMultiplier = 1.46f; break;
+            case SkillEffectType.TigerThrowSpeed:
+                recommendedBaseCost = 150; costGrowthMultiplier = 1.44f; break;
+
+            case SkillEffectType.AutoWash:
+                recommendedBaseCost = 350; costGrowthMultiplier = 1f; break;
+            case SkillEffectType.MagnetCursor:
+                recommendedBaseCost = 800; costGrowthMultiplier = 1f; break;
+            case SkillEffectType.DirectToMachine:
+                recommendedBaseCost = 2200; costGrowthMultiplier = 1f; break;
+            case SkillEffectType.SecondMachine:
+                recommendedBaseCost = 6500; costGrowthMultiplier = 1f; break;
+
+            default:
+                recommendedBaseCost = 40; costGrowthMultiplier = 1.35f; break;
+        }
+    }
+
+    private float CalculateCurveValue(int level, int maxLvl)
+    {
+        float t = (float)level / maxLvl;
+        float curvedT = Mathf.Pow(t, 1.30f);
+
+        switch (effectType)
+        {
+            case SkillEffectType.CrowCount:
+                return level; // Kaçıncı seviyeyse doğrudan o kadar karga (Lvl 1 = 1 karga, Lvl 5 = 5 karga)
+
+            case SkillEffectType.DirtinessMultiplier:
+                return (float)Math.Round(Mathf.Lerp(0.50f, 15.0f, curvedT), 2);
+            case SkillEffectType.GroundDirtinessAccumulation:
+                return (float)Math.Round(Mathf.Lerp(2.0f, 40.0f, curvedT), 2);
+            case SkillEffectType.DetergentPerDirtiness:
+                return (float)Math.Round(Mathf.Lerp(0.20f, 5.0f, curvedT), 2);
+            case SkillEffectType.CrowPoopFrequency:
+                return (float)Math.Round(Mathf.Lerp(0.20f, 5.0f, curvedT), 2);
+            case SkillEffectType.CrowPoopPotency:
+                return (float)Math.Round(Mathf.Lerp(10f, 180f, curvedT), 1);
+
+            case SkillEffectType.MaxGroundLimit:
+                return Mathf.RoundToInt(Mathf.Lerp(15f, 1000f, curvedT));
+            case SkillEffectType.HumanThrowSpeed:
+            case SkillEffectType.WorkerThrowSpeed:
+            case SkillEffectType.TigerThrowSpeed:
+                return (float)Math.Round(Mathf.Lerp(0.30f, 19.0f, curvedT), 2);
+            case SkillEffectType.MachineCapacity:
+                return Mathf.RoundToInt(Mathf.Lerp(3f, 145f, curvedT));
+            case SkillEffectType.MachineSpeed:
+                return (float)Math.Round(Mathf.Lerp(0.25f, 15.0f, curvedT), 2);
+            case SkillEffectType.BasketSpeed:
+            case SkillEffectType.LaundryFlySpeed:
+                return (float)Math.Round(Mathf.Lerp(0.30f, 10.0f, curvedT), 2);
+            case SkillEffectType.GroundDecayDuration:
+                return (float)Math.Round(Mathf.Lerp(3.0f, 65.0f, t), 1);
+            case SkillEffectType.CriticalCashChance:
+                return (float)Math.Round(Mathf.Lerp(0.025f, 0.50f, t), 3);
+            case SkillEffectType.InstantWashChance:
+                return (float)Math.Round(Mathf.Lerp(0.015f, 0.35f, t), 3);
+            case SkillEffectType.IncomeMultiplier:
+            case SkillEffectType.ExtraXPReward:
+                return (float)Math.Round(Mathf.Lerp(0.20f, 8.0f, curvedT), 2);
+
+            case SkillEffectType.SockIncomeMultiplier:
+            case SkillEffectType.BriefIncomeMultiplier:
+            case SkillEffectType.TShirtIncomeMultiplier:
+            case SkillEffectType.ShortIncomeMultiplier:
+            case SkillEffectType.HatIncomeMultiplier:
+            case SkillEffectType.PillowIncomeMultiplier:
+            case SkillEffectType.PantIncomeMultiplier:
+            case SkillEffectType.SkirtGirlIncomeMultiplier:
+            case SkillEffectType.TigerPostIncomeMultiplier:
+            case SkillEffectType.LaundryIncomeMultiplier:
+                return (float)Math.Round(Mathf.Lerp(0.25f, 15.0f, curvedT), 2);
+
+            default:
+                return level * 0.25f;
+        }
+    }
+
+    public string GetDefaultSkillName()
+    {
+        return effectType switch
+        {
+            SkillEffectType.CrowCount                   => "Crow Flock",
+            SkillEffectType.DirtinessMultiplier         => "Stubborn Stains",
+            SkillEffectType.GroundDirtinessAccumulation => "Dust Magnet",
+            SkillEffectType.DetergentPerDirtiness       => "Foam Extractor",
+            SkillEffectType.CrowPoopFrequency           => "Aggressive Digestion",
+            SkillEffectType.CrowPoopPotency             => "Toxic Splat",
+            SkillEffectType.MachineSpeed                => "Turbo Spin Motor",
+            SkillEffectType.MachineCapacity             => "Heavy-Duty Drum",
+            SkillEffectType.BasketSpeed                 => "Swift Basket Wheels",
+            SkillEffectType.IncomeMultiplier            => "Golden Detergent",
+            SkillEffectType.ExtraXPReward               => "Mastery Training",
+            SkillEffectType.MaxGroundLimit              => "Expanded Floor Space",
+            SkillEffectType.WorkerThrowSpeed            => "Hyper Throw Training",
+            SkillEffectType.HumanThrowSpeed             => "Worker Adrenaline",
+            SkillEffectType.TigerThrowSpeed             => "Feral Tiger Instinct",
+            SkillEffectType.DirectToMachine             => "Direct Chute System",
+            SkillEffectType.LaundryFlySpeed             => "Aerodynamic Folding",
+            SkillEffectType.GroundDecayDuration         => "Stain Shield Coating",
+            SkillEffectType.CriticalCashChance          => "Lucky Pocket Change",
+            SkillEffectType.InstantWashChance           => "Flash Wash Cycle",
+            SkillEffectType.SecondMachine               => "Twin Washer Setup",
+            SkillEffectType.MagnetCursor                => "Magnetic Collector",
+            SkillEffectType.AutoWash                    => "Smart Auto-Starter",
+            SkillEffectType.LaundryIncomeMultiplier     => "Premium Fabric Care",
+            SkillEffectType.SockIncomeMultiplier        => "Luxury Sock Care",
+            SkillEffectType.BriefIncomeMultiplier       => "Silk Underwear Wash",
+            SkillEffectType.TShirtIncomeMultiplier      => "Crisp T-Shirt Press",
+            SkillEffectType.ShortIncomeMultiplier       => "Sport Shorts Treatment",
+            SkillEffectType.HatIncomeMultiplier         => "Crown Hat Restoration",
+            SkillEffectType.PillowIncomeMultiplier      => "Velvet Pillow Fluffing",
+            SkillEffectType.PantIncomeMultiplier        => "Denim Master Wash",
+            SkillEffectType.SkirtGirlIncomeMultiplier   => "Designer Skirt Care",
+            SkillEffectType.TigerPostIncomeMultiplier   => "Exotic Tiger Pelt Polish",
+            _                                           => "Laundry Upgrade"
+        };
+    }
+
+    public string GetDefaultEnglishDescription()
+    {
+        return effectType switch
+        {
+            SkillEffectType.CrowCount                   => "Attracts crows to circle over the laundromat. Each level summons another crow!",
+            SkillEffectType.DirtinessMultiplier         => "Laundry gets thrown onto the ground with much tougher stains, increasing base dirtiness.",
+            SkillEffectType.GroundDirtinessAccumulation => "Laundry gathers dust faster while sitting on the floor, piling up dirtiness over time.",
+            SkillEffectType.DetergentPerDirtiness       => "Washing machines become more efficient at extracting detergent from heavily soiled laundry.",
+            SkillEffectType.CrowPoopFrequency           => "Makes the crows poop much more frequently across the laundromat floor.",
+            SkillEffectType.CrowPoopPotency             => "Greatly increases the dirtiness amount applied to laundry hit by crow droppings.",
+            SkillEffectType.MachineSpeed                => "Drastically reduces the 8s base washing time. Turns the washer into a jet engine at max level!",
+            SkillEffectType.MachineCapacity             => "Expands the 5-item drum capacity up to a massive 150-item industrial load.",
+            SkillEffectType.BasketSpeed                 => "Increases basket movement and transfer speed across the laundromat.",
+            SkillEffectType.IncomeMultiplier            => "Multiplies total cash earned from all completed wash cycles.",
+            SkillEffectType.ExtraXPReward               => "Boosts experience points gained from collecting and washing laundry.",
+            SkillEffectType.MaxGroundLimit              => "Massively expands floor space up to 1,000 items so fast workers never get blocked!",
+            SkillEffectType.WorkerThrowSpeed            => "Makes workers throw dirty laundry much faster. Insane rapid-fire at level 20!",
+            SkillEffectType.HumanThrowSpeed             => "Boosts human worker throwing speed into an unstoppable laundry storm.",
+            SkillEffectType.TigerThrowSpeed             => "Makes tigers drop rare pelts at a frantic, high-speed pace.",
+            SkillEffectType.DirectToMachine             => "Collected laundry flies straight into available washing machines, bypassing the basket.",
+            SkillEffectType.LaundryFlySpeed             => "Increases the flying speed of collected clothes through the air.",
+            SkillEffectType.GroundDecayDuration         => "Prevents clothes on the floor from decaying and disappearing for a much longer time.",
+            SkillEffectType.CriticalCashChance          => "Grants a chance to earn double cash when collecting or washing laundry.",
+            SkillEffectType.InstantWashChance           => "Grants a chance for washing machines to finish their cycle instantly!",
+            SkillEffectType.SecondMachine               => "Unlocks an additional industrial washing machine to double your throughput.",
+            SkillEffectType.MagnetCursor                => "Pulls nearby dirty laundry toward your cursor automatically.",
+            SkillEffectType.AutoWash                    => "Automatically starts the washing cycle as soon as a machine is full.",
+            SkillEffectType.LaundryIncomeMultiplier     => "Boosts the base cash value of all clothing types.",
+            SkillEffectType.SockIncomeMultiplier        => "Massively increases the cash value of washed Socks.",
+            SkillEffectType.BriefIncomeMultiplier       => "Massively increases the cash value of washed Underwear.",
+            SkillEffectType.TShirtIncomeMultiplier      => "Massively increases the cash value of washed T-Shirts.",
+            SkillEffectType.ShortIncomeMultiplier       => "Massively increases the cash value of washed Shorts.",
+            SkillEffectType.HatIncomeMultiplier         => "Massively increases the cash value of washed Hats.",
+            SkillEffectType.PillowIncomeMultiplier      => "Massively increases the cash value of washed Pillows.",
+            SkillEffectType.PantIncomeMultiplier        => "Massively increases the cash value of washed Pants.",
+            SkillEffectType.SkirtGirlIncomeMultiplier   => "Designer Skirt Care",
+            SkillEffectType.TigerPostIncomeMultiplier   => "Skyrockets the payout of rare Tiger Pelts for ultimate endgame grind!",
+            _                                           => "Upgrades laundry operations."
+        };
+    }
+
+    [ContextMenu("1. Bu Yetenegi 20 Seviye Dengeli Uret")]
+    public void GenerateBalancedLevels()
+    {
+        GetEconomyParameters(out int recBaseCost, out float growthMult);
+        baseCost = recBaseCost;
+
+        skillName = GetDefaultSkillName();
+        description = GetDefaultEnglishDescription();
+
+        if (string.IsNullOrWhiteSpace(skillID))
+        {
+            skillID = effectType.ToString();
+        }
+
+        if (IsOneTimeSkill())
+        {
+            maxLevel = 1;
+            costs = new int[1] { baseCost };
+            levelsValue = new float[1] { 1f };
+#if UNITY_EDITOR
+            UnityEditor.EditorUtility.SetDirty(this);
+#endif
+            return;
+        }
+
+        if (costs == null || costs.Length != maxLevel) costs = new int[maxLevel];
+        if (levelsValue == null || levelsValue.Length != maxLevel) levelsValue = new float[maxLevel];
+
+        for (int i = 0; i < maxLevel; i++)
+        {
+            double rawCost = baseCost * Math.Pow(growthMult, i);
+            int roundedCost = RoundToNiceNumber((long)Math.Round(rawCost));
+            costs[i] = roundedCost;
+            levelsValue[i] = CalculateCurveValue(i + 1, maxLevel);
+        }
+
+#if UNITY_EDITOR
+        UnityEditor.EditorUtility.SetDirty(this);
+#endif
+        Debug.Log($"<color=green>[SkillData]</color> '{skillName}' ({effectType}) {maxLevel} Seviye olarak dengelendi! Lvl 1: {costs[0]} -> Max: {costs[maxLevel - 1]}");
+    }
+
+    private int RoundToNiceNumber(long val)
+    {
+        if (val > int.MaxValue) return int.MaxValue;
+        if (val < 50) return (int)val;
+        if (val < 500) return (int)(Math.Round(val / 5.0) * 5);
+        if (val < 5000) return (int)(Math.Round(val / 25.0) * 25);
+        if (val < 50000) return (int)(Math.Round(val / 100.0) * 100);
+        if (val < 500000) return (int)(Math.Round(val / 500.0) * 500);
+        return (int)(Math.Round(val / 2500.0) * 2500);
+    }
+}

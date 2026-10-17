@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d76c53aeba9c1d74db867bb150b67c70, type: 3}
+  m_Name: CrowSpeed
+  m_EditorClassIdentifier: 
+  freeUnlockInEditor: 0
+  skillID: CrowPoopFrequency
+  skillName: Aggressive Digestion
+  description: Makes the crow poop much more frequently across the laundromat floor.
+  icon: {fileID: -5310553380801653069, guid: c765adb06b3484843a81d6e76609d762, type: 3}
+  maxLevel: 20
+  baseCost: 30
+  costs: 1e000000270000003200000041000000550000006e00000091000000be000000f5000000400100009f01000026020000bc0200008403000097040000f5050000d0070000280a00002f0d000017110000
+  effectType: 43
+  prerequisiteSkill: {fileID: 11400000, guid: de64f092e34d67149b45542613cea388, type: 2}
+  targetLaundry: {fileID: 0}
+  levelsValue:
+  - 0.3
+  - 0.44
+  - 0.61
+  - 0.79
+  - 0.99
+  - 1.2
+  - 1.43
+  - 1.66
+  - 1.9
+  - 2.15
+  - 2.41
+  - 2.67
+  - 2.94
+  - 3.22
+  - 3.5
+  - 3.79
+  - 4.09
+  - 4.39
+  - 4.69
+  - 5

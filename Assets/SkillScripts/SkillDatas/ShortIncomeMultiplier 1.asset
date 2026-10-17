@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d76c53aeba9c1d74db867bb150b67c70, type: 3}
+  m_Name: ShortIncomeMultiplier 1
+  m_EditorClassIdentifier: 
+  freeUnlockInEditor: 0
+  skillID: SkirtGMP
+  skillName: Designer Skirt Care
+  description: Massively increases the cash value of washed Skirts.
+  icon: {fileID: 703354245613255847, guid: 7e1be1e95a58f184dafa67a62c91f06e, type: 3}
+  maxLevel: 20
+  baseCost: 215
+  costs: d700000031010000b80100007102000084030000fb0400003a070000410a0000a60e000018150000141e0000f82a0000543d0000e4570000647d0000b0b30000dcff0000306f0100640d020000ee0200
+  effectType: 37
+  targetLaundry: {fileID: 11400000, guid: 694affcfe1258e04896a73c48d08b342, type: 2}
+  levelsValue:
+  - 0.55
+  - 0.99
+  - 1.5
+  - 2.07
+  - 2.68
+  - 3.33
+  - 4.02
+  - 4.73
+  - 5.47
+  - 6.24
+  - 7.03
+  - 7.84
+  - 8.68
+  - 9.53
+  - 10.4
+  - 11.29
+  - 12.19
+  - 13.11
+  - 14.05
+  - 15

@@ -1,0 +1,357 @@
+fileFormatVersion: 2
+guid: 1a900dc008e6b8c4daa11753829093cf
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2813404834788075698
+    second: "8 kareli sade \xE7ama\u015F\u0131r makinesi_0"
+  - first:
+      213: 3912818673182027833
+    second: "8 kareli sade \xE7ama\u015F\u0131r makinesi_1"
+  - first:
+      213: 5732656760015812669
+    second: "8 kareli sade \xE7ama\u015F\u0131r makinesi_2"
+  - first:
+      213: -7037613630845439834
+    second: "8 kareli sade \xE7ama\u015F\u0131r makinesi_3"
+  - first:
+      213: 8530415007616078233
+    second: "8 kareli sade \xE7ama\u015F\u0131r makinesi_4"
+  - first:
+      213: 3809427692915303008
+    second: "8 kareli sade \xE7ama\u015F\u0131r makinesi_5"
+  - first:
+      213: 7509209148051190438
+    second: "8 kareli sade \xE7ama\u015F\u0131r makinesi_6"
+  - first:
+      213: 8987074450900724662
+    second: "8 kareli sade \xE7ama\u015F\u0131r makinesi_7"
+  - first:
+      213: 6201596806985426999
+    second: "8 kareli sade \xE7ama\u015F\u0131r makinesi_8"
+  - first:
+      213: -1017052895826988531
+    second: "8 kareli sade \xE7ama\u015F\u0131r makinesi_9"
+  - first:
+      213: -4723792931774706546
+    second: "8 kareli sade \xE7ama\u015F\u0131r makinesi_10"
+  - first:
+      213: -1677474371872592651
+    second: "8 kareli sade \xE7ama\u015F\u0131r makinesi_11"
+  - first:
+      213: 4587226127440536740
+    second: "8 kareli sade \xE7ama\u015F\u0131r makinesi_12"
+  - first:
+      213: 7887778473401169910
+    second: "8 kareli sade \xE7ama\u015F\u0131r makinesi_13"
+  - first:
+      213: 6376938652726540141
+    second: "8 kareli sade \xE7ama\u015F\u0131r makinesi_14"
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 70
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: "8 kareli sade \xE7ama\u015F\u0131r makinesi_0"
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 196
+        width: 242
+        height: 364
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4717157537c4f8d0800000000000000
+      internalID: -2813404834788075698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "8 kareli sade \xE7ama\u015F\u0131r makinesi_1"
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 192
+        width: 254
+        height: 364
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 930b78d2adf1d4630800000000000000
+      internalID: 3912818673182027833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "8 kareli sade \xE7ama\u015F\u0131r makinesi_2"
+      rect:
+        serializedVersion: 2
+        x: 786
+        y: 191
+        width: 248
+        height: 370
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d38fbf743fc7e8f40800000000000000
+      internalID: 5732656760015812669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "8 kareli sade \xE7ama\u015F\u0131r makinesi_3"
+      rect:
+        serializedVersion: 2
+        x: 1043
+        y: 192
+        width: 251
+        height: 367
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a0b20b80bf555e90800000000000000
+      internalID: -7037613630845439834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "8 kareli sade \xE7ama\u015F\u0131r makinesi_4"
+      rect:
+        serializedVersion: 2
+        x: 1301
+        y: 193
+        width: 249
+        height: 363
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9911e9bd04f126670800000000000000
+      internalID: 8530415007616078233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "8 kareli sade \xE7ama\u015F\u0131r makinesi_5"
+      rect:
+        serializedVersion: 2
+        x: 1557
+        y: 192
+        width: 257
+        height: 367
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 062a0c1bd4ecdd430800000000000000
+      internalID: 3809427692915303008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "8 kareli sade \xE7ama\u015F\u0131r makinesi_6"
+      rect:
+        serializedVersion: 2
+        x: 1813
+        y: 192
+        width: 252
+        height: 368
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a274b54fe1163860800000000000000
+      internalID: 7509209148051190438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 38ead6a4a88a4ee4e996aa1049a956ea
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      "8 kareli sade \xE7ama\u015F\u0131r makinesi_0": -2813404834788075698
+      "8 kareli sade \xE7ama\u015F\u0131r makinesi_1": 3912818673182027833
+      "8 kareli sade \xE7ama\u015F\u0131r makinesi_10": -4723792931774706546
+      "8 kareli sade \xE7ama\u015F\u0131r makinesi_11": -1677474371872592651
+      "8 kareli sade \xE7ama\u015F\u0131r makinesi_12": 4587226127440536740
+      "8 kareli sade \xE7ama\u015F\u0131r makinesi_13": 7887778473401169910
+      "8 kareli sade \xE7ama\u015F\u0131r makinesi_14": 6376938652726540141
+      "8 kareli sade \xE7ama\u015F\u0131r makinesi_2": 5732656760015812669
+      "8 kareli sade \xE7ama\u015F\u0131r makinesi_3": -7037613630845439834
+      "8 kareli sade \xE7ama\u015F\u0131r makinesi_4": 8530415007616078233
+      "8 kareli sade \xE7ama\u015F\u0131r makinesi_5": 3809427692915303008
+      "8 kareli sade \xE7ama\u015F\u0131r makinesi_6": 7509209148051190438
+      "8 kareli sade \xE7ama\u015F\u0131r makinesi_7": 8987074450900724662
+      "8 kareli sade \xE7ama\u015F\u0131r makinesi_8": 6201596806985426999
+      "8 kareli sade \xE7ama\u015F\u0131r makinesi_9": -1017052895826988531
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

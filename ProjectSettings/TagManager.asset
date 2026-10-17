@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!78 &1
+TagManager:
+  serializedVersion: 3
+  tags:
+  - MachineTarget
+  - CashTarget
+  layers:
+  - Default
+  - TransparentFX
+  - Ignore Raycast
+  - 
+  - Water
+  - UI
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  m_SortingLayers:
+  - name: Default
+    uniqueID: 0
+    locked: 0
+  - name: Skill
+    uniqueID: 2315960207
+    locked: 0
+  - name: Objects
+    uniqueID: 1882497133
+    locked: 0
+  - name: FlyingItems
+    uniqueID: 2826046117
+    locked: 0
+  - name: Fx
+    uniqueID: 443534441
+    locked: 0
+  - name: WorldUI
+    uniqueID: 3563079719
+    locked: 0
+  - name: Character
+    uniqueID: 3472059553
+    locked: 0
+  m_RenderingLayers:
+  - Default

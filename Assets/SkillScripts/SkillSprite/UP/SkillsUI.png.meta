@@ -1,0 +1,767 @@
+fileFormatVersion: 2
+guid: 5338c7cdfcb53cf43b0e256ee17b1657
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2579380941650374897
+    second: SkillsUI_0
+  - first:
+      213: -7406784357988653860
+    second: SkillsUI_1
+  - first:
+      213: 6077403665091186539
+    second: SkillsUI_2
+  - first:
+      213: -2808766335746558169
+    second: SkillsUI_3
+  - first:
+      213: -2568925599624413078
+    second: SkillsUI_4
+  - first:
+      213: 5369536570672415232
+    second: SkillsUI_5
+  - first:
+      213: -5898182262248900370
+    second: SkillsUI_6
+  - first:
+      213: -2199275963680530675
+    second: SkillsUI_7
+  - first:
+      213: -3525268293328261932
+    second: SkillsUI_8
+  - first:
+      213: -4285392339409191959
+    second: SkillsUI_9
+  - first:
+      213: -4318143839204052131
+    second: SkillsUI_10
+  - first:
+      213: 3461798493808823373
+    second: SkillsUI_11
+  - first:
+      213: 4082287449285399846
+    second: SkillsUI_12
+  - first:
+      213: -5721377609531310003
+    second: SkillsUI_13
+  - first:
+      213: 25767715045432698
+    second: SkillsUI_14
+  - first:
+      213: 4294639033629495873
+    second: SkillsUI_15
+  - first:
+      213: -5576488576205485986
+    second: SkillsUI_16
+  - first:
+      213: 2210061233522986453
+    second: SkillsUI_17
+  - first:
+      213: -7569291370066317861
+    second: SkillsUI_18
+  - first:
+      213: -1936940007314795262
+    second: SkillsUI_19
+  - first:
+      213: -7077052581152043054
+    second: SkillsUI_20
+  - first:
+      213: 6297719569790167437
+    second: SkillsUI_21
+  - first:
+      213: -4645187619271130540
+    second: SkillsUI_22
+  - first:
+      213: 2663989721943356471
+    second: SkillsUI_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 80
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SkillsUI_0
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 790
+        width: 160
+        height: 158
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f0bb7fdc4dcbc320800000000000000
+      internalID: 2579380941650374897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillsUI_1
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 790
+        width: 160
+        height: 158
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd4aa268ed0d53990800000000000000
+      internalID: -7406784357988653860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillsUI_2
+      rect:
+        serializedVersion: 2
+        x: 586
+        y: 790
+        width: 158
+        height: 158
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6fca661f66475450800000000000000
+      internalID: 6077403665091186539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillsUI_3
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 790
+        width: 160
+        height: 158
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72730cc26e14509d0800000000000000
+      internalID: -2808766335746558169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillsUI_4
+      rect:
+        serializedVersion: 2
+        x: 933
+        y: 790
+        width: 161
+        height: 158
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a60caf327c7595cd0800000000000000
+      internalID: -2568925599624413078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillsUI_5
+      rect:
+        serializedVersion: 2
+        x: 1196
+        y: 797
+        width: 157
+        height: 153
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 002066fdf0d648a40800000000000000
+      internalID: 5369536570672415232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillsUI_6
+      rect:
+        serializedVersion: 2
+        x: 1363
+        y: 797
+        width: 158
+        height: 153
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee8f42e7b72752ea0800000000000000
+      internalID: -5898182262248900370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillsUI_7
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 627
+        width: 160
+        height: 157
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0f54cdc92a9a71e0800000000000000
+      internalID: -2199275963680530675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillsUI_8
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 627
+        width: 160
+        height: 157
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dca8363a2bb31fc0800000000000000
+      internalID: -3525268293328261932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillsUI_9
+      rect:
+        serializedVersion: 2
+        x: 586
+        y: 627
+        width: 158
+        height: 157
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ebb55e4f5a3784c0800000000000000
+      internalID: -4285392339409191959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillsUI_10
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 627
+        width: 160
+        height: 157
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5373378e0fd214c0800000000000000
+      internalID: -4318143839204052131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillsUI_11
+      rect:
+        serializedVersion: 2
+        x: 933
+        y: 627
+        width: 161
+        height: 158
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4c05738367ca0030800000000000000
+      internalID: 3461798493808823373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillsUI_12
+      rect:
+        serializedVersion: 2
+        x: 1195
+        y: 640
+        width: 158
+        height: 152
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62511b56ec237a830800000000000000
+      internalID: 4082287449285399846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillsUI_13
+      rect:
+        serializedVersion: 2
+        x: 1362
+        y: 640
+        width: 159
+        height: 152
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d40430690659990b0800000000000000
+      internalID: -5721377609531310003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillsUI_14
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 456
+        width: 160
+        height: 158
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7dd4fda99b8b5000800000000000000
+      internalID: 25767715045432698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillsUI_15
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 456
+        width: 160
+        height: 158
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1425306727f999b30800000000000000
+      internalID: 4294639033629495873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillsUI_16
+      rect:
+        serializedVersion: 2
+        x: 586
+        y: 456
+        width: 158
+        height: 158
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e588f397f255c92b0800000000000000
+      internalID: -5576488576205485986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillsUI_17
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 456
+        width: 160
+        height: 158
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ddcff38bf6bbae10800000000000000
+      internalID: 2210061233522986453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillsUI_18
+      rect:
+        serializedVersion: 2
+        x: 933
+        y: 456
+        width: 161
+        height: 158
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdd64cd4a9974f690800000000000000
+      internalID: -7569291370066317861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillsUI_19
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 286
+        width: 161
+        height: 158
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20552c0635b9e15e0800000000000000
+      internalID: -1936940007314795262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillsUI_20
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 286
+        width: 160
+        height: 158
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dfcbab5c2249cd90800000000000000
+      internalID: -7077052581152043054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillsUI_21
+      rect:
+        serializedVersion: 2
+        x: 586
+        y: 286
+        width: 158
+        height: 158
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d896e5cf49ef56750800000000000000
+      internalID: 6297719569790167437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillsUI_22
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 287
+        width: 160
+        height: 157
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4524d46b87af88fb0800000000000000
+      internalID: -4645187619271130540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkillsUI_23
+      rect:
+        serializedVersion: 2
+        x: 933
+        y: 286
+        width: 161
+        height: 158
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 734b9b5a98468f420800000000000000
+      internalID: 2663989721943356471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SkillsUI_0: 2579380941650374897
+      SkillsUI_1: -7406784357988653860
+      SkillsUI_10: -4318143839204052131
+      SkillsUI_11: 3461798493808823373
+      SkillsUI_12: 4082287449285399846
+      SkillsUI_13: -5721377609531310003
+      SkillsUI_14: 25767715045432698
+      SkillsUI_15: 4294639033629495873
+      SkillsUI_16: -5576488576205485986
+      SkillsUI_17: 2210061233522986453
+      SkillsUI_18: -7569291370066317861
+      SkillsUI_19: -1936940007314795262
+      SkillsUI_2: 6077403665091186539
+      SkillsUI_20: -7077052581152043054
+      SkillsUI_21: 6297719569790167437
+      SkillsUI_22: -4645187619271130540
+      SkillsUI_23: 2663989721943356471
+      SkillsUI_3: -2808766335746558169
+      SkillsUI_4: -2568925599624413078
+      SkillsUI_5: 5369536570672415232
+      SkillsUI_6: -5898182262248900370
+      SkillsUI_7: -2199275963680530675
+      SkillsUI_8: -3525268293328261932
+      SkillsUI_9: -4285392339409191959
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

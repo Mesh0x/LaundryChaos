@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d76c53aeba9c1d74db867bb150b67c70, type: 3}
+  m_Name: WashingMachineUpgrade
+  m_EditorClassIdentifier: 
+  freeUnlockInEditor: 0
+  skillID: MachineCapacity
+  skillName: Heavy-Duty Drum
+  description: Expands the 5-item drum capacity up to a massive 150-item industrial
+    load.
+  icon: {fileID: 25767715045432698, guid: 5338c7cdfcb53cf43b0e256ee17b1657, type: 3}
+  maxLevel: 20
+  baseCost: 35
+  costs: 230000002f00000041000000550000007300000096000000cd0000000e0100006d010000ea0100008a0200006b030000970400002706000034080000090b0000bf0e0000ec130000901a00008c230000
+  effectType: 5
+  targetLaundry: {fileID: 0}
+  levelsValue:
+  - 6
+  - 10
+  - 15
+  - 21
+  - 26
+  - 33
+  - 39
+  - 46
+  - 53
+  - 61
+  - 68
+  - 76
+  - 84
+  - 92
+  - 101
+  - 109
+  - 118
+  - 127
+  - 136
+  - 145

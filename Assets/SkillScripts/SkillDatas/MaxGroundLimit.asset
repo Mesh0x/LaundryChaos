@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d76c53aeba9c1d74db867bb150b67c70, type: 3}
+  m_Name: MaxGroundLimit
+  m_EditorClassIdentifier: 
+  freeUnlockInEditor: 0
+  skillID: MaxGroundLimit
+  skillName: Expanded Floor Space
+  description: Massively expands floor space up to 1,000 items so fast workers never
+    get blocked!
+  icon: {fileID: -7406784357988653860, guid: 5338c7cdfcb53cf43b0e256ee17b1657, type: 3}
+  maxLevel: 20
+  baseCost: 10
+  costs: 0a0000000c0000000f00000012000000160000001b0000002100000028000000310000003c0000004b0000005a0000006e00000087000000a0000000c3000000f00000002701000068010000b3010000
+  effectType: 4
+  targetLaundry: {fileID: 0}
+  levelsValue:
+  - 35
+  - 64
+  - 99
+  - 137
+  - 177
+  - 221
+  - 267
+  - 314
+  - 364
+  - 415
+  - 468
+  - 522
+  - 578
+  - 635
+  - 693
+  - 752
+  - 812
+  - 874
+  - 936
+  - 1000

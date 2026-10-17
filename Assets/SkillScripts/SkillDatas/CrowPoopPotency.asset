@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d76c53aeba9c1d74db867bb150b67c70, type: 3}
+  m_Name: CrowPoopPotency
+  m_EditorClassIdentifier: 
+  freeUnlockInEditor: 0
+  skillID: CrowPoopFrequency
+  skillName: Toxic Splat
+  description: Greatly increases the dirtiness amount applied to laundry hit
+  icon: {fileID: -2845391047623488063, guid: c765adb06b3484843a81d6e76609d762, type: 3}
+  maxLevel: 20
+  baseCost: 50
+  costs: 32000000460000005a0000007d000000a5000000e1000000310100009a01000026020000ee020000e80300004605000021070000ab090000160d000094110000d4170000082000005c2b0000983a0000
+  effectType: 44
+  prerequisiteSkill: {fileID: 11400000, guid: de64f092e34d67149b45542613cea388, type: 2}
+  targetLaundry: {fileID: 0}
+  levelsValue:
+  - 13.5
+  - 18.5
+  - 24.4
+  - 31
+  - 38
+  - 45.5
+  - 53.4
+  - 61.7
+  - 70.2
+  - 79
+  - 88.1
+  - 97.5
+  - 107.1
+  - 116.9
+  - 127
+  - 137.2
+  - 147.6
+  - 158.2
+  - 169
+  - 180

@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d76c53aeba9c1d74db867bb150b67c70, type: 3}
+  m_Name: MachineClone
+  m_EditorClassIdentifier: 
+  freeUnlockInEditor: 0
+  skillID: Skill_SecondMachine
+  skillName: Twin Washer Setup
+  description: Unlocks an additional industrial washing machine to double your throughput.
+  icon: {fileID: -5386831008603833159, guid: 9835d8e7d101e4f4781bd86dbae95293, type: 3}
+  maxLevel: 1
+  baseCost: 6500
+  costs: 64190000
+  effectType: 12
+  targetLaundry: {fileID: 0}
+  levelsValue:
+  - 1

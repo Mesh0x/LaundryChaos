@@ -1,0 +1,5 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+Assets/com.discord.partnersdk/Runtime/Plugins/x86_64/Debug/libdiscord_partner_sdk.dbg filter=lfs diff=lfs merge=lfs -text
+Assets/com.discord.partnersdk/Runtime/Plugins/Debug/discord_partner_sdk.aar filter=lfs diff=lfs merge=lfs -text
+Assets/com.discord.partnersdk/Runtime/Plugins/Debug/libdiscord_partner_sdk.dylib filter=lfs diff=lfs merge=lfs -text

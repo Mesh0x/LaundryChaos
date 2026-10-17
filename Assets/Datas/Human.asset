@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87d64920c81eb77448f8784af4de093d, type: 3}
+  m_Name: Human
+  m_EditorClassIdentifier: 
+  typeId: Worker
+  prefab: {fileID: 6976302719149478641, guid: 1cfd493a492d27c489e0f7a015a6fc33, type: 3}
+  laundryPool:
+  - {fileID: 11400000, guid: c3b382b75baec634eae18b5a09e13eb5, type: 2}
+  - {fileID: 11400000, guid: 6cefc429603627447ac0117aadd16c99, type: 2}
+  - {fileID: 11400000, guid: c239f0d3baf45b4489ead3a282cb0246, type: 2}
+  - {fileID: 11400000, guid: 9f2e6ade9401aff41813fc1058c85b9b, type: 2}
+  - {fileID: 11400000, guid: 946fb602f0c7a884088289345dd97aba, type: 2}
+  - {fileID: 11400000, guid: 974ef5d4006a4e647a70665b18d3385e, type: 2}
+  - {fileID: 11400000, guid: 694affcfe1258e04896a73c48d08b342, type: 2}
+  - {fileID: 11400000, guid: e81dc8e049e498243b63354c43ee7b21, type: 2}
+  baseCost: 150
+  costMultiplier: 1.42
+  baseThrowInterval: 3
+  minThrowInterval: 0
+  affectedBySkillTree: 1
+  speedEffectType: 20

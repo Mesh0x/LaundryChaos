@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d76c53aeba9c1d74db867bb150b67c70, type: 3}
+  m_Name: PantIncomeMultiplier
+  m_EditorClassIdentifier: 
+  freeUnlockInEditor: 0
+  skillID: PantMP
+  skillName: Denim Master Wash
+  description: Massively increases the cash value of washed Pants.
+  icon: {fileID: -5576488576205485986, guid: 5338c7cdfcb53cf43b0e256ee17b1657, type: 3}
+  maxLevel: 20
+  baseCost: 165
+  costs: a5000000eb0000004a010000d10100008a0200009d03000014050000210700000f0a0000290e0000ec130000201c0000d8270000403800004c4f0000b86f00006c9d0000a8de00008038010068b90100
+  effectType: 33
+  targetLaundry: {fileID: 11400000, guid: 946fb602f0c7a884088289345dd97aba, type: 2}
+  levelsValue:
+  - 0.55
+  - 0.99
+  - 1.5
+  - 2.07
+  - 2.68
+  - 3.33
+  - 4.02
+  - 4.73
+  - 5.47
+  - 6.24
+  - 7.03
+  - 7.84
+  - 8.68
+  - 9.53
+  - 10.4
+  - 11.29
+  - 12.19
+  - 13.11
+  - 14.05
+  - 15

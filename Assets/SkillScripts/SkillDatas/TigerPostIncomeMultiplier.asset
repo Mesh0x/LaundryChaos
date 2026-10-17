@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d76c53aeba9c1d74db867bb150b67c70, type: 3}
+  m_Name: TigerPostIncomeMultiplier
+  m_EditorClassIdentifier: 
+  freeUnlockInEditor: 0
+  skillID: Tiger_SkinMP
+  skillName: Exotic Tiger Pelt Polish
+  description: Skyrockets the payout of rare Tiger Pelts for ultimate endgame grind!
+  icon: {fileID: 0}
+  maxLevel: 20
+  baseCost: 280
+  costs: 18010000950100005802000052030000e204000008070000280a0000bf0e00007c150000dc1e0000ec2c00003c410000885e00001c89000038c700001c1f0100f8a10100785d0200e86e030070f90400
+  effectType: 38
+  targetLaundry: {fileID: 11400000, guid: b126741a6b2b644409d4ac31271c4f69, type: 2}
+  levelsValue:
+  - 0.55
+  - 0.99
+  - 1.5
+  - 2.07
+  - 2.68
+  - 3.33
+  - 4.02
+  - 4.73
+  - 5.47
+  - 6.24
+  - 7.03
+  - 7.84
+  - 8.68
+  - 9.53
+  - 10.4
+  - 11.29
+  - 12.19
+  - 13.11
+  - 14.05
+  - 15

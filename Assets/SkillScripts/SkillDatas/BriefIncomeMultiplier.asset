@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d76c53aeba9c1d74db867bb150b67c70, type: 3}
+  m_Name: BriefIncomeMultiplier
+  m_EditorClassIdentifier: 
+  freeUnlockInEditor: 0
+  skillID: brief
+  skillName: Silk Underwear Wash
+  description: Massively increases the cash value of washed Underwear.
+  icon: {fileID: -2808766335746558169, guid: 5338c7cdfcb53cf43b0e256ee17b1657, type: 3}
+  maxLevel: 20
+  baseCost: 35
+  costs: 230000002f00000041000000550000007300000096000000cd0000000e0100006d010000ea0100008a0200006b030000970400002706000034080000090b0000bf0e0000ec130000901a00008c230000
+  effectType: 35
+  targetLaundry: {fileID: 11400000, guid: 6cefc429603627447ac0117aadd16c99, type: 2}
+  levelsValue:
+  - 0.55
+  - 0.99
+  - 1.5
+  - 2.07
+  - 2.68
+  - 3.33
+  - 4.02
+  - 4.73
+  - 5.47
+  - 6.24
+  - 7.03
+  - 7.84
+  - 8.68
+  - 9.53
+  - 10.4
+  - 11.29
+  - 12.19
+  - 13.11
+  - 14.05
+  - 15
