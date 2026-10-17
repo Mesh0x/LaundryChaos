@@ -225,14 +225,19 @@ public class SkillData : ScriptableObject
             case SkillEffectType.CrowPoopPotency:
                 return (float)Math.Round(Mathf.Lerp(10f, 180f, curvedT), 1);
 
+            // DENGELEME 1: Yerdeki maksimum eşya sınırı 1000'den 350'ye düşürüldü
             case SkillEffectType.MaxGroundLimit:
-                return Mathf.RoundToInt(Mathf.Lerp(15f, 1000f, curvedT));
+                return Mathf.RoundToInt(Mathf.Lerp(15f, 350f, curvedT));
+
+            // DENGELEME 2: Fırlatma hızları 19.0'dan 8.5'e düşürüldü (8.5 kat hız bile çok yüksek bir rakamdır)
+            // DENGELEME 2: Fırlatma hızları 8.5'ten 11.0'a çıkarıldı (Biraz daha seri ama FPS'i çökertmeyen tatlı nokta)
             case SkillEffectType.HumanThrowSpeed:
             case SkillEffectType.WorkerThrowSpeed:
             case SkillEffectType.TigerThrowSpeed:
             case SkillEffectType.BabyThrowSpeed:
             case SkillEffectType.GirlThrowSpeed:
-                return (float)Math.Round(Mathf.Lerp(0.30f, 19.0f, curvedT), 2);
+                return (float)Math.Round(Mathf.Lerp(0.30f, 11.0f, curvedT), 2);
+
             case SkillEffectType.MachineCapacity:
                 return Mathf.RoundToInt(Mathf.Lerp(3f, 145f, curvedT));
             case SkillEffectType.MachineSpeed:
@@ -246,10 +251,13 @@ public class SkillData : ScriptableObject
                 return (float)Math.Round(Mathf.Lerp(0.025f, 0.50f, t), 3);
             case SkillEffectType.InstantWashChance:
                 return (float)Math.Round(Mathf.Lerp(0.015f, 0.35f, t), 3);
+
+            // DENGELEME 3: Hızdan kaybedilen geliri telafi etmek için genel gelir ve XP çarpanı artırıldı (8.0 -> 12.0)
             case SkillEffectType.IncomeMultiplier:
             case SkillEffectType.ExtraXPReward:
-                return (float)Math.Round(Mathf.Lerp(0.20f, 8.0f, curvedT), 2);
+                return (float)Math.Round(Mathf.Lerp(0.20f, 12.0f, curvedT), 2);
 
+            // DENGELEME 4: Kıyafetlere özel gelir çarpanları ciddi oranda artırıldı (15.0 -> 25.0)
             case SkillEffectType.SockIncomeMultiplier:
             case SkillEffectType.BriefIncomeMultiplier:
             case SkillEffectType.TShirtIncomeMultiplier:
@@ -260,7 +268,7 @@ public class SkillData : ScriptableObject
             case SkillEffectType.SkirtGirlIncomeMultiplier:
             case SkillEffectType.TigerPostIncomeMultiplier:
             case SkillEffectType.LaundryIncomeMultiplier:
-                return (float)Math.Round(Mathf.Lerp(0.25f, 15.0f, curvedT), 2);
+                return (float)Math.Round(Mathf.Lerp(0.25f, 25.0f, curvedT), 2);
 
             default:
                 return level * 0.25f;

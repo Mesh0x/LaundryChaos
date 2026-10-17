@@ -10,7 +10,7 @@ public class GameManagerUI : MonoBehaviour
 {
     [Header("UI Text References")]
     [SerializeField] private TextMeshProUGUI cashText;
-    [SerializeField] private TextMeshProUGUI detergentText; // Yeni: Ekranda gösterilecek Deterjan Sayacı
+    [SerializeField] private TextMeshProUGUI detergentText; 
 
     [Header("Character Purchase UI")]
     [SerializeField] private Button characterPurchaseButton;
@@ -19,6 +19,7 @@ public class GameManagerUI : MonoBehaviour
     private Vector3 _charButtonOriginalPos;
     private Color _charButtonOriginalTextColor = Color.white;
     private Coroutine _charFeedbackCoroutine;
+
     [Header("Baby Purchase UI")]
     [SerializeField] private Button babyPurchaseButton;
     [SerializeField] private TextMeshProUGUI babyCostText;
@@ -67,6 +68,17 @@ public class GameManagerUI : MonoBehaviour
     private Vector3 _botButtonOriginalPos;
     private Color _botButtonOriginalTextColor = Color.white;
     private Coroutine _botFeedbackCoroutine;
+
+    [Header("Machine Purchase UI")]
+    [SerializeField] private Button buyMachineButton;
+    [SerializeField] private TextMeshProUGUI buyMachineCostText;
+    [SerializeField] private GameObject machineLockOverlay; 
+    [SerializeField] private int baseMachineCost = 1500;
+    [SerializeField] private float machineCostMultiplier = 1.6f;
+    private int _currentMachineCost = 0;
+    private Coroutine _machineFeedbackCoroutine;
+    private Vector3 _machineButtonOriginalPos;
+    private Color _machineButtonOriginalTextColor = Color.white;
 
     public GameObject SkillBack;
 
@@ -127,6 +139,7 @@ public class GameManagerUI : MonoBehaviour
         DisableButtonNavigation(tigerPurchaseButton);
         DisableButtonNavigation(babyPurchaseButton);
         DisableButtonNavigation(girlPurchaseButton);
+        DisableButtonNavigation(buyMachineButton);
         DisableButtonNavigation(skillTreeToggleButton);
         DisableButtonNavigation(skillTreeCloseButton);
     }
@@ -164,7 +177,6 @@ public class GameManagerUI : MonoBehaviour
         }
         if (tigerCostText != null) _tigerButtonOriginalTextColor = tigerCostText.color;
 
-        // BABY BUTTON SETUP
         if (babyPurchaseButton != null)
         {
             _babyButtonOriginalPos = babyPurchaseButton.transform.localPosition;
@@ -173,7 +185,6 @@ public class GameManagerUI : MonoBehaviour
         }
         if (babyCostText != null) _babyButtonOriginalTextColor = babyCostText.color;
 
-        // GIRL BUTTON SETUP
         if (girlPurchaseButton != null)
         {
             _girlButtonOriginalPos = girlPurchaseButton.transform.localPosition;
@@ -205,6 +216,14 @@ public class GameManagerUI : MonoBehaviour
             botUpgradeButton.onClick.AddListener(OnBotUpgradeButtonClick);
         }
         if (botCostText != null) _botButtonOriginalTextColor = botCostText.color;
+
+        if (buyMachineButton != null)
+        {
+            _machineButtonOriginalPos = buyMachineButton.transform.localPosition;
+            buyMachineButton.onClick.RemoveListener(OnBuyMachineButtonClick);
+            buyMachineButton.onClick.AddListener(OnBuyMachineButtonClick);
+        }
+        if (buyMachineCostText != null) _machineButtonOriginalTextColor = buyMachineCostText.color;
 
         if (drawLaundryButton != null)
         {
@@ -259,7 +278,6 @@ public class GameManagerUI : MonoBehaviour
             : 300;
         UpdateTigerCostUI(tigerCost);
 
-        // YENİ: Baby & Girl Başlangıç Fiyatlarını Çek
         int babyCost = CharacterManager.Instance != null 
             ? CharacterManager.Instance.GetCurrentCost("Baby") 
             : 400;
@@ -292,7 +310,9 @@ public class GameManagerUI : MonoBehaviour
         }
 
         UpdateDrawLaundryUI();
+        UpdateMachineShopUI();
     }
+
     private IEnumerator RefreshAllCostsNextFrameRoutine()
     {
         yield return null;
@@ -320,13 +340,14 @@ public class GameManagerUI : MonoBehaviour
     void OnEnable()
     {
         GameManager.OnCashChanged += UpdateCashUI;
-        GameManager.OnDetergentChanged += UpdateDetergentUI_Counter; // Event bağlandı
+        GameManager.OnDetergentChanged += UpdateDetergentUI_Counter; 
         GameManager.OnTotalCollectedChanged += UpdateTotalCollectedUI;
         LevelManager.OnXPChanged += UpdateXpUI;
         BasketManager.OnBasketUpgraded += UpdateBasketUpgradeUI;
         DetergentManager.OnDetergentUpgraded += UpdateDetergentUI;
         BotManager.OnBotUpgradeStateChanged += UpdateBotUI;
         CharacterManager.OnAnyCharacterCostChanged += HandleCharacterCostChanged;
+        SkillTreeManager.OnSkillDataReady += UpdateMachineShopUI;
     }
 
     void OnDisable()
@@ -339,6 +360,7 @@ public class GameManagerUI : MonoBehaviour
         DetergentManager.OnDetergentUpgraded -= UpdateDetergentUI;
         BotManager.OnBotUpgradeStateChanged -= UpdateBotUI;
         CharacterManager.OnAnyCharacterCostChanged -= HandleCharacterCostChanged;
+        SkillTreeManager.OnSkillDataReady -= UpdateMachineShopUI;
     }
 
     private void HandleCharacterCostChanged(string typeId, int newCost)
@@ -424,12 +446,6 @@ public class GameManagerUI : MonoBehaviour
         if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
     }
 
-   
-
-    
-
-   
-
     private int GetCurrentDrawCost()
     {
         return Mathf.RoundToInt(baseDrawCost * Mathf.Pow(drawCostMultiplier, _unlockCount));
@@ -452,8 +468,6 @@ public class GameManagerUI : MonoBehaviour
         return lockedList;
     }
 
-    
-
     private void UpdateDrawLaundryUI()
     {
         if (drawLaundryButtonText == null) return;
@@ -471,6 +485,44 @@ public class GameManagerUI : MonoBehaviour
             drawLaundryButtonText.color = _drawButtonOriginalTextColor;
             drawLaundryButtonText.text = $"${GetCurrentDrawCost()}";
             if (drawLaundryButton != null) drawLaundryButton.interactable = true;
+        }
+    }
+
+    public void UpdateMachineShopUI()
+    {
+        if (buyMachineButton == null || WashingMachineManager.Instance == null) return;
+
+        int boughtCount = WashingMachineManager.Instance.BoughtMachineCount;
+        int maxPossibleMachines = WashingMachineManager.Instance.AllMachines.Count;
+        
+        int allowedExtraFromSkillTree = 0;
+        if (SkillTreeManager.Instance != null)
+        {
+            allowedExtraFromSkillTree = SkillTreeManager.Instance.GetLevelByEffectType(SkillData.SkillEffectType.SecondMachine);
+        }
+
+        int totalAllowedMachines = 1 + allowedExtraFromSkillTree;
+
+        if (boughtCount >= maxPossibleMachines)
+        {
+            if (machineLockOverlay != null) machineLockOverlay.SetActive(false);
+            buyMachineCostText.text = "MAXED";
+            buyMachineButton.interactable = false;
+        }
+        else if (boughtCount >= totalAllowedMachines)
+        {
+            // Skill Tree'den kilit açılmadığı için kilitli
+            if (machineLockOverlay != null) machineLockOverlay.SetActive(true);
+            buyMachineCostText.text = "LOCKED";
+            buyMachineButton.interactable = false;
+        }
+        else
+        {
+            // Skill açık, satın alınabilir
+            if (machineLockOverlay != null) machineLockOverlay.SetActive(false);
+            _currentMachineCost = Mathf.RoundToInt(baseMachineCost * Mathf.Pow(machineCostMultiplier, boughtCount - 1));
+            buyMachineCostText.text = $"${_currentMachineCost}";
+            buyMachineButton.interactable = true;
         }
     }
 
@@ -527,7 +579,6 @@ public class GameManagerUI : MonoBehaviour
             yield return null;
         }
 
-        // Sarsıntı bittiğinde tam başladığı orijinal UI konumuna sabitle
         if (rectTransform != null)
         {
             rectTransform.anchoredPosition = startAnchoredPos;
@@ -620,6 +671,7 @@ public class GameManagerUI : MonoBehaviour
             tigerCostText.text = $"${newCost}";
         }
     }
+
     private void UpdateBabyCostUI(int newCost)
     {
         _currentBabyCost = newCost;
@@ -640,7 +692,33 @@ public class GameManagerUI : MonoBehaviour
         }
     }
 
-   public void OnBotUpgradeButtonClick()
+    public void OnBuyMachineButtonClick()
+    {
+        DeselectClickedButton();
+        if (GameManager.Instance == null || WashingMachineManager.Instance == null) return;
+
+        if (GameManager.Instance.CurrentCash >= _currentMachineCost)
+        {
+            GameManager.Instance.SpendCash(_currentMachineCost);
+            WashingMachineManager.Instance.BuyNextMachineSlot();
+            
+            if (_machineFeedbackCoroutine != null) StopCoroutine(_machineFeedbackCoroutine);
+            _machineFeedbackCoroutine = StartCoroutine(ShowSuccessRoutine(buyMachineCostText, _machineButtonOriginalTextColor, "BOUGHT!", () => {
+                _machineFeedbackCoroutine = null;
+                UpdateMachineShopUI();
+            }));
+        }
+        else
+        {
+            if (_machineFeedbackCoroutine != null) StopCoroutine(_machineFeedbackCoroutine);
+            _machineFeedbackCoroutine = StartCoroutine(ShakeAndFailRoutine(buyMachineButton, buyMachineCostText, _machineButtonOriginalTextColor, _currentMachineCost, () => {
+                _machineFeedbackCoroutine = null;
+                UpdateMachineShopUI();
+            }));
+        }
+    }
+
+    public void OnBotUpgradeButtonClick()
     {
         DeselectClickedButton();
         if (GameManager.Instance == null || BotManager.Instance == null) return;
@@ -838,7 +916,6 @@ public class GameManagerUI : MonoBehaviour
             int randomIndex = UnityEngine.Random.Range(0, lockedList.Count);
             LaundryData drawnData = lockedList[randomIndex];
             
-            // YENİ KAYIT SİSTEMİ: Atama yapıldığı anda otomatik olarak diske kaydedilecek.
             drawnData.isUnlocked = true;
 
             _unlockCount++;
@@ -847,7 +924,6 @@ public class GameManagerUI : MonoBehaviour
 
             Debug.Log($"<color=cyan>[MARKET]</color> Yeni Kıyafet Açıldı ve Kaydedildi: {drawnData.laundryName} / Dosya: {drawnData.name}");
 
-            // YENİ: Skill Tree'ye ve diğer yöneticilere haber ver!
             if (SkillTreeGraphBuilder1.Instance != null)
             {
                 SkillTreeGraphBuilder1.Instance.RefreshAll();
@@ -867,6 +943,7 @@ public class GameManagerUI : MonoBehaviour
                 () => { _drawFeedbackCoroutine = null; UpdateDrawLaundryUI(); }));
         }
     }
+
     [ContextMenu("Test: Çekiliş Fiyatını Sıfırla")]
     public void ResetDrawCountDebug()
     {

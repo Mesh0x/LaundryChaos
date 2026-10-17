@@ -302,8 +302,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e38084e5d5d90b4bafe6351f9d8b0c6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minX: -16.4
-  maxX: 16.96
+  minX: -23.82
+  maxX: 24.7
   moveSpeed: 5
   spriteRenderer: {fileID: 1902988638444369715}
   walkFrames:
@@ -330,10 +330,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   typeData: {fileID: 11400000, guid: 715af8a3f7623af41a712871a65c7703, type: 2}
-  minDropX: -12.7
-  maxDropX: 13.8
-  minDropY: -6.55
-  maxDropY: -0.62
+  minDropX: -22.7
+  maxDropX: 19.8
+  minDropY: -10
+  maxDropY: -1.04
   autoThrow: 1
   visualTransform: {fileID: 8648891187101193698}
   squashAmount: 0.22
