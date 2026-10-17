@@ -224,7 +224,7 @@ MonoBehaviour:
   - {fileID: -6220477292408382347, guid: a520b358eb1cc0c4089d7b2c16692039, type: 3}
   - {fileID: -7493971658615681327, guid: a520b358eb1cc0c4089d7b2c16692039, type: 3}
   animationFps: 8
-  originalLookLeft: 1
+  originalLookLeft: 0
 --- !u!114 &6686279033547454773
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -241,7 +241,7 @@ MonoBehaviour:
   minDropX: -12.17
   maxDropX: 12.18
   minDropY: -5.03
-  maxDropY: -2.8108
+  maxDropY: -0.62
   autoThrow: 1
   visualTransform: {fileID: 3128132682722035455}
   squashAmount: 0.22

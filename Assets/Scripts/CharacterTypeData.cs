@@ -1,64 +1,64 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "NewCharacterType", menuName = "Laundry Chaos/Character Type Data")]
+[CreateAssetMenu(fileName = "NewCharacterType", menuName = "Laundromat/Character Type Data")]
 public class CharacterTypeData : ScriptableObject
 {
-    [Header("Kimlik")]
     public string typeId = "Worker";
-    public GameObject prefab;
-    
-    [Header("Atacağı Eşyalar (Havuz)")]
+    public string characterName = "Worker Bot";
+
+    [Header("Görsel (Hata Veren Kısım)")]
+    public GameObject prefab; // YENİ: Eksik olan prefab tanımı buraya eklendi!
+
+    [Header("Throw Settings")]
+    public float baseThrowInterval = 1.0f;
+    public bool affectedBySkillTree = true;
+    public SkillData.SkillEffectType speedEffectType = SkillData.SkillEffectType.WorkerThrowSpeed;
+
+    [Header("Laundry Pool")]
     public List<LaundryData> laundryPool = new List<LaundryData>();
 
-    [Header("Ekonomi")]
+    [Header("Economy")]
     public int baseCost = 150;
-    public float costMultiplier = 1.42f;
+    public float costMultiplier = 1.35f;
 
-    [Header("Fırlatma Hız Ayarları")]
-    public float baseThrowInterval = 2.0f;
-    public float minThrowInterval = 0.5f;
-    public bool affectedBySkillTree = true;
-
-    // === BURAYI EKLE ===
-    [Tooltip("Bu karakterin atış hızını hangi Skill artıracak?")]
-    public SkillData.SkillEffectType speedEffectType = SkillData.SkillEffectType.HumanThrowSpeed;
-
-    /// <summary>
-    /// Havuzdaki açık eşyalar arasından ağırlıklı rastgele seçim yapar.
-    /// </summary>
+    // Anlık Ağırlıklı (Weighted) Rastgele Seçim
     public LaundryData GetRandomLaundry()
     {
         if (laundryPool == null || laundryPool.Count == 0) return null;
 
-        List<LaundryData> unlocked = new List<LaundryData>();
+        // 1. Sadece kilidi AÇIK olan kıyafetleri geçici bir listeye al
+        List<LaundryData> unlockedLaundries = new List<LaundryData>();
         int totalWeight = 0;
 
-        for (int i = 0; i < laundryPool.Count; i++)
+        foreach (var data in laundryPool)
         {
-            LaundryData data = laundryPool[i];
             if (data != null && data.isUnlocked)
             {
-                unlocked.Add(data);
-                totalWeight += Mathf.Max(1, data.spawnWeight);
+                unlockedLaundries.Add(data);
+                totalWeight += data.spawnWeight;
             }
         }
 
-        if (unlocked.Count == 0) 
-            return laundryPool[0];
-
-        if (unlocked.Count == 1) 
-            return unlocked[0];
-
-        int roll = Random.Range(0, totalWeight);
-        int currentSum = 0;
-
-        for (int i = 0; i < unlocked.Count; i++)
+        // Eğer hiç açık kıyafet yoksa (hata durumu), varsayılan olarak havuzdaki ilkini ver (çorap vb.)
+        if (unlockedLaundries.Count == 0)
         {
-            currentSum += Mathf.Max(1, unlocked[i].spawnWeight);
-            if (roll < currentSum) return unlocked[i];
+            return laundryPool[0]; 
         }
 
-        return unlocked[0];
+        // 2. Rastgele ağırlık çek
+        int randomValue = Random.Range(0, totalWeight);
+        int currentWeight = 0;
+
+        foreach (var data in unlockedLaundries)
+        {
+            currentWeight += data.spawnWeight;
+            if (randomValue < currentWeight)
+            {
+                return data;
+            }
+        }
+
+        return unlockedLaundries[unlockedLaundries.Count - 1]; // Fallback
     }
 }

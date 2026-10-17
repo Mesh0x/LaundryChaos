@@ -37,10 +37,10 @@ public class WashingMachine : MonoBehaviour
     [SerializeField] private GameObject repairIconObject;
 
     private int _currentLaundryCount = 0;
+    private int _reservedLaundryCount = 0; // YENİ: Havada bu makineye doğru uçan çamaşır sayısı
     private bool _isWashing = false;
     private bool _isBroken = false;
 
-    // Tamburun içinde biriken toplam kirlilik puanı
     private float _totalAccumulatedDirtiness = 0f;
 
     private Vector3 _originalVisualScale;
@@ -68,8 +68,11 @@ public class WashingMachine : MonoBehaviour
     public bool IsWashing => _isWashing;
     public bool IsBroken => _isBroken;
 
-    public bool CanAcceptLaundry => !_isWashing && !_isBroken && _currentLaundryCount < MaxLaundryCapacity;
-    public bool IsMachineFull => _currentLaundryCount >= MaxLaundryCapacity;
+    // Makineye anlık çamaşır girebilir mi?
+    public bool CanAcceptLaundry => gameObject.activeInHierarchy && !_isWashing && !_isBroken && _currentLaundryCount < MaxLaundryCapacity;
+    
+    // Rezervasyon dahil makine tamamen dolu mu?
+    public bool IsMachineFull => !gameObject.activeInHierarchy || _isWashing || _isBroken || _currentLaundryCount >= MaxLaundryCapacity;
 
     private bool IsAutoWashUnlocked()
     {
@@ -103,6 +106,7 @@ public class WashingMachine : MonoBehaviour
 
     private void OnDisable()
     {
+        _reservedLaundryCount = 0;
         ResetVisualTransforms();
     }
 
@@ -132,6 +136,7 @@ public class WashingMachine : MonoBehaviour
 
         if (_isBroken)
         {
+            _reservedLaundryCount = 0; // Bozulduğunda bekleyen rezervasyonları sıfırla
             if (repairIconObject != null)
             {
                 repairIconObject.SetActive(true);
@@ -184,29 +189,43 @@ public class WashingMachine : MonoBehaviour
 
     #endregion
 
-    #region Çamaşır Ekleme
+    #region Çamaşır Ekleme & Rezervasyon
 
-    public bool TryReserveMachineSlot() => CanAcceptLaundry;
-    public void ReleaseReservedSlot() { }
-
-    public bool TryAddLaundry(int cashValue, float dirtinessValue = 15f)
+    // DÜZELTİLDİ: Artık havada uçan çamaşırlar için gerçek slot ayırıyor
+    public bool TryReserveMachineSlot()
     {
+        if (!CanAcceptLaundry) return false;
+        if ((_currentLaundryCount + _reservedLaundryCount) >= MaxLaundryCapacity) return false;
+
+        _reservedLaundryCount++;
+        return true;
+    }
+
+    public void ReleaseReservedSlot()
+    {
+        if (_reservedLaundryCount > 0) _reservedLaundryCount--;
+    }
+
+    public bool TryAddLaundry(int cashValue, float dirtinessValue = 2f)
+    {
+        if (_reservedLaundryCount > 0) _reservedLaundryCount--;
+
         int cap = MaxLaundryCapacity;
 
-        if (_currentLaundryCount >= cap || _isWashing || _isBroken)
+        if (_currentLaundryCount >= cap || _isWashing || _isBroken || !gameObject.activeInHierarchy)
             return false;
 
         _currentLaundryCount++;
-        _totalAccumulatedDirtiness += dirtinessValue; // Gelen kirliliği tambura ekle
+        _totalAccumulatedDirtiness += dirtinessValue;
 
-        // DEBUG: Makineye giren her çamaşırın kirliliğini kontrol et
-        Debug.Log($"<color=cyan>[MAKİNEYE GİRDİ]</color> Gelen Kir: <b>{dirtinessValue:F1}</b> | Tambur Toplamı: <b>{_totalAccumulatedDirtiness:F1}</b> ({_currentLaundryCount}/{cap})");
+       // Debug.Log($"<color=cyan>[{name} GİRDİ]</color> Gelen Kir: <b>{dirtinessValue:F1}</b> | Tambur Toplamı: <b>{_totalAccumulatedDirtiness:F1}</b> ({_currentLaundryCount}/{cap})");
         
         UpdateDisplay();
         TriggerItemDropJuice();
 
         if (_currentLaundryCount >= cap)
         {
+            _reservedLaundryCount = 0;
             if (IsAutoWashUnlocked())
             {
                 StartWashCycle();
@@ -268,6 +287,8 @@ public class WashingMachine : MonoBehaviour
     public void StartWashCycle()
     {
         if (_isWashing || _currentLaundryCount <= 0 || _isBroken) return;
+
+        _reservedLaundryCount = 0;
 
         if (_juiceBounceCoroutine != null)
         {
@@ -380,24 +401,24 @@ public class WashingMachine : MonoBehaviour
         foam.Setup(selectedFoam, launchDir, speed: randomSpeed, lifeTime: randomLife, scale: randomScale, sortingLayer: "Fx", sortingOrder: 950);
     }
 
-   private void CompleteWash()
+    private void CompleteWash()
     {
         _isWashing = false;
+        _reservedLaundryCount = 0;
         ResetVisualTransforms();
 
         if (doorRenderer != null) doorRenderer.enabled = true;
         if (machineRenderer != null && idleSprite != null) machineRenderer.sprite = idleSprite;
 
-        // YETENEK ÇARPANI (DetergentPerDirtiness: %10, %20 gibi bonus katar)
         float extractMultiplier = SkillTreeManager.Instance != null 
             ? SkillTreeManager.Instance.GetTotalEffectValue(SkillData.SkillEffectType.DetergentPerDirtiness) 
             : 0f;
 
-        // 1:1 DÖNÜŞÜM: Bölme işlemi yok, 1 Kirlilik = 1 Deterjan
+        // 1:1 DÖNÜŞÜM
         int earnedDetergent = Mathf.RoundToInt(_totalAccumulatedDirtiness * (1f + extractMultiplier));
-        earnedDetergent = Mathf.Max(1, earnedDetergent); // En az 1 deterjan garantisi
+        earnedDetergent = Mathf.Max(1, earnedDetergent);
 
-        Debug.Log($"<color=green>[YIKAMA BİTTİ (1:1)]</color> Toplam Kirlilik: <b>{_totalAccumulatedDirtiness:F1}</b> | Çarpan: x{1f + extractMultiplier:F2} | Kazanılan Deterjan: <b>+{earnedDetergent}</b>");
+        Debug.Log($"<color=green>[{name} YIKAMA BİTTİ]</color> Toplam Kirlilik: <b>{_totalAccumulatedDirtiness:F1}</b> | Çarpan: x{1f + extractMultiplier:F2} | Deterjan: <b>+{earnedDetergent}</b>");
 
         if (GameManager.Instance != null)
         {
@@ -415,7 +436,6 @@ public class WashingMachine : MonoBehaviour
             SoundManager.Instance.PlayCashSound();
         }
 
-        // Değerleri sıfırla
         _currentLaundryCount = 0;
         _totalAccumulatedDirtiness = 0f;
         _washCoroutine = null;

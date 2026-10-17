@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d76c53aeba9c1d74db867bb150b67c70, type: 3}
+  m_Name: GirlThrowSpeed
+  m_EditorClassIdentifier: 
+  freeUnlockInEditor: 0
+  skillID: HumanThrowSpeed
+  skillName: Rapid Girl Precision
+  description: Boosts helper girl throwing speed, tossing fashionable clothes rapidly
+    across the floor.
+  icon: {fileID: -5037308196779557455, guid: 12236040e4828d44b95b14f3bf8e99b5, type: 3}
+  maxLevel: 20
+  baseCost: 90
+  costs: 5a0000007d000000af000000f500000059010000e5010000a3020000b60300002d0500003a070000280a0000420e0000ec130000bc1b000010270000b0360000904c0000086b000000960000f0d20000
+  effectType: 25
+  prerequisiteSkill: {fileID: 0}
+  targetLaundry: {fileID: 0}
+  levelsValue:
+  - 0.68
+  - 1.24
+  - 1.89
+  - 2.61
+  - 3.38
+  - 4.21
+  - 5.08
+  - 5.98
+  - 6.92
+  - 7.89
+  - 8.9
+  - 9.93
+  - 10.98
+  - 12.06
+  - 13.17
+  - 14.29
+  - 15.44
+  - 16.61
+  - 17.79
+  - 19

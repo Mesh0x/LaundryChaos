@@ -22,4 +22,4 @@ MonoBehaviour:
   baseThrowInterval: 2
   minThrowInterval: 0.5
   affectedBySkillTree: 1
-  speedEffectType: 20
+  speedEffectType: 25

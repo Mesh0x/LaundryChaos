@@ -67,14 +67,14 @@ public sealed class SkillTreeGraphBuilder1 : MonoBehaviour
         RefreshAll();
     }
 
-    private void Start()
+   private void Start()
     {
         RecalculateEffectTotals(true);
         RefreshAll();
 
         if (WashingMachineManager.Instance != null)
         {
-            WashingMachineManager.Instance.CheckSecondMachineStatus();
+            // ŞU SATIRI SİL: WashingMachineManager.Instance.CheckSecondMachineStatus();
             WashingMachineManager.Instance.RefreshAllMachineDisplays();
         }
         
@@ -388,7 +388,7 @@ public sealed class SkillTreeGraphBuilder1 : MonoBehaviour
         if (SoundManager.Instance != null) SoundManager.Instance.PlayUpgradeSound();
         if (WashingMachineManager.Instance != null)
         {
-            WashingMachineManager.Instance.CheckSecondMachineStatus();
+            // ŞU SATIRI SİL: WashingMachineManager.Instance.CheckSecondMachineStatus();
             WashingMachineManager.Instance.RefreshAllMachineDisplays();
         }
 
@@ -521,7 +521,6 @@ public sealed class SkillTreeGraphBuilder1 : MonoBehaviour
 
         if (WashingMachineManager.Instance != null)
         {
-            WashingMachineManager.Instance.CheckSecondMachineStatus();
             WashingMachineManager.Instance.RefreshAllMachineDisplays();
         }
 

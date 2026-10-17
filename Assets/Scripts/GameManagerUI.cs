@@ -837,11 +837,21 @@ public class GameManagerUI : MonoBehaviour
         {
             int randomIndex = UnityEngine.Random.Range(0, lockedList.Count);
             LaundryData drawnData = lockedList[randomIndex];
+            
+            // YENİ KAYIT SİSTEMİ: Atama yapıldığı anda otomatik olarak diske kaydedilecek.
             drawnData.isUnlocked = true;
 
             _unlockCount++;
             PlayerPrefs.SetInt(saveKey, _unlockCount);
             PlayerPrefs.Save();
+
+            Debug.Log($"<color=cyan>[MARKET]</color> Yeni Kıyafet Açıldı ve Kaydedildi: {drawnData.laundryName} / Dosya: {drawnData.name}");
+
+            // YENİ: Skill Tree'ye ve diğer yöneticilere haber ver!
+            if (SkillTreeGraphBuilder1.Instance != null)
+            {
+                SkillTreeGraphBuilder1.Instance.RefreshAll();
+            }
 
             if (_drawFeedbackCoroutine != null) StopCoroutine(_drawFeedbackCoroutine);
             _drawFeedbackCoroutine = StartCoroutine(DrawSuccessRoutine(drawnData.laundryName));
@@ -856,5 +866,14 @@ public class GameManagerUI : MonoBehaviour
                 cost, 
                 () => { _drawFeedbackCoroutine = null; UpdateDrawLaundryUI(); }));
         }
+    }
+    [ContextMenu("Test: Çekiliş Fiyatını Sıfırla")]
+    public void ResetDrawCountDebug()
+    {
+        _unlockCount = 0;
+        PlayerPrefs.DeleteKey(saveKey);
+        PlayerPrefs.Save();
+        UpdateDrawLaundryUI();
+        Debug.Log("<color=green>[UI]</color> Kıyafet çekiliş sayacı ve buton fiyatı $100'e sıfırlandı!");
     }
 }

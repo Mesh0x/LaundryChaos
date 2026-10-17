@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: Baby
   m_EditorClassIdentifier: 
   typeId: Worker
-  prefab: {fileID: 6976302719149478641, guid: 1cfd493a492d27c489e0f7a015a6fc33, type: 3}
+  characterName: Worker Bot
+  prefab: {fileID: 7312156512161726142, guid: 7fd4ffd92fb73364e9ee848c010b42eb, type: 3}
+  baseThrowInterval: 2.6
+  affectedBySkillTree: 1
+  speedEffectType: 24
   laundryPool:
   - {fileID: 11400000, guid: 4397c482a9d614f4c8f3df93a86f7357, type: 2}
   baseCost: 150
   costMultiplier: 1.42
-  baseThrowInterval: 3
-  minThrowInterval: 0
-  affectedBySkillTree: 1
-  speedEffectType: 20

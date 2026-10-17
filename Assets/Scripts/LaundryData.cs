@@ -14,17 +14,41 @@ public class LaundryData : ScriptableObject
     public bool randomizeColor = false;
 
     [Header("Unlock & Spawn Settings")]
-    [Tooltip("Oyun başında açık mı? (İlk çamaşır için true, sonrakiler için false yap)")]
-    public bool isUnlocked = false;
+    [Tooltip("İlk çorap vb. için true yap, sonradan açılacaklar false")]
+    [SerializeField] private bool defaultUnlocked = false;
 
-    [Tooltip("Bu çamaşırı açmak için gereken para miktarı")]
     public int unlockCost = 100;
 
-    [Tooltip("Fırlatılma ihtimali ağırlığı")]
     [Range(1, 1000)]
     public int spawnWeight = 100;
 
-    [Header("Kirlilik Ayarı (1:1 Deterjan)")]
-    [Tooltip("Bu çamaşırın doğduğundaki net taban deterjan değeri")]
+    [Header("Kirlilik Ayarı")]
     [Range(1f, 20f)] public float baseDirtiness = 2f;
+
+    // KESİN VE SABİT SAVE/LOAD
+    public bool isUnlocked
+    {
+        get
+        {
+            if (defaultUnlocked) return true;
+
+            string key = GetSaveKey();
+            int val = PlayerPrefs.GetInt(key, 0);
+            return val == 1;
+        }
+        set
+        {
+            string key = GetSaveKey();
+            PlayerPrefs.SetInt(key, value ? 1 : 0);
+            PlayerPrefs.Save();
+            Debug.Log($"<color=green>[LaundryData SAVE]</color> '{key}' kaydedildi -> Değer: {(value ? 1 : 0)}");
+        }
+    }
+
+    public string GetSaveKey()
+    {
+        // laundryName boşsa dosya adını al, boşlukları temizle
+        string cleanName = !string.IsNullOrWhiteSpace(laundryName) ? laundryName.Trim() : name.Trim();
+        return "Unlocked_Laundry_" + cleanName;
+    }
 }

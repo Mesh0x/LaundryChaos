@@ -33,6 +33,7 @@ public class LaundryBomb : MonoBehaviour
     private bool _isBasketDump = false;
 
     private bool _isHeadingToMachine = false;
+    private WashingMachine _reservedMachine;
     private Transform _assignedTargetTransform;
 
     private Coroutine _decayCoroutine;
@@ -219,19 +220,18 @@ public class LaundryBomb : MonoBehaviour
                 if (_isHeadingToMachine)
                 {
                     bool added = false;
-                    if (WashingMachineManager.Instance != null)
+                    // Önce rezervasyon yaptığı makineye girmeyi dener
+                    if (_reservedMachine != null)
+                    {
+                        added = _reservedMachine.TryAddLaundry(itemValue, _currentDirtiness);
+                    }
+                    // Eğer o makine o sırada bozulduysa başka uygun makineye dener
+                    else if (WashingMachineManager.Instance != null)
                     {
                         added = WashingMachineManager.Instance.TryAddLaundry(itemValue, _currentDirtiness);
                     }
 
                     if (!added && BasketManager.Instance != null)
-                    {
-                        BasketManager.Instance.TryAddLaundryToBasket(itemValue, _currentDirtiness);
-                    }
-                }
-                else
-                {
-                    if (BasketManager.Instance != null)
                     {
                         BasketManager.Instance.TryAddLaundryToBasket(itemValue, _currentDirtiness);
                     }
@@ -293,12 +293,14 @@ public class LaundryBomb : MonoBehaviour
 
         _isHeadingToMachine = false;
         _assignedTargetTransform = null;
+        _reservedMachine = null;
 
         if (IsDirectToMachineUnlocked() && WashingMachineManager.Instance != null)
         {
-            if (WashingMachineManager.Instance.TryReserveSlotOnAvailableMachine(out Transform machineTarget))
+            if (WashingMachineManager.Instance.TryReserveSlotOnAvailableMachine(out WashingMachine reservedMach, out Transform machineTarget))
             {
                 _isHeadingToMachine = true;
+                _reservedMachine = reservedMach;
                 _assignedTargetTransform = machineTarget;
             }
         }

@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d76c53aeba9c1d74db867bb150b67c70, type: 3}
+  m_Name: BabyThrowerSpeed
+  m_EditorClassIdentifier: 
+  freeUnlockInEditor: 0
+  skillID: HumanThrowSpeed
+  skillName: Toddler Tantrum Throw
+  description: Makes babies toss dirty clothes and diapers at an energetic, chaotic
+    speed.
+  icon: {fileID: 4082287449285399846, guid: 5338c7cdfcb53cf43b0e256ee17b1657, type: 3}
+  maxLevel: 20
+  baseCost: 65
+  costs: 410000005a0000007d000000aa000000eb00000045010000c201000071020000520300009704000059060000ca0800001c0c0000b31000000c170000a41f0000c02b00008c3c000098530000a0730000
+  effectType: 24
+  prerequisiteSkill: {fileID: 0}
+  targetLaundry: {fileID: 0}
+  levelsValue:
+  - 0.68
+  - 1.24
+  - 1.89
+  - 2.61
+  - 3.38
+  - 4.21
+  - 5.08
+  - 5.98
+  - 6.92
+  - 7.89
+  - 8.9
+  - 9.93
+  - 10.98
+  - 12.06
+  - 13.17
+  - 14.29
+  - 15.44
+  - 16.61
+  - 17.79
+  - 19

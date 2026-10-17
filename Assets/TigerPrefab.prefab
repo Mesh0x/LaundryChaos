@@ -154,7 +154,7 @@ MonoBehaviour:
   minDropX: -12.17
   maxDropX: 12.18
   minDropY: -5.03
-  maxDropY: -2.8108
+  maxDropY: -0.62
   autoThrow: 1
   visualTransform: {fileID: 0}
   squashAmount: 0.22

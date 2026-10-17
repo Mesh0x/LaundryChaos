@@ -5,21 +5,30 @@ public class WashingMachineManager : MonoBehaviour
 {
     public static WashingMachineManager Instance { get; private set; }
 
-    [Header("Makineler")]
+    [Header("Çoklu Makine Listesi")]
+    [Tooltip("Sahnede kaç makine varsa sırayla buraya sürükle bırak.")]
+    [SerializeField] private List<WashingMachine> machines = new List<WashingMachine>();
+
+    [Header("Eski Referanslar (Geriye Dönük Uyumluluk)")]
     [SerializeField] private WashingMachine primaryMachine;
     [SerializeField] private WashingMachine secondaryMachine;
+
+    // Oyuncunun satın aldığı toplam makine sayısı (Varsayılan: 1)
+    public int BoughtMachineCount => PlayerPrefs.GetInt("Bought_Machines", 1);
 
     public bool IsMachineFull
     {
         get
         {
-            if (IsSecondMachineUnlocked())
+            for (int i = 0; i < machines.Count; i++)
             {
-                bool primaryFull = primaryMachine == null || primaryMachine.IsMachineFull;
-                bool secondaryFull = secondaryMachine == null || secondaryMachine.IsMachineFull;
-                return primaryFull && secondaryFull;
+                WashingMachine m = machines[i];
+                if (m != null && m.gameObject.activeInHierarchy && !m.IsMachineFull)
+                {
+                    return false;
+                }
             }
-            return primaryMachine == null || primaryMachine.IsMachineFull;
+            return true;
         }
     }
 
@@ -28,24 +37,35 @@ public class WashingMachineManager : MonoBehaviour
         get
         {
             WashingMachine target = GetAvailableMachine();
-            return target != null ? target.MachineTarget : (primaryMachine != null ? primaryMachine.MachineTarget : transform);
+            if (target != null) return target.MachineTarget;
+            if (machines.Count > 0 && machines[0] != null) return machines[0].MachineTarget;
+            return transform;
         }
     }
+
+    public IReadOnlyList<WashingMachine> AllMachines => machines;
 
     private void Awake()
     {
         if (Instance == null) Instance = this;
         else { Destroy(gameObject); return; }
+
+        SyncLegacyMachineReferences();
+    }
+
+    private void SyncLegacyMachineReferences()
+    {
+        if (primaryMachine != null && !machines.Contains(primaryMachine))
+            machines.Insert(0, primaryMachine);
+
+        if (secondaryMachine != null && !machines.Contains(secondaryMachine))
+            machines.Add(secondaryMachine);
     }
 
     private void OnEnable()
     {
         SkillTreeManager.OnSkillDataReady += HandleSkillDataReady;
-
-        if (SkillTreeManager.Instance != null)
-        {
-            HandleSkillDataReady();
-        }
+        if (SkillTreeManager.Instance != null) HandleSkillDataReady();
     }
 
     private void OnDisable()
@@ -55,83 +75,107 @@ public class WashingMachineManager : MonoBehaviour
 
     private void HandleSkillDataReady()
     {
-        CheckSecondMachineStatus();
+        ApplyMachineVisibility();
         RefreshAllMachineDisplays();
     }
 
     private void Start()
     {
-        CheckSecondMachineStatus();
+        ApplyMachineVisibility();
         RefreshAllMachineDisplays();
     }
 
-    public void CheckSecondMachineStatus()
+    public void ApplyMachineVisibility()
     {
-        if (secondaryMachine != null)
+        int boughtCount = BoughtMachineCount;
+        for (int i = 0; i < machines.Count; i++)
         {
-            bool unlocked = IsSecondMachineUnlocked();
-            secondaryMachine.gameObject.SetActive(unlocked);
-            if (unlocked) secondaryMachine.UpdateDisplay();
+            if (machines[i] != null)
+            {
+                machines[i].gameObject.SetActive(i < boughtCount);
+            }
+        }
+    }
+
+    public void BuyNextMachineSlot()
+    {
+        int currentCount = BoughtMachineCount;
+        if (currentCount < machines.Count)
+        {
+            PlayerPrefs.SetInt("Bought_Machines", currentCount + 1);
+            PlayerPrefs.Save();
+            ApplyMachineVisibility();
+            RefreshAllMachineDisplays();
         }
     }
 
     public void RefreshAllMachineDisplays()
     {
-        if (primaryMachine != null) primaryMachine.UpdateDisplay();
-        if (secondaryMachine != null && secondaryMachine.gameObject.activeSelf) secondaryMachine.UpdateDisplay();
+        for (int i = 0; i < machines.Count; i++)
+        {
+            if (machines[i] != null && machines[i].gameObject.activeInHierarchy)
+            {
+                machines[i].UpdateDisplay();
+            }
+        }
     }
 
-    private bool IsSecondMachineUnlocked()
+    public bool TryReserveSlotOnAvailableMachine(out WashingMachine reservedMachine, out Transform targetTransform)
     {
-        if (SkillTreeManager.Instance == null) return false;
-        return SkillTreeManager.Instance.GetLevelByEffectType(SkillData.SkillEffectType.SecondMachine) > 0;
+        reservedMachine = null;
+        targetTransform = null;
+
+        for (int i = 0; i < machines.Count; i++)
+        {
+            WashingMachine m = machines[i];
+            if (m != null && m.gameObject.activeInHierarchy && m.TryReserveMachineSlot())
+            {
+                reservedMachine = m;
+                targetTransform = m.MachineTarget;
+                return true;
+            }
+        }
+        return false;
     }
 
     public bool TryReserveSlotOnAvailableMachine(out Transform targetTransform)
     {
-        targetTransform = null;
-
-        if (primaryMachine != null && primaryMachine.TryReserveMachineSlot())
-        {
-            targetTransform = primaryMachine.MachineTarget;
-            return true;
-        }
-
-        if (IsSecondMachineUnlocked() && secondaryMachine != null && secondaryMachine.TryReserveMachineSlot())
-        {
-            targetTransform = secondaryMachine.MachineTarget;
-            return true;
-        }
-
-        return false;
+        return TryReserveSlotOnAvailableMachine(out _, out targetTransform);
     }
 
     public WashingMachine GetAvailableMachine()
     {
-        if (primaryMachine != null && primaryMachine.CanAcceptLaundry)
-            return primaryMachine;
-
-        if (IsSecondMachineUnlocked() && secondaryMachine != null && secondaryMachine.CanAcceptLaundry)
-            return secondaryMachine;
-
-        return primaryMachine;
+        for (int i = 0; i < machines.Count; i++)
+        {
+            WashingMachine m = machines[i];
+            if (m != null && m.gameObject.activeInHierarchy && m.CanAcceptLaundry)
+            {
+                return m;
+            }
+        }
+        return null;
     }
 
-    // YENİ: Hem parayı hem de kirlilik değerini hedeflenen makineye geçirir
-    public bool TryAddLaundry(int cashValue = 5, float dirtinessValue = 15f)
+    public bool TryAddLaundry(int cashValue = 5, float dirtinessValue = 2f)
     {
         WashingMachine target = GetAvailableMachine();
-        if (target != null && target.CanAcceptLaundry)
+        if (target != null)
         {
-            return target.TryAddLaundry(cashValue, dirtinessValue); // WashingMachine içindeki metot güncellendi!
+            return target.TryAddLaundry(cashValue, dirtinessValue);
         }
         return false;
     }
 
     public bool ForceStartWash()
     {
-        if (primaryMachine != null && primaryMachine.ForceStartWash()) return true;
-        if (IsSecondMachineUnlocked() && secondaryMachine != null && secondaryMachine.ForceStartWash()) return true;
+        for (int i = 0; i < machines.Count; i++)
+        {
+            WashingMachine m = machines[i];
+            if (m != null && m.gameObject.activeInHierarchy && m.ForceStartWash())
+            {
+                return true;
+            }
+        }
         return false;
     }
 }

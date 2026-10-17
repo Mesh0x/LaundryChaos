@@ -83,5 +83,18 @@ public class SaveManager : MonoBehaviour
         PlayerPrefs.Save();
         LoadAllData();
         Debug.Log("<color=yellow>[SAVE MANAGER]</color> Sadece skill kayıtları sıfırlandı.");
+        // Eski kayıtlı kıyafetleri de sil
+        
+    }
+
+    [ContextMenu("Laundryleri sill")]
+    public void LaundrySil()
+    {
+        LaundryData[] allLaundries = Resources.FindObjectsOfTypeAll<LaundryData>();
+        foreach (var data in allLaundries)
+        {
+            PlayerPrefs.DeleteKey("LaundryUnlocked_" + data.name);
+        }
+        PlayerPrefs.Save();
     }
 }

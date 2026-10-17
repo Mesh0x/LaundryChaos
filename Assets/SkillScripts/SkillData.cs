@@ -41,6 +41,8 @@ public class SkillData : ScriptableObject
 
         HumanThrowSpeed         = 20,
         TigerThrowSpeed         = 21,
+        BabyThrowSpeed          = 24, // YENİ: Bebek Fırlatma Hızı
+        GirlThrowSpeed          = 25, // YENİ: Kız Fırlatma Hızı
         AutoWash                = 22,
         LaundryIncomeMultiplier = 23,
 
@@ -99,7 +101,6 @@ public class SkillData : ScriptableObject
     public bool IsOneTimeSkill()
     {
         return effectType == SkillEffectType.DirectToMachine ||
-               effectType == SkillEffectType.SecondMachine   ||
                effectType == SkillEffectType.AutoWash        ||
                effectType == SkillEffectType.MagnetCursor;
     }
@@ -141,11 +142,15 @@ public class SkillData : ScriptableObject
             case SkillEffectType.WorkerThrowSpeed:
                 recommendedBaseCost = 45; costGrowthMultiplier = 1.36f; break;
 
+            case SkillEffectType.BabyThrowSpeed:
+                recommendedBaseCost = 65; costGrowthMultiplier = 1.38f; break;
+            case SkillEffectType.GirlThrowSpeed:
+                recommendedBaseCost = 90; costGrowthMultiplier = 1.40f; break;
+
             // Kirlilik ve Karga Becerileri
             case SkillEffectType.GroundDirtinessAccumulation:
                 recommendedBaseCost = 25; costGrowthMultiplier = 1.30f; break;
             case SkillEffectType.CrowCount:
-                // Her yeni karga ekleme maliyeti
                 recommendedBaseCost = 60; costGrowthMultiplier = 1.45f; break;
             case SkillEffectType.CrowPoopFrequency:
                 recommendedBaseCost = 30; costGrowthMultiplier = 1.30f; break;
@@ -207,7 +212,7 @@ public class SkillData : ScriptableObject
         switch (effectType)
         {
             case SkillEffectType.CrowCount:
-                return level; // Kaçıncı seviyeyse doğrudan o kadar karga (Lvl 1 = 1 karga, Lvl 5 = 5 karga)
+                return level;
 
             case SkillEffectType.DirtinessMultiplier:
                 return (float)Math.Round(Mathf.Lerp(0.50f, 15.0f, curvedT), 2);
@@ -225,6 +230,8 @@ public class SkillData : ScriptableObject
             case SkillEffectType.HumanThrowSpeed:
             case SkillEffectType.WorkerThrowSpeed:
             case SkillEffectType.TigerThrowSpeed:
+            case SkillEffectType.BabyThrowSpeed:
+            case SkillEffectType.GirlThrowSpeed:
                 return (float)Math.Round(Mathf.Lerp(0.30f, 19.0f, curvedT), 2);
             case SkillEffectType.MachineCapacity:
                 return Mathf.RoundToInt(Mathf.Lerp(3f, 145f, curvedT));
@@ -279,6 +286,8 @@ public class SkillData : ScriptableObject
             SkillEffectType.WorkerThrowSpeed            => "Hyper Throw Training",
             SkillEffectType.HumanThrowSpeed             => "Worker Adrenaline",
             SkillEffectType.TigerThrowSpeed             => "Feral Tiger Instinct",
+            SkillEffectType.BabyThrowSpeed              => "Toddler Tantrum Throw",
+            SkillEffectType.GirlThrowSpeed              => "Rapid Girl Precision",
             SkillEffectType.DirectToMachine             => "Direct Chute System",
             SkillEffectType.LaundryFlySpeed             => "Aerodynamic Folding",
             SkillEffectType.GroundDecayDuration         => "Stain Shield Coating",
@@ -320,6 +329,8 @@ public class SkillData : ScriptableObject
             SkillEffectType.WorkerThrowSpeed            => "Makes workers throw dirty laundry much faster. Insane rapid-fire at level 20!",
             SkillEffectType.HumanThrowSpeed             => "Boosts human worker throwing speed into an unstoppable laundry storm.",
             SkillEffectType.TigerThrowSpeed             => "Makes tigers drop rare pelts at a frantic, high-speed pace.",
+            SkillEffectType.BabyThrowSpeed              => "Makes babies toss dirty clothes and diapers at an energetic, chaotic speed.",
+            SkillEffectType.GirlThrowSpeed              => "Boosts helper girl throwing speed, tossing fashionable clothes rapidly across the floor.",
             SkillEffectType.DirectToMachine             => "Collected laundry flies straight into available washing machines, bypassing the basket.",
             SkillEffectType.LaundryFlySpeed             => "Increases the flying speed of collected clothes through the air.",
             SkillEffectType.GroundDecayDuration         => "Prevents clothes on the floor from decaying and disappearing for a much longer time.",
@@ -331,11 +342,11 @@ public class SkillData : ScriptableObject
             SkillEffectType.LaundryIncomeMultiplier     => "Boosts the base cash value of all clothing types.",
             SkillEffectType.SockIncomeMultiplier        => "Massively increases the cash value of washed Socks.",
             SkillEffectType.BriefIncomeMultiplier       => "Massively increases the cash value of washed Underwear.",
-            SkillEffectType.TShirtIncomeMultiplier      => "Massively increases the cash value of washed T-Shirts.",
-            SkillEffectType.ShortIncomeMultiplier       => "Massively increases the cash value of washed Shorts.",
-            SkillEffectType.HatIncomeMultiplier         => "Massively increases the cash value of washed Hats.",
-            SkillEffectType.PillowIncomeMultiplier      => "Massively increases the cash value of washed Pillows.",
-            SkillEffectType.PantIncomeMultiplier        => "Massively increases the cash value of washed Pants.",
+            SkillEffectType.TShirtIncomeMultiplier      => "Crisp T-Shirt Press",
+            SkillEffectType.ShortIncomeMultiplier       => "Sport Shorts Treatment",
+            SkillEffectType.HatIncomeMultiplier         => "Crown Hat Restoration",
+            SkillEffectType.PillowIncomeMultiplier      => "Velvet Pillow Fluffing",
+            SkillEffectType.PantIncomeMultiplier        => "Denim Master Wash",
             SkillEffectType.SkirtGirlIncomeMultiplier   => "Designer Skirt Care",
             SkillEffectType.TigerPostIncomeMultiplier   => "Skyrockets the payout of rare Tiger Pelts for ultimate endgame grind!",
             _                                           => "Upgrades laundry operations."

@@ -16,11 +16,12 @@ MonoBehaviour:
   skillID: HumanThrowSpeed
   skillName: Worker Adrenaline
   description: Boosts human worker throwing speed into an unstoppable laundry storm.
-  icon: {fileID: 5369536570672415232, guid: 5338c7cdfcb53cf43b0e256ee17b1657, type: 3}
+  icon: {fileID: -3608003258228356031, guid: a0ce0abd8e6a28c488be7ccbdfdd1688, type: 3}
   maxLevel: 20
   baseCost: 45
   costs: 2d0000003c00000055000000730000009b000000d20000001d010000810100000d020000d5020000cf0300002d0500000807000092090000fd0c0000ad11000038180000d0200000882c00008c3c0000
   effectType: 20
+  prerequisiteSkill: {fileID: 0}
   targetLaundry: {fileID: 0}
   levelsValue:
   - 0.68

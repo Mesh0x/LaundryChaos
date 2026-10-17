@@ -52,7 +52,6 @@ public class BasketManager : MonoBehaviour
     private int _currentBasketCount = 0;
     private int _reservedCount = 0;
 
-    // YENİ YAPI: Sepet artık (Para Değeri, Kirlilik Değeri) çiftini (Tuple) sırayla saklar!
     private Queue<(int cash, float dirtiness)> _basketLaundryData = new Queue<(int, float)>();
 
     private bool _isMoving = false; 
@@ -140,7 +139,6 @@ public class BasketManager : MonoBehaviour
         return true;
     }
 
-    // YENİ METOT: Hem para hem de kirlilik bilgisini sepete koyar
     public bool TryAddLaundryToBasket(int cashValue, float dirtinessValue)
     {
         if (_isMoving || _isUnloading) return false;
@@ -206,102 +204,108 @@ public class BasketManager : MonoBehaviour
         }
     }
 
+    // DÜZELTİLDİ: Bir makine dolarsa ve sepette hala çamaşır varsa sıradaki boş makineye kayar!
     private IEnumerator GoToMachineRoutine()
     {
-        _isMoving = true; 
-        Transform targetMachine = WashingMachineManager.Instance != null ? WashingMachineManager.Instance.MachineTarget : null;
-        
-        if (targetMachine == null)
-        {
-            _isMoving = false; 
-            yield break;
-        }
+        _isMoving = true;
 
         float basketSpeedBonus = SkillTreeManager.Instance != null ? SkillTreeManager.Instance.GetTotalEffectValue(SkillData.SkillEffectType.BasketSpeed) : 0f;
         float finalMoveSpeed = basketMoveSpeed * (1f + basketSpeedBonus);
 
-        while (Vector3.Distance(transform.position, targetMachine.position) > 0.2f)
+        while (_currentBasketCount > 0 && WashingMachineManager.Instance != null && !WashingMachineManager.Instance.IsMachineFull)
         {
-            transform.position = Vector3.MoveTowards(transform.position, targetMachine.position, finalMoveSpeed * Time.deltaTime);
-            yield return null;
-        }
-        transform.position = targetMachine.position;
+            WashingMachine activeTargetMachine = WashingMachineManager.Instance.GetAvailableMachine();
+            if (activeTargetMachine == null) break;
 
-        _isUnloading = true;
-        Quaternion targetRot = Quaternion.Euler(0f, 0f, dumpRotationAngle);
-        while (Quaternion.Angle(transform.rotation, targetRot) > 1f)
-        {
-            transform.rotation = Quaternion.Lerp(transform.rotation, targetRot, rotationSpeed * Time.deltaTime);
-            yield return null;
-        }
-        transform.rotation = targetRot; 
+            Transform targetTransform = activeTargetMachine.MachineTarget;
 
-        while (_currentBasketCount > 0)
-        {
-            if (WashingMachineManager.Instance == null || WashingMachineManager.Instance.IsMachineFull)
+            // 1. Uygun olan makinenin önüne git
+            while (Vector3.Distance(transform.position, targetTransform.position) > 0.2f)
             {
-                break;
+                transform.position = Vector3.MoveTowards(transform.position, targetTransform.position, finalMoveSpeed * Time.deltaTime);
+                yield return null;
             }
+            transform.position = targetTransform.position;
 
-            int dumpAmount = Mathf.Min(5, _currentBasketCount);
-            bool batchAccepted = false;
-            Vector3 spawnPos = basketTarget != null ? basketTarget.position : transform.position;
-
-            for (int i = 0; i < dumpAmount; i++)
+            // 2. Sepeti eğ
+            _isUnloading = true;
+            Quaternion targetRot = Quaternion.Euler(0f, 0f, dumpRotationAngle);
+            while (Quaternion.Angle(transform.rotation, targetRot) > 1f)
             {
-                if (_currentBasketCount <= 0 || WashingMachineManager.Instance.IsMachineFull) break;
+                transform.rotation = Quaternion.Lerp(transform.rotation, targetRot, rotationSpeed * Time.deltaTime);
+                yield return null;
+            }
+            transform.rotation = targetRot;
 
-                _currentBasketCount--;
-                UpdateBasketCounterDisplay();
-                UpdateBasketVisual(); 
+            // 3. Bu makine dolana veya sepet bitene kadar içine çamaşır dök
+            while (_currentBasketCount > 0 && activeTargetMachine.CanAcceptLaundry)
+            {
+                int dumpAmount = Mathf.Min(5, _currentBasketCount);
+                bool batchAccepted = false;
+                Vector3 spawnPos = basketTarget != null ? basketTarget.position : transform.position;
 
-                batchAccepted = true;
-                if (SoundManager.Instance != null)
+                for (int i = 0; i < dumpAmount; i++)
                 {
-                    SoundManager.Instance.PlayBasketDumpSound();
-                }
+                    if (_currentBasketCount <= 0 || !activeTargetMachine.CanAcceptLaundry) break;
 
-                int realValue = 5; 
-                float realDirtiness = 15f;
-                if (_basketLaundryData.Count > 0) 
-                {
-                    var data = _basketLaundryData.Dequeue();
-                    realValue = data.cash;
-                    realDirtiness = data.dirtiness;
-                }
-
-                // Makineye hem parayı hem de içindeki kirliliği devret!
-                WashingMachineManager.Instance.TryAddLaundry(realValue, realDirtiness);
-
-                if (laundryPrefab != null)
-                {
-                    Vector3 randomOffset = new Vector3(UnityEngine.Random.Range(-0.2f, 0.2f), UnityEngine.Random.Range(-0.2f, 0.2f), 0f);
-                    Vector3 finalMachinePos = targetMachine.position + randomOffset;
-                    GameObject visualLaundry = Instantiate(laundryPrefab, spawnPos, Quaternion.identity);
-
-                    SpriteRenderer flyingSr = visualLaundry.GetComponent<SpriteRenderer>();
-                    if (flyingSr != null)
+                    int realValue = 5;
+                    float realDirtiness = 2f;
+                    if (_basketLaundryData.Count > 0)
                     {
-                        flyingSr.sortingLayerName = flyingLaundryLayerName;
-                        flyingSr.sortingOrder = 100;
+                        var data = _basketLaundryData.Dequeue();
+                        realValue = data.cash;
+                        realDirtiness = data.dirtiness;
                     }
-                    
-                    LaundryBomb oldBomb = visualLaundry.GetComponent<LaundryBomb>();
-                    if (oldBomb != null) Destroy(oldBomb);
 
-                    BasketLaundryEffect fx = visualLaundry.AddComponent<BasketLaundryEffect>();
-                    float randomArc = UnityEngine.Random.Range(0.6f, 1.4f);
-                    float randomDuration = UnityEngine.Random.Range(0.35f, 0.5f);
-                    fx.SetupEffect(spawnPos, finalMachinePos, randomDuration, randomArc);
+                    // Doğrudan önünde durduğumuz makineye ekle!
+                    if (activeTargetMachine.TryAddLaundry(realValue, realDirtiness))
+                    {
+                        _currentBasketCount--;
+                        UpdateBasketCounterDisplay();
+                        UpdateBasketVisual();
+                        batchAccepted = true;
+
+                        if (SoundManager.Instance != null)
+                        {
+                            SoundManager.Instance.PlayBasketDumpSound();
+                        }
+
+                        if (laundryPrefab != null)
+                        {
+                            Vector3 randomOffset = new Vector3(UnityEngine.Random.Range(-0.2f, 0.2f), UnityEngine.Random.Range(-0.2f, 0.2f), 0f);
+                            Vector3 finalMachinePos = targetTransform.position + randomOffset;
+                            GameObject visualLaundry = Instantiate(laundryPrefab, spawnPos, Quaternion.identity);
+
+                            SpriteRenderer flyingSr = visualLaundry.GetComponent<SpriteRenderer>();
+                            if (flyingSr != null)
+                            {
+                                flyingSr.sortingLayerName = flyingLaundryLayerName;
+                                flyingSr.sortingOrder = 100;
+                            }
+
+                            LaundryBomb oldBomb = visualLaundry.GetComponent<LaundryBomb>();
+                            if (oldBomb != null) Destroy(oldBomb);
+
+                            BasketLaundryEffect fx = visualLaundry.AddComponent<BasketLaundryEffect>();
+                            float randomArc = UnityEngine.Random.Range(0.6f, 1.4f);
+                            float randomDuration = UnityEngine.Random.Range(0.35f, 0.5f);
+                            fx.SetupEffect(spawnPos, finalMachinePos, randomDuration, randomArc);
+                        }
+                    }
+                    else
+                    {
+                        break;
+                    }
                 }
-            }
 
-            if (batchAccepted) yield return new WaitForSeconds(unloadDelay); 
-            else break; 
+                if (batchAccepted) yield return new WaitForSeconds(unloadDelay);
+                else break;
+            }
         }
 
         if (_currentBasketCount == 0) _basketLaundryData.Clear();
 
+        // 4. Sepeti düzelt ve başlangıç yerine dön
         Quaternion originalRot = Quaternion.identity; 
         while (Quaternion.Angle(transform.rotation, originalRot) > 1f)
         {
