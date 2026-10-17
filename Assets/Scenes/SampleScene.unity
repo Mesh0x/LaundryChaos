@@ -1735,7 +1735,7 @@ MonoBehaviour:
   m_BlendStyleIndex: 0
   m_FalloffIntensity: 0.5
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 1.06
+  m_Intensity: 1.05
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
   m_ApplyToSortingLayers: 00000000a50a72a88fbf0a8a6da03470274860d469cc6f1aa16cf3ce
@@ -6427,7 +6427,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.6945277, y: 0.9268595}
   m_AnchorMax: {x: 0.6945277, y: 0.9268595}
-  m_AnchoredPosition: {x: -5.200001, y: -10.799988}
+  m_AnchoredPosition: {x: -5.200001, y: -10.800049}
   m_SizeDelta: {x: 239.3047, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &640523140
@@ -21946,7 +21946,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.349, y: 0.9302811}
   m_AnchorMax: {x: 0.349, y: 0.9302811}
-  m_AnchoredPosition: {x: -5.200001, y: -13.799988}
+  m_AnchoredPosition: {x: -5.200001, y: -13.800049}
   m_SizeDelta: {x: 239.3047, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2082695600
