@@ -10,8 +10,8 @@ public class SoundManager : MonoBehaviour
 
     [Header("Pitch Scaling (Kombo Toplama)")]
     [SerializeField] private float basePitch = 1.0f;
-    [SerializeField] private float pitchStep = 0.045f; // Eski 0.07f yerine daha tatlı yükselir
-    [SerializeField] private float maxPitch = 1.45f;   // Eski 1.85f yerine kulağı tırmalamayan üst tavan
+    [SerializeField] private float pitchStep = 0.045f;
+    [SerializeField] private float maxPitch = 1.45f;
     [SerializeField] private float pitchResetTime = 0.5f;
 
     // Ses Ayarları
@@ -25,6 +25,7 @@ public class SoundManager : MonoBehaviour
     private AudioClip _generatedCashClip;
     private AudioClip _generatedUpgradeClip;
     private AudioClip _generatedClickClip;
+    private AudioClip _generatedLandClip; // Yere inme / çakılma sesi
 
     private float _currentPitch;
     private float _lastCollectTime;
@@ -49,13 +50,12 @@ public class SoundManager : MonoBehaviour
         if (pitchSfxSource == null)
             pitchSfxSource = gameObject.AddComponent<AudioSource>();
 
-        // Kayıtlı ses seviyesini yükle ve AudioSource'lara aktar
         _sfxVolume = PlayerPrefs.GetFloat(SfxVolumeKey, 0.8f);
         ApplyVolume();
 
         _currentPitch = basePitch;
 
-        // Tüm sesleri matematiksel formüllerle bellekte üret
+        // Tüm sesleri bellekte üret
         GenerateProceduralAudioClips();
     }
 
@@ -67,9 +67,6 @@ public class SoundManager : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Settings slider'ından çağrılır: Tüm ses efektlerinin sesini günceller.
-    /// </summary>
     public void SetVolume(float volume)
     {
         _sfxVolume = Mathf.Clamp01(volume);
@@ -94,33 +91,29 @@ public class SoundManager : MonoBehaviour
         _generatedCashClip = CreateCashCoinSound();
         _generatedUpgradeClip = CreateUpgradeFanfareSound();
         _generatedClickClip = CreateButtonClickSound();
+        _generatedLandClip = CreateLandThudSound();
     }
 
-    // 1. Çamaşır Alma: Tok, pürüzsüz ve kadifemsi baloncuk pop sesi (Cırtlak tizler törpülendi)
+    // 1. Çamaşır Alma
     private AudioClip CreateCollectBubbleSound()
     {
         float duration = 0.085f;
         int sampleCount = Mathf.RoundToInt(SampleRate * duration);
         float[] samples = new float[sampleCount];
 
-        // Frekans aralığı daha tok ve sıcak tutuldu (280Hz -> 520Hz)
         float startFreq = 280f;
         float endFreq = 520f;
 
         for (int i = 0; i < sampleCount; i++)
         {
             float t = (float)i / sampleCount;
-
-            // Logaritmik frekans kayması: Başta hızlı yükselir, sonra yumuşar
             float currentFreq = Mathf.Lerp(startFreq, endFreq, Mathf.Pow(t, 0.45f));
             float phase = 2f * Mathf.PI * currentFreq * (i / (float)SampleRate);
 
-            // Yumuşak açılış ve kadifemsi sönümleme
             float attack = Mathf.Clamp01(t * 18f);
             float decay = Mathf.Pow(1f - t, 2.4f);
             float envelope = attack * decay;
 
-            // Ana ton + tokluk veren alt harmonik gövde sinüsü
             float primaryTone = Mathf.Sin(phase);
             float warmSubTone = Mathf.Sin(phase * 0.5f) * 0.35f;
 
@@ -132,7 +125,7 @@ public class SoundManager : MonoBehaviour
         return clip;
     }
 
-    // 2. Sepet Boşaltma: Tok, seri bas pıtırtısı
+    // 2. Sepet Boşaltma
     private AudioClip CreateBasketDumpSound()
     {
         float duration = 0.05f;
@@ -157,15 +150,15 @@ public class SoundManager : MonoBehaviour
         return clip;
     }
 
-    // 3. Para/Makine: Metalik çift tınlama (FM sentezi / iki çan frekansı)
+    // 3. Para/Makine
     private AudioClip CreateCashCoinSound()
     {
         float duration = 0.35f;
         int sampleCount = Mathf.RoundToInt(SampleRate * duration);
         float[] samples = new float[sampleCount];
 
-        float freqA = 1318.5f; // E6
-        float freqB = 1975.5f; // B6
+        float freqA = 1318.5f;
+        float freqB = 1975.5f;
 
         for (int i = 0; i < sampleCount; i++)
         {
@@ -185,7 +178,7 @@ public class SoundManager : MonoBehaviour
         return clip;
     }
 
-    // 4. Upgrade: Yükselen neşeli arpej (C5 -> E5 -> G5 -> C6)
+    // 4. Upgrade
     private AudioClip CreateUpgradeFanfareSound()
     {
         float noteDuration = 0.065f;
@@ -216,7 +209,7 @@ public class SoundManager : MonoBehaviour
         return clip;
     }
 
-    // 5. Buton Tıklaması: Çok kısa, temiz arayüz çıtırtısı
+    // 5. Buton Tıklaması
     private AudioClip CreateButtonClickSound()
     {
         float duration = 0.035f;
@@ -231,6 +224,40 @@ public class SoundManager : MonoBehaviour
         }
 
         AudioClip clip = AudioClip.Create("Synth_Click", sampleCount, 1, SampleRate, false);
+        clip.SetData(samples, 0);
+        return clip;
+    }
+
+    // 6. Yere İniş: Tok, esnek çizgi film tarzı darbe/yaylanma sesi (Thud / Plop)
+    private AudioClip CreateLandThudSound()
+    {
+        float duration = 0.12f;
+        int sampleCount = Mathf.RoundToInt(SampleRate * duration);
+        float[] samples = new float[sampleCount];
+
+        // 160Hz'den 55Hz'e hızlı düşen tok bas dalgası
+        float startFreq = 160f;
+        float endFreq = 55f;
+
+        for (int i = 0; i < sampleCount; i++)
+        {
+            float t = (float)i / sampleCount;
+
+            // Hızlı frekans düşüşü (Darbe hissi verir)
+            float currentFreq = Mathf.Lerp(startFreq, endFreq, Mathf.Pow(t, 0.4f));
+            float phase = 2f * Mathf.PI * currentFreq * (i / (float)SampleRate);
+
+            // Anında vuran, hızla sönümlenen ses zarfı
+            float envelope = Mathf.Pow(1f - t, 3.2f);
+
+            // Tok ana bas + hafif organik gövde dolgusu
+            float baseThud = Mathf.Sin(phase);
+            float harmonic = Mathf.Sin(phase * 0.5f) * 0.4f;
+
+            samples[i] = (baseThud + harmonic) * envelope * 0.5f;
+        }
+
+        AudioClip clip = AudioClip.Create("Synth_LandThud", sampleCount, 1, SampleRate, false);
         clip.SetData(samples, 0);
         return clip;
     }
@@ -280,6 +307,15 @@ public class SoundManager : MonoBehaviour
 
         sfxSource.pitch = 1.0f;
         sfxSource.PlayOneShot(_generatedClickClip);
+    }
+
+    public void PlayCharacterLandSound()
+    {
+        if (_generatedLandClip == null || sfxSource == null) return;
+
+        // Her inişte minik rastgele pitch değişimi ile sesin doğallığını artır
+        sfxSource.pitch = Random.Range(0.92f, 1.08f);
+        sfxSource.PlayOneShot(_generatedLandClip);
     }
 
     #endregion

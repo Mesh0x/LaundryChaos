@@ -213,7 +213,8 @@ public class LaundryBomb : MonoBehaviour
 
             transform.position = Vector3.MoveTowards(transform.position, destinationPos, currentMoveSpeed * Time.deltaTime);
 
-            if (Vector3.Distance(transform.position, destinationPos) < 0.2f)
+            // HEDEFE VARIŞ KONTROLÜ
+            if (Vector3.Distance(transform.position, destinationPos) < 0.25f)
             {
                 int itemValue = _myInventoryData != null ? _myInventoryData.cashValue : 5;
 
@@ -232,6 +233,14 @@ public class LaundryBomb : MonoBehaviour
                     }
 
                     if (!added && BasketManager.Instance != null)
+                    {
+                        BasketManager.Instance.TryAddLaundryToBasket(itemValue, _currentDirtiness);
+                    }
+                }
+                else
+                {
+                    // DÜZELTİLEN KISIM: Çamaşır sepete vardı, sepete ekle!
+                    if (BasketManager.Instance != null)
                     {
                         BasketManager.Instance.TryAddLaundryToBasket(itemValue, _currentDirtiness);
                     }

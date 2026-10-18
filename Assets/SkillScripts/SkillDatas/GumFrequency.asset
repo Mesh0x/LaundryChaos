@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d76c53aeba9c1d74db867bb150b67c70, type: 3}
+  m_Name: GumFrequency
+  m_EditorClassIdentifier: 
+  freeUnlockInEditor: 0
+  skillID: GumThrower
+  skillName: Chain Chewer
+  description: Kids chew and blow sticky bubblegum much faster, throwing them at
+    a rapid pace.
+  icon: {fileID: 6126956092993278817, guid: 42b7b81b0e6d7454d80cfe064321c985, type: 3}
+  maxLevel: 20
+  baseCost: 35
+  costs: 230000002e0000003c00000050000000690000008c000000b9000000f500000045010000a901000026020000ee020000cf03000014050000a4060000ca0800009f0b0000550f000050140000901a0000
+  effectType: 51
+  prerequisiteSkill: {fileID: 11400000, guid: 80ae37ab7e67bc64785f52f6c0ef4eeb, type: 2}
+  targetLaundry: {fileID: 0}
+  levelsValue:
+  - 0.3
+  - 0.44
+  - 0.61
+  - 0.79
+  - 0.99
+  - 1.2
+  - 1.43
+  - 1.66
+  - 1.9
+  - 2.15
+  - 2.41
+  - 2.67
+  - 2.94
+  - 3.22
+  - 3.5
+  - 3.79
+  - 4.09
+  - 4.39
+  - 4.69
+  - 5

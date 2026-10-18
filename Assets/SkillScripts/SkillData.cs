@@ -23,28 +23,28 @@ public class SkillData : ScriptableObject
 
     public enum SkillEffectType
     {
-        MachineSpeed            = 0,
-        BasketSpeed             = 1,
-        IncomeMultiplier        = 2, 
-        ExtraXPReward           = 3,
-        MaxGroundLimit          = 4,
-        MachineCapacity         = 5,
-        WorkerThrowSpeed        = 6,
+        MachineSpeed             = 0,
+        BasketSpeed              = 1,
+        IncomeMultiplier         = 2, 
+        ExtraXPReward            = 3,
+        MaxGroundLimit           = 4,
+        MachineCapacity          = 5,
+        WorkerThrowSpeed         = 6,
 
-        DirectToMachine         = 7,
-        LaundryFlySpeed         = 8,
-        GroundDecayDuration     = 9,
-        CriticalCashChance      = 10,
-        InstantWashChance       = 11,
-        SecondMachine           = 12,
-        MagnetCursor            = 13,
+        DirectToMachine          = 7,
+        LaundryFlySpeed          = 8,
+        GroundDecayDuration      = 9,
+        CriticalCashChance       = 10,
+        InstantWashChance        = 11,
+        SecondMachine            = 12,
+        MagnetCursor             = 13,
 
-        HumanThrowSpeed         = 20,
-        TigerThrowSpeed         = 21,
-        BabyThrowSpeed          = 24, // YENİ: Bebek Fırlatma Hızı
-        GirlThrowSpeed          = 25, // YENİ: Kız Fırlatma Hızı
-        AutoWash                = 22,
-        LaundryIncomeMultiplier = 23,
+        HumanThrowSpeed          = 20,
+        TigerThrowSpeed          = 21,
+        BabyThrowSpeed           = 24,
+        GirlThrowSpeed           = 25,
+        AutoWash                 = 22,
+        LaundryIncomeMultiplier  = 23,
 
         SockIncomeMultiplier      = 30, 
         BriefIncomeMultiplier     = 35, 
@@ -62,7 +62,12 @@ public class SkillData : ScriptableObject
         DetergentPerDirtiness       = 42,
         CrowPoopFrequency           = 43,
         CrowPoopPotency             = 44,
-        CrowCount                   = 45  // Sahadaki aktif karga sayısı (1 -> maxLevel)
+        CrowCount                   = 45,
+
+        // --- SAKIZ ATAN ÇOCUK SİSTEMİ ---
+        GumKidCount                 = 50, // Sahadaki aktif çocuk sayısı (1 -> maxLevel)
+        GumFrequency                = 51, // Sakız fırlatma hızı / sıklığı
+        GumPotency                  = 52  // Sakızın uyguladığı leke ve kirlilik gücü
     }
 
     [Header("Effect Settings")]
@@ -161,6 +166,14 @@ public class SkillData : ScriptableObject
             case SkillEffectType.DetergentPerDirtiness:
                 recommendedBaseCost = 85; costGrowthMultiplier = 1.40f; break;
 
+            // Sakız Atan Çocuk Becerileri (Karga ile eşdeğer ekonomi eğrisi)
+            case SkillEffectType.GumKidCount:
+                recommendedBaseCost = 75; costGrowthMultiplier = 1.45f; break;
+            case SkillEffectType.GumFrequency:
+                recommendedBaseCost = 35; costGrowthMultiplier = 1.32f; break;
+            case SkillEffectType.GumPotency:
+                recommendedBaseCost = 55; costGrowthMultiplier = 1.36f; break;
+
             case SkillEffectType.SockIncomeMultiplier:      
                 recommendedBaseCost = 20; costGrowthMultiplier = 1.32f; break;
             case SkillEffectType.BriefIncomeMultiplier:     
@@ -197,7 +210,7 @@ public class SkillData : ScriptableObject
             case SkillEffectType.DirectToMachine:
                 recommendedBaseCost = 2200; costGrowthMultiplier = 1f; break;
             case SkillEffectType.SecondMachine:
-                recommendedBaseCost = 6500; costGrowthMultiplier = 1f; break;
+                recommendedBaseCost = 1500; costGrowthMultiplier = 1.6f; break;
 
             default:
                 recommendedBaseCost = 40; costGrowthMultiplier = 1.35f; break;
@@ -212,6 +225,7 @@ public class SkillData : ScriptableObject
         switch (effectType)
         {
             case SkillEffectType.CrowCount:
+            case SkillEffectType.GumKidCount:
                 return level;
 
             case SkillEffectType.DirtinessMultiplier:
@@ -220,17 +234,18 @@ public class SkillData : ScriptableObject
                 return (float)Math.Round(Mathf.Lerp(2.0f, 40.0f, curvedT), 2);
             case SkillEffectType.DetergentPerDirtiness:
                 return (float)Math.Round(Mathf.Lerp(0.20f, 5.0f, curvedT), 2);
+            
             case SkillEffectType.CrowPoopFrequency:
+            case SkillEffectType.GumFrequency:
                 return (float)Math.Round(Mathf.Lerp(0.20f, 5.0f, curvedT), 2);
+
             case SkillEffectType.CrowPoopPotency:
+            case SkillEffectType.GumPotency:
                 return (float)Math.Round(Mathf.Lerp(10f, 180f, curvedT), 1);
 
-            // DENGELEME 1: Yerdeki maksimum eşya sınırı 1000'den 350'ye düşürüldü
             case SkillEffectType.MaxGroundLimit:
                 return Mathf.RoundToInt(Mathf.Lerp(15f, 350f, curvedT));
 
-            // DENGELEME 2: Fırlatma hızları 19.0'dan 8.5'e düşürüldü (8.5 kat hız bile çok yüksek bir rakamdır)
-            // DENGELEME 2: Fırlatma hızları 8.5'ten 11.0'a çıkarıldı (Biraz daha seri ama FPS'i çökertmeyen tatlı nokta)
             case SkillEffectType.HumanThrowSpeed:
             case SkillEffectType.WorkerThrowSpeed:
             case SkillEffectType.TigerThrowSpeed:
@@ -252,12 +267,10 @@ public class SkillData : ScriptableObject
             case SkillEffectType.InstantWashChance:
                 return (float)Math.Round(Mathf.Lerp(0.015f, 0.35f, t), 3);
 
-            // DENGELEME 3: Hızdan kaybedilen geliri telafi etmek için genel gelir ve XP çarpanı artırıldı (8.0 -> 12.0)
             case SkillEffectType.IncomeMultiplier:
             case SkillEffectType.ExtraXPReward:
                 return (float)Math.Round(Mathf.Lerp(0.20f, 12.0f, curvedT), 2);
 
-            // DENGELEME 4: Kıyafetlere özel gelir çarpanları ciddi oranda artırıldı (15.0 -> 25.0)
             case SkillEffectType.SockIncomeMultiplier:
             case SkillEffectType.BriefIncomeMultiplier:
             case SkillEffectType.TShirtIncomeMultiplier:
@@ -285,6 +298,11 @@ public class SkillData : ScriptableObject
             SkillEffectType.DetergentPerDirtiness       => "Foam Extractor",
             SkillEffectType.CrowPoopFrequency           => "Aggressive Digestion",
             SkillEffectType.CrowPoopPotency             => "Toxic Splat",
+            
+            SkillEffectType.GumKidCount                 => "Troublemaker Squad",
+            SkillEffectType.GumFrequency                => "Chain Chewer",
+            SkillEffectType.GumPotency                  => "Mega Splat Bubble",
+
             SkillEffectType.MachineSpeed                => "Turbo Spin Motor",
             SkillEffectType.MachineCapacity             => "Heavy-Duty Drum",
             SkillEffectType.BasketSpeed                 => "Swift Basket Wheels",
@@ -328,12 +346,17 @@ public class SkillData : ScriptableObject
             SkillEffectType.DetergentPerDirtiness       => "Washing machines become more efficient at extracting detergent from heavily soiled laundry.",
             SkillEffectType.CrowPoopFrequency           => "Makes the crows poop much more frequently across the laundromat floor.",
             SkillEffectType.CrowPoopPotency             => "Greatly increases the dirtiness amount applied to laundry hit by crow droppings.",
+            
+            SkillEffectType.GumKidCount                 => "Hires street kids to hang around and spit sticky gum across the shop floor. More kids per level!",
+            SkillEffectType.GumFrequency                => "Kids chew and blow sticky bubblegum much faster, throwing them at a rapid pace.",
+            SkillEffectType.GumPotency                  => "Makes bubblegum larger and extra sticky, heavily increasing dirtiness applied on splash.",
+
             SkillEffectType.MachineSpeed                => "Drastically reduces the 8s base washing time. Turns the washer into a jet engine at max level!",
             SkillEffectType.MachineCapacity             => "Expands the 5-item drum capacity up to a massive 150-item industrial load.",
             SkillEffectType.BasketSpeed                 => "Increases basket movement and transfer speed across the laundromat.",
             SkillEffectType.IncomeMultiplier            => "Multiplies total cash earned from all completed wash cycles.",
             SkillEffectType.ExtraXPReward               => "Boosts experience points gained from collecting and washing laundry.",
-            SkillEffectType.MaxGroundLimit              => "Massively expands floor space up to 1,000 items so fast workers never get blocked!",
+            SkillEffectType.MaxGroundLimit              => "Expands floor space up to 350 items so fast workers never get blocked!",
             SkillEffectType.WorkerThrowSpeed            => "Makes workers throw dirty laundry much faster. Insane rapid-fire at level 20!",
             SkillEffectType.HumanThrowSpeed             => "Boosts human worker throwing speed into an unstoppable laundry storm.",
             SkillEffectType.TigerThrowSpeed             => "Makes tigers drop rare pelts at a frantic, high-speed pace.",

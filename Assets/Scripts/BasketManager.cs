@@ -52,14 +52,15 @@ public class BasketManager : MonoBehaviour
     private int _currentBasketCount = 0;
     private int _reservedCount = 0;
 
-    private Queue<(int cash, float dirtiness)> _basketLaundryData = new Queue<(int, float)>();
+    private readonly Queue<(int cash, float dirtiness)> _basketLaundryData = new Queue<(int, float)>();
 
     private bool _isMoving = false; 
     private bool _isUnloading = false; 
+    private Coroutine _currentMoveRoutine;
 
     public bool IsBasketFull => (_currentBasketCount + _reservedCount) >= basketMaxCapacity;
     public bool IsBasketBusy => _isMoving || _isUnloading;
-    public Transform BasketTarget => basketTarget;
+    public Transform BasketTarget => basketTarget != null ? basketTarget : transform;
 
     public int CurrentUpgradeCost => _currentUpgradeCost;
     public int BasketMaxCapacity => basketMaxCapacity;
@@ -69,7 +70,7 @@ public class BasketManager : MonoBehaviour
     private void Awake()
     {
         if (Instance == null) Instance = this;
-        else Destroy(gameObject);
+        else { Destroy(gameObject); return; }
 
         _basketSpriteRenderer = GetComponent<SpriteRenderer>();
         _propBlock = new MaterialPropertyBlock();
@@ -77,6 +78,15 @@ public class BasketManager : MonoBehaviour
         if (emptyBasketSprite == null && _basketSpriteRenderer != null)
         {
             emptyBasketSprite = _basketSpriteRenderer.sprite;
+        }
+
+        if (basketCountText == null)
+        {
+            basketCountText = GetComponentInChildren<TextMeshPro>();
+            if (basketCountText == null)
+            {
+                Debug.LogWarning("<color=red>[BasketManager]</color> basketCountText Inspector'da BOŞ! Sayaç ekranda görünmeyebilir.");
+            }
         }
 
         basketMaxCapacity = PlayerPrefs.GetInt("Saved_BasketCapacity", 10);
@@ -96,6 +106,10 @@ public class BasketManager : MonoBehaviour
         if (basketCountText != null)
         {
             basketCountText.text = $"{_currentBasketCount}/{basketMaxCapacity}";
+        }
+        else
+        {
+            Debug.LogError("<color=red>[BasketManager HATA]</color> basketCountText NULL olduğu için ekrana sayı yazılamıyor!");
         }
     }
 
@@ -117,9 +131,8 @@ public class BasketManager : MonoBehaviour
     {
         if (GameManager.Instance == null) return;
 
-        if (GameManager.Instance.CurrentCash >= _currentUpgradeCost)
+        if (GameManager.Instance.SpendCash(_currentUpgradeCost))
         {
-            GameManager.Instance.SpendCash(_currentUpgradeCost);
             basketMaxCapacity += capacityIncreaseStep;
             _currentUpgradeCost = Mathf.RoundToInt(_currentUpgradeCost * upgradeCostMultiplier);
 
@@ -134,19 +147,33 @@ public class BasketManager : MonoBehaviour
 
     public bool TryReserveSlot()
     {
-        if (IsBasketBusy || IsBasketFull) return false;
+        if (IsBasketBusy || IsBasketFull)
+        {
+            Debug.Log($"<color=orange>[BasketManager]</color> Rezervasyon reddedildi! Busy: {IsBasketBusy}, Full: {IsBasketFull} (Mevcut: {_currentBasketCount}, Rezerv: {_reservedCount}, Kapasite: {basketMaxCapacity})");
+            return false;
+        }
         _reservedCount++; 
+        Debug.Log($"<color=cyan>[BasketManager]</color> Slot rezerve edildi. Toplam Rezerv: {_reservedCount}");
         return true;
     }
 
-    public bool TryAddLaundryToBasket(int cashValue, float dirtinessValue)
+   public bool TryAddLaundryToBasket(int cashValue, float dirtinessValue)
     {
-        if (_isMoving || _isUnloading) return false;
+        Debug.Log($"<color=yellow>[BasketManager]</color> TryAddLaundryToBasket ÇAĞRILDI! Gelen: {cashValue}$ | Önceki Sayı: {_currentBasketCount}/{basketMaxCapacity}");
 
+        if (_currentBasketCount >= basketMaxCapacity)
+        {
+            Debug.LogWarning("<color=red>[BasketManager RED]</color> Sepet tamamen dolu!");
+            return false;
+        }
+
+        // Rezervasyonu erit (0'ın altına düşürmeden)
         if (_reservedCount > 0) _reservedCount--;
-        _currentBasketCount++;
         
+        _currentBasketCount++;
         _basketLaundryData.Enqueue((cashValue, dirtinessValue));
+
+        Debug.Log($"<color=green>[BasketManager BAŞARILI]</color> YENİ SAYI: <b>{_currentBasketCount}/{basketMaxCapacity}</b> (Kalan Rezerv: {_reservedCount})");
 
         UpdateBasketCounterDisplay();
         UpdateBasketVisual();
@@ -156,13 +183,8 @@ public class BasketManager : MonoBehaviour
 
         if (_currentBasketCount >= basketMaxCapacity)
         {
-            _currentBasketCount = basketMaxCapacity; 
             _reservedCount = 0; 
-
-            if (WashingMachineManager.Instance != null && !WashingMachineManager.Instance.IsMachineFull)
-            {
-                StartCoroutine(GoToMachineRoutine());
-            }
+            TriggerGoToMachine();
         }
 
         return true;
@@ -174,10 +196,17 @@ public class BasketManager : MonoBehaviour
     private void OnMouseDown()
     {
         if (_currentBasketCount == 0 || IsBasketBusy) return;
-        if (WashingMachineManager.Instance != null && WashingMachineManager.Instance.IsMachineFull) return; 
+        TriggerGoToMachine();
+    }
 
-        _reservedCount = 0; 
-        StartCoroutine(GoToMachineRoutine());
+    private void TriggerGoToMachine()
+    {
+        if (_isMoving || _isUnloading) return;
+        if (WashingMachineManager.Instance != null && WashingMachineManager.Instance.IsMachineFull) return;
+
+        _reservedCount = 0;
+        if (_currentMoveRoutine != null) StopCoroutine(_currentMoveRoutine);
+        _currentMoveRoutine = StartCoroutine(GoToMachineRoutine());
     }
 
     private void ShowHighlight(bool enable)
@@ -192,25 +221,24 @@ public class BasketManager : MonoBehaviour
 
     private void Update()
     {
-        bool isDirectToMachine = SkillTreeManager.Instance != null && SkillTreeManager.Instance.GetLevelByEffectType(SkillData.SkillEffectType.DirectToMachine) > 0;
+        bool isDirectToMachine = SkillTreeManager.Instance != null && 
+                                 SkillTreeManager.Instance.GetLevelByEffectType(SkillData.SkillEffectType.DirectToMachine) > 0;
         if (isDirectToMachine) return;
 
         if (_currentBasketCount >= basketMaxCapacity && !_isMoving && !_isUnloading)
         {
-            if (WashingMachineManager.Instance != null && !WashingMachineManager.Instance.IsMachineFull)
-            {
-                StartCoroutine(GoToMachineRoutine());
-            }
+            TriggerGoToMachine();
         }
     }
 
-    // DÜZELTİLDİ: Bir makine dolarsa ve sepette hala çamaşır varsa sıradaki boş makineye kayar!
     private IEnumerator GoToMachineRoutine()
     {
         _isMoving = true;
 
-        float basketSpeedBonus = SkillTreeManager.Instance != null ? SkillTreeManager.Instance.GetTotalEffectValue(SkillData.SkillEffectType.BasketSpeed) : 0f;
-        float finalMoveSpeed = basketMoveSpeed * (1f + basketSpeedBonus);
+        float basketSpeedBonus = SkillTreeManager.Instance != null 
+            ? SkillTreeManager.Instance.GetTotalEffectValue(SkillData.SkillEffectType.BasketSpeed) 
+            : 0f;
+        float finalMoveSpeed = basketMoveSpeed * (1f + Mathf.Max(0f, basketSpeedBonus));
 
         while (_currentBasketCount > 0 && WashingMachineManager.Instance != null && !WashingMachineManager.Instance.IsMachineFull)
         {
@@ -219,15 +247,13 @@ public class BasketManager : MonoBehaviour
 
             Transform targetTransform = activeTargetMachine.MachineTarget;
 
-            // 1. Uygun olan makinenin önüne git
-            while (Vector3.Distance(transform.position, targetTransform.position) > 0.2f)
+            while (Vector3.Distance(transform.position, targetTransform.position) > 0.1f)
             {
                 transform.position = Vector3.MoveTowards(transform.position, targetTransform.position, finalMoveSpeed * Time.deltaTime);
                 yield return null;
             }
             transform.position = targetTransform.position;
 
-            // 2. Sepeti eğ
             _isUnloading = true;
             Quaternion targetRot = Quaternion.Euler(0f, 0f, dumpRotationAngle);
             while (Quaternion.Angle(transform.rotation, targetRot) > 1f)
@@ -237,7 +263,6 @@ public class BasketManager : MonoBehaviour
             }
             transform.rotation = targetRot;
 
-            // 3. Bu makine dolana veya sepet bitene kadar içine çamaşır dök
             while (_currentBasketCount > 0 && activeTargetMachine.CanAcceptLaundry)
             {
                 int dumpAmount = Mathf.Min(5, _currentBasketCount);
@@ -257,7 +282,6 @@ public class BasketManager : MonoBehaviour
                         realDirtiness = data.dirtiness;
                     }
 
-                    // Doğrudan önünde durduğumuz makineye ekle!
                     if (activeTargetMachine.TryAddLaundry(realValue, realDirtiness))
                     {
                         _currentBasketCount--;
@@ -305,7 +329,6 @@ public class BasketManager : MonoBehaviour
 
         if (_currentBasketCount == 0) _basketLaundryData.Clear();
 
-        // 4. Sepeti düzelt ve başlangıç yerine dön
         Quaternion originalRot = Quaternion.identity; 
         while (Quaternion.Angle(transform.rotation, originalRot) > 1f)
         {
@@ -315,16 +338,19 @@ public class BasketManager : MonoBehaviour
         transform.rotation = originalRot; 
         _isUnloading = false; 
 
-        _isMoving = true; 
         while (Vector3.Distance(transform.position, _originalBasketPos) > 0.05f)
         {
             transform.position = Vector3.MoveTowards(transform.position, _originalBasketPos, finalMoveSpeed * Time.deltaTime);
             yield return null;
         }
+
         transform.position = _originalBasketPos;
-        
+        transform.rotation = Quaternion.identity;
         _isMoving = false; 
+        _isUnloading = false;
         _reservedCount = 0; 
+        _currentMoveRoutine = null;
+
         UpdateBasketCounterDisplay();
         UpdateBasketVisual();
     }

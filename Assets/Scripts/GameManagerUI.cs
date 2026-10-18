@@ -152,7 +152,7 @@ public class GameManagerUI : MonoBehaviour
         btn.navigation = nav;
     }
 
-   void Start()
+    void Start()
     {
         if (GameManager.Instance != null)
         {
@@ -396,6 +396,36 @@ public class GameManagerUI : MonoBehaviour
         }
     }
 
+    private void UpdateTigerCostUI(int newCost)
+    {
+        _currentTigerCost = newCost;
+        if (tigerCostText != null && _tigerFeedbackCoroutine == null)
+        {
+            tigerCostText.color = _tigerButtonOriginalTextColor;
+            tigerCostText.text = $"${newCost}";
+        }
+    }
+
+    private void UpdateBabyCostUI(int newCost)
+    {
+        _currentBabyCost = newCost;
+        if (babyCostText != null && _babyFeedbackCoroutine == null)
+        {
+            babyCostText.color = _babyButtonOriginalTextColor;
+            babyCostText.text = $"${newCost}";
+        }
+    }
+
+    private void UpdateGirlCostUI(int newCost)
+    {
+        _currentGirlCost = newCost;
+        if (girlCostText != null && _girlFeedbackCoroutine == null)
+        {
+            girlCostText.color = _girlButtonOriginalTextColor;
+            girlCostText.text = $"${newCost}";
+        }
+    }
+
     private void UpdateXpUI(int totalXP)
     {
         if (levelText != null) levelText.text = $"XP: {totalXP}";
@@ -511,14 +541,12 @@ public class GameManagerUI : MonoBehaviour
         }
         else if (boughtCount >= totalAllowedMachines)
         {
-            // Skill Tree'den kilit açılmadığı için kilitli
             if (machineLockOverlay != null) machineLockOverlay.SetActive(true);
             buyMachineCostText.text = "LOCKED";
             buyMachineButton.interactable = false;
         }
         else
         {
-            // Skill açık, satın alınabilir
             if (machineLockOverlay != null) machineLockOverlay.SetActive(false);
             _currentMachineCost = Mathf.RoundToInt(baseMachineCost * Mathf.Pow(machineCostMultiplier, boughtCount - 1));
             buyMachineCostText.text = $"${_currentMachineCost}";
@@ -531,8 +559,8 @@ public class GameManagerUI : MonoBehaviour
         drawLaundryButtonText.color = successColor;
         drawLaundryButtonText.text = $"New!\n{laundryName}";
         yield return new WaitForSeconds(1.1f);
-        UpdateDrawLaundryUI();
         _drawFeedbackCoroutine = null;
+        UpdateDrawLaundryUI();
     }
 
     private IEnumerator ShowSuccessRoutine(TextMeshProUGUI textComp, Color origColor, string successTitle, Action onComplete)
@@ -543,7 +571,7 @@ public class GameManagerUI : MonoBehaviour
             textComp.text = successTitle;
         }
 
-        yield return new WaitForSeconds(1.0f);
+        yield return new WaitForSeconds(0.85f); // 0.85s sonra eski rengine dönüp yeni fiyatı yazsın
 
         if (textComp != null)
         {
@@ -662,36 +690,6 @@ public class GameManagerUI : MonoBehaviour
         }
     }
 
-    private void UpdateTigerCostUI(int newCost)
-    {
-        _currentTigerCost = newCost;
-        if (tigerCostText != null && _tigerFeedbackCoroutine == null)
-        {
-            tigerCostText.color = _tigerButtonOriginalTextColor;
-            tigerCostText.text = $"${newCost}";
-        }
-    }
-
-    private void UpdateBabyCostUI(int newCost)
-    {
-        _currentBabyCost = newCost;
-        if (babyCostText != null && _babyFeedbackCoroutine == null)
-        {
-            babyCostText.color = _babyButtonOriginalTextColor;
-            babyCostText.text = $"${newCost}";
-        }
-    }
-
-    private void UpdateGirlCostUI(int newCost)
-    {
-        _currentGirlCost = newCost;
-        if (girlCostText != null && _girlFeedbackCoroutine == null)
-        {
-            girlCostText.color = _girlButtonOriginalTextColor;
-            girlCostText.text = $"${newCost}";
-        }
-    }
-
     public void OnBuyMachineButtonClick()
     {
         DeselectClickedButton();
@@ -763,12 +761,18 @@ public class GameManagerUI : MonoBehaviour
         {
             CharacterManager.Instance.BuyCharacter("Worker");
             if (_charFeedbackCoroutine != null) StopCoroutine(_charFeedbackCoroutine);
-            _charFeedbackCoroutine = StartCoroutine(ShowSuccessRoutine(characterCostText, _charButtonOriginalTextColor, "Hired!", () => { _charFeedbackCoroutine = null; }));
+            _charFeedbackCoroutine = StartCoroutine(ShowSuccessRoutine(characterCostText, _charButtonOriginalTextColor, "Hired!", () => { 
+                _charFeedbackCoroutine = null; 
+                UpdateCharacterCostUI(CharacterManager.Instance.GetCurrentCost("Worker"));
+            }));
         }
         else
         {
             if (_charFeedbackCoroutine != null) StopCoroutine(_charFeedbackCoroutine);
-            _charFeedbackCoroutine = StartCoroutine(ShakeAndFailRoutine(characterPurchaseButton, characterCostText, _charButtonOriginalTextColor, cost, () => { _charFeedbackCoroutine = null; }));
+            _charFeedbackCoroutine = StartCoroutine(ShakeAndFailRoutine(characterPurchaseButton, characterCostText, _charButtonOriginalTextColor, cost, () => { 
+                _charFeedbackCoroutine = null; 
+                UpdateCharacterCostUI(CharacterManager.Instance.GetCurrentCost("Worker"));
+            }));
         }
     }
 
@@ -782,12 +786,18 @@ public class GameManagerUI : MonoBehaviour
         {
             CharacterManager.Instance.BuyCharacter("Tiger");
             if (_tigerFeedbackCoroutine != null) StopCoroutine(_tigerFeedbackCoroutine);
-            _tigerFeedbackCoroutine = StartCoroutine(ShowSuccessRoutine(tigerCostText, _tigerButtonOriginalTextColor, "Tiger!", () => { _tigerFeedbackCoroutine = null; }));
+            _tigerFeedbackCoroutine = StartCoroutine(ShowSuccessRoutine(tigerCostText, _tigerButtonOriginalTextColor, "Tiger!", () => { 
+                _tigerFeedbackCoroutine = null; 
+                UpdateTigerCostUI(CharacterManager.Instance.GetCurrentCost("Tiger"));
+            }));
         }
         else
         {
             if (_tigerFeedbackCoroutine != null) StopCoroutine(_tigerFeedbackCoroutine);
-            _tigerFeedbackCoroutine = StartCoroutine(ShakeAndFailRoutine(tigerPurchaseButton, tigerCostText, _tigerButtonOriginalTextColor, cost, () => { _tigerFeedbackCoroutine = null; }));
+            _tigerFeedbackCoroutine = StartCoroutine(ShakeAndFailRoutine(tigerPurchaseButton, tigerCostText, _tigerButtonOriginalTextColor, cost, () => { 
+                _tigerFeedbackCoroutine = null; 
+                UpdateTigerCostUI(CharacterManager.Instance.GetCurrentCost("Tiger"));
+            }));
         }
     }
 
@@ -801,12 +811,18 @@ public class GameManagerUI : MonoBehaviour
         {
             CharacterManager.Instance.BuyCharacter("Baby");
             if (_babyFeedbackCoroutine != null) StopCoroutine(_babyFeedbackCoroutine);
-            _babyFeedbackCoroutine = StartCoroutine(ShowSuccessRoutine(babyCostText, _babyButtonOriginalTextColor, "Baby!", () => { _babyFeedbackCoroutine = null; }));
+            _babyFeedbackCoroutine = StartCoroutine(ShowSuccessRoutine(babyCostText, _babyButtonOriginalTextColor, "Baby!", () => { 
+                _babyFeedbackCoroutine = null; 
+                UpdateBabyCostUI(CharacterManager.Instance.GetCurrentCost("Baby"));
+            }));
         }
         else
         {
             if (_babyFeedbackCoroutine != null) StopCoroutine(_babyFeedbackCoroutine);
-            _babyFeedbackCoroutine = StartCoroutine(ShakeAndFailRoutine(babyPurchaseButton, babyCostText, _babyButtonOriginalTextColor, cost, () => { _babyFeedbackCoroutine = null; }));
+            _babyFeedbackCoroutine = StartCoroutine(ShakeAndFailRoutine(babyPurchaseButton, babyCostText, _babyButtonOriginalTextColor, cost, () => { 
+                _babyFeedbackCoroutine = null; 
+                UpdateBabyCostUI(CharacterManager.Instance.GetCurrentCost("Baby"));
+            }));
         }
     }
 
@@ -820,12 +836,18 @@ public class GameManagerUI : MonoBehaviour
         {
             CharacterManager.Instance.BuyCharacter("Girl");
             if (_girlFeedbackCoroutine != null) StopCoroutine(_girlFeedbackCoroutine);
-            _girlFeedbackCoroutine = StartCoroutine(ShowSuccessRoutine(girlCostText, _girlButtonOriginalTextColor, "Girl!", () => { _girlFeedbackCoroutine = null; }));
+            _girlFeedbackCoroutine = StartCoroutine(ShowSuccessRoutine(girlCostText, _girlButtonOriginalTextColor, "Girl!", () => { 
+                _girlFeedbackCoroutine = null; 
+                UpdateGirlCostUI(CharacterManager.Instance.GetCurrentCost("Girl"));
+            }));
         }
         else
         {
             if (_girlFeedbackCoroutine != null) StopCoroutine(_girlFeedbackCoroutine);
-            _girlFeedbackCoroutine = StartCoroutine(ShakeAndFailRoutine(girlPurchaseButton, girlCostText, _girlButtonOriginalTextColor, cost, () => { _girlFeedbackCoroutine = null; }));
+            _girlFeedbackCoroutine = StartCoroutine(ShakeAndFailRoutine(girlPurchaseButton, girlCostText, _girlButtonOriginalTextColor, cost, () => { 
+                _girlFeedbackCoroutine = null; 
+                UpdateGirlCostUI(CharacterManager.Instance.GetCurrentCost("Girl"));
+            }));
         }
     }
 
