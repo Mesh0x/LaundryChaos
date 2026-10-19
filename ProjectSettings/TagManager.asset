@@ -64,5 +64,8 @@ TagManager:
   - name: Character1
     uniqueID: 3463070491
     locked: 0
+  - name: DropBox
+    uniqueID: 3372307673
+    locked: 0
   m_RenderingLayers:
   - Default

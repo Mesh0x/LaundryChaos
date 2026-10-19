@@ -238,6 +238,9 @@ MonoBehaviour:
   minDropY: -4
   maxDropY: -1
   autoThrow: 1
+  airdropSupplyCratePrefab: {fileID: 3419731628213979332, guid: 662e86a8c8d4f9b49a606acd45350a3a, type: 3}
+  oilDropPrefab: {fileID: 0}
+  baseOilDropChance: 0.03
   visualTransform: {fileID: 0}
   squashAmount: 0.22
   baseSquashDuration: 0.22

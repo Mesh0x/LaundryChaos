@@ -53,9 +53,10 @@ public class SkillData : ScriptableObject
         AutoWash                 = 22,
         LaundryIncomeMultiplier  = 23,
 
-        // --- YENİ: AIRCRAFT (UÇAK) YETENEKLERİ ---
+        // --- AIRCRAFT (UÇAK) YETENEKLERİ ---
         AirCraftThrowSpeed       = 26, // Uçağın atış/geçiş sıklığını artırma
-        AirCraftAirdropChance    = 27, // Özel paraşütlü sandık atma şansı (Max 10 Seviye: %10 -> %80)
+        AirCraftAirdropChance    = 27, // Özel paraşütlü sandık atma şansı
+        AirCraftOilDropChance    = 28, // YENİ: Motor yağı sızdırma oranı (%5 -> %25)
 
         SockIncomeMultiplier      = 30, 
         BriefIncomeMultiplier     = 35, 
@@ -187,6 +188,8 @@ public class SkillData : ScriptableObject
                 recommendedBaseCost = 180; costGrowthMultiplier = 1.42f; break;
             case SkillEffectType.AirCraftAirdropChance:
                 recommendedBaseCost = 250; costGrowthMultiplier = 1.48f; break;
+            case SkillEffectType.AirCraftOilDropChance:
+                recommendedBaseCost = 160; costGrowthMultiplier = 1.40f; break;
 
             case SkillEffectType.GroundDirtinessAccumulation:
                 recommendedBaseCost = 25; costGrowthMultiplier = 1.30f; break;
@@ -273,11 +276,17 @@ public class SkillData : ScriptableObject
             return level;
         }
 
-        // Sandık atma şansı: 10 Seviyede %8'den %60'a kadar şans
         if (effectType == SkillEffectType.AirCraftAirdropChance)
         {
             float prog = (float)level / maxLvl;
             return (float)Math.Round(Mathf.Lerp(0.08f, 0.60f, prog), 2);
+        }
+
+        // Yağ Damlatma Şansı: 10 Seviyede %5'ten max %25'e kadar kontrollü artış
+        if (effectType == SkillEffectType.AirCraftOilDropChance)
+        {
+            float prog = (float)level / maxLvl;
+            return (float)Math.Round(Mathf.Lerp(0.05f, 0.25f, prog), 2);
         }
 
         float t = (float)level / maxLvl;
@@ -367,6 +376,7 @@ public class SkillData : ScriptableObject
 
             SkillEffectType.AirCraftThrowSpeed          => "Twin-Turboprop Boost",
             SkillEffectType.AirCraftAirdropChance       => "Parachute Supply Crate",
+            SkillEffectType.AirCraftOilDropChance       => "Engine Oil Leak",
 
             SkillEffectType.CrowCount                   => "Crow Flock",
             SkillEffectType.DirtinessMultiplier         => "Stubborn Stains",
@@ -423,6 +433,7 @@ public class SkillData : ScriptableObject
 
             SkillEffectType.AirCraftThrowSpeed          => "Supercharges the aircraft's engines and flight frequency, dropping laundry across the facility much faster.",
             SkillEffectType.AirCraftAirdropChance       => "Increases the chance of dropping a rare parachute supply crate packed with massive laundry bundles!",
+            SkillEffectType.AirCraftOilDropChance       => "Causes the aircraft's worn turbines to drip thick black motor oil, intensely staining laundry for massive detergent rewards!",
 
             SkillEffectType.CrowCount                   => "Attracts crows to circle over the laundromat. Each level summons another crow!",
             SkillEffectType.DirtinessMultiplier         => "Laundry gets thrown onto the ground with much tougher stains, increasing base dirtiness.",
@@ -481,7 +492,8 @@ public class SkillData : ScriptableObject
         }
         else if (effectType == SkillEffectType.FabricatorInterval || 
                  effectType == SkillEffectType.FabricatorDirtiness || 
-                 effectType == SkillEffectType.AirCraftAirdropChance)
+                 effectType == SkillEffectType.AirCraftAirdropChance ||
+                 effectType == SkillEffectType.AirCraftOilDropChance)
         {
             maxLevel = 10;
         }

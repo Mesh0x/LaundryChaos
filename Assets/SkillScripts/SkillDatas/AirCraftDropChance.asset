@@ -17,7 +17,7 @@ MonoBehaviour:
   skillName: Parachute Supply Crate
   description: Increases the chance of dropping a rare parachute supply crate packed
     with massive laundry bundles!
-  icon: {fileID: 0}
+  icon: {fileID: 6033061134518080702, guid: 001dbf576f8aba049becebf3a944f273, type: 3}
   maxLevel: 10
   baseCost: 250
   costs: fa000000720100002602000020030000b0040000ef060000410a00003c0f0000a816000034210000

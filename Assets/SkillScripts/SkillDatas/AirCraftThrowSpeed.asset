@@ -17,7 +17,7 @@ MonoBehaviour:
   skillName: Twin-Turboprop Boost
   description: Supercharges the aircraft's engines and flight frequency, dropping
     laundry across the facility much faster.
-  icon: {fileID: 0}
+  icon: {fileID: 3207283769162254829, guid: 001dbf576f8aba049becebf3a944f273, type: 3}
   maxLevel: 10
   baseCost: 180
   costs: b4000000ff0000006d0100000d020000d50200001a040000c3050000340800009f0b000081100000

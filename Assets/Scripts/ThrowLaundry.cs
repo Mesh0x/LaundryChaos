@@ -15,6 +15,20 @@ public class ThrowLaundry : MonoBehaviour
     [Header("Ayarlar")]
     [SerializeField] private bool autoThrow = true;
 
+    [Header("AirCraft Özel: Paraşütlü İkmal Sandığı")]
+    [Tooltip("Uçağın şans tuttuğunda normal çamaşır yerine fırlatacağı paraşütlü sandık prefab'ı")]
+    [SerializeField] private GameObject airdropSupplyCratePrefab;
+    [Tooltip("İki sandık atışı arasında geçmesi gereken minimum bekleme süresi (saniye)")]
+    [SerializeField] private float airdropCooldown = 30f;
+    [Tooltip("Skill yokken uçağın taban sandık atma şansı (%1.5 gibi çok nadir)")]
+    [SerializeField] private float baseCrateChance = 0.015f;
+
+    [Header("AirCraft Özel: Motor Yağı Damlası")]
+    [Tooltip("Uçağın motordan sızdırarak yere dökeceği motor yağı prefab'ı (Kıyafetleri aşırı kirletir)")]
+    [SerializeField] private GameObject oilDropPrefab;
+    [Tooltip("Skill hiç açılmamışken uçağın taban yağ damlatma şansı")]
+    [SerializeField] private float baseOilDropChance = 0.03f; // %3
+
     [Header("Juice / Squash & Stretch")]
     [Tooltip("Efektin uygulanacağı görsel Transform (boşsa karakterin kendi transform'unu kullanır)")]
     [SerializeField] private Transform visualTransform;
@@ -23,6 +37,7 @@ public class ThrowLaundry : MonoBehaviour
 
     private Transform _machineTarget;
     private float _cooldownTimer;
+    private float _airdropTimer; // Sandık bekleme süresi sayacı
     private Vector3 _originalScale;
     private Coroutine _squashCoroutine;
 
@@ -66,8 +81,8 @@ public class ThrowLaundry : MonoBehaviour
 
     public void ResetTimer()
     {
-        // Yeni doğan karakterlerin hemen ateşe başlaması için timer'ı hazırla
         _cooldownTimer = 0f;
+        _airdropTimer = 0f;
     }
 
     private void FindMachineTarget()
@@ -84,6 +99,9 @@ public class ThrowLaundry : MonoBehaviour
 
     private void Update()
     {
+        // Sandık atış bekleme süresini sürekli say
+        _airdropTimer += Time.deltaTime;
+
         if (Input.GetKeyDown(KeyCode.Space)) ThrowItem(baseSquashDuration);
 
         if (autoThrow && typeData != null)
@@ -101,11 +119,9 @@ public class ThrowLaundry : MonoBehaviour
                 }
             }
 
-            // Hız çarpanı hesabı
             float finalInterval = typeData.baseThrowInterval / (1f + Mathf.Max(0f, skillBonus));
             finalInterval = Mathf.Max(finalInterval, 0.05f);
 
-            // Çok yüksek hızlarda deltaTime farkını kaçırmamak için while veya interval çıkarma
             if (_cooldownTimer >= finalInterval)
             {
                 _cooldownTimer = 0f;
@@ -121,10 +137,6 @@ public class ThrowLaundry : MonoBehaviour
         if (_machineTarget == null || typeData == null) return;
         if (GameManager.Instance != null && GameManager.Instance.IsGroundFull) return;
 
-        LaundryData selectedData = typeData.GetRandomLaundry();
-        if (selectedData == null || selectedData.prefab == null) return;
-
-        // Fırlatma aralığı çok kısaysa animasyonu ezmeden hafifçe oynat
         if (animDuration > 0.04f)
         {
             TriggerThrowJuice(animDuration);
@@ -133,6 +145,71 @@ public class ThrowLaundry : MonoBehaviour
         float randomX = Random.Range(minDropX, maxDropX);
         float randomY = Random.Range(minDropY, maxDropY);
         Vector3 targetLandingPos = new Vector3(randomX, randomY, 0f);
+
+        bool isAirCraft = !string.IsNullOrEmpty(typeData.typeId) &&
+                          typeData.typeId.Trim().ToLowerInvariant().Contains("aircraft");
+
+        // --- AIRCRAFT ÖZEL KONTROLLERİ ---
+        if (isAirCraft)
+        {
+            // 1. Motor Yağı Kontrolü
+            if (oilDropPrefab != null)
+            {
+                float oilSkillBonus = 0f;
+                if (SkillTreeManager.Instance != null)
+                {
+                    oilSkillBonus = SkillTreeManager.Instance.GetTotalEffectValue(SkillData.SkillEffectType.AirCraftOilDropChance);
+                }
+
+                float totalOilChance = Mathf.Min(baseOilDropChance + oilSkillBonus, 0.25f);
+                if (Random.value <= totalOilChance)
+                {
+                    GameObject oilObj = Instantiate(oilDropPrefab, transform.position, Quaternion.identity);
+                    if (EnvironmentVisibilityController.Instance != null)
+                        EnvironmentVisibilityController.Instance.HideNewObjectRenderer(oilObj);
+
+                    if (oilObj.TryGetComponent<LaundryBomb>(out LaundryBomb oilBomb))
+                    {
+                        LaundryData dummyData = typeData.GetRandomLaundry();
+                        oilBomb.InitializeThrow(transform.position, targetLandingPos, _machineTarget, dummyData);
+                    }
+                    return;
+                }
+            }
+
+            // 2. Paraşütlü Sandık (Airdrop) Kontrolü (Minimum 30sn Cooldown + Düşük Şans)
+            if (airdropSupplyCratePrefab != null && _airdropTimer >= airdropCooldown)
+            {
+                float crateBonus = 0f;
+                if (SkillTreeManager.Instance != null)
+                {
+                    crateBonus = SkillTreeManager.Instance.GetTotalEffectValue(SkillData.SkillEffectType.AirCraftAirdropChance);
+                }
+
+                float totalCrateChance = baseCrateChance + crateBonus;
+
+                if (Random.value <= totalCrateChance)
+                {
+                    _airdropTimer = 0f; // Zamanlayıcıyı sıfırla
+
+                    GameObject supplyCrate = Instantiate(airdropSupplyCratePrefab, transform.position, Quaternion.identity);
+
+                    if (EnvironmentVisibilityController.Instance != null)
+                        EnvironmentVisibilityController.Instance.HideNewObjectRenderer(supplyCrate);
+
+                    if (supplyCrate.TryGetComponent<AirdropSupplyCrate>(out AirdropSupplyCrate crateScript))
+                    {
+                        crateScript.InitializeDrop(transform.position);
+                    }
+
+                    return;
+                }
+            }
+        }
+
+        // --- STANDART FIRLATMA SİSTEMİ ---
+        LaundryData selectedData = typeData.GetRandomLaundry();
+        if (selectedData == null || selectedData.prefab == null) return;
 
         GameObject newLaundry = Instantiate(selectedData.prefab, transform.position, Quaternion.identity);
 
