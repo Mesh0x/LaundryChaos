@@ -13,13 +13,14 @@ MonoBehaviour:
   m_Name: Girl
   m_EditorClassIdentifier: 
   typeId: Girl
+  characterName: Worker Bot
+  maxPurchaseLimit: 20
   prefab: {fileID: 141235904561141595, guid: 5740188f819a1594680eea821cf42cf8, type: 3}
+  baseThrowInterval: 2
+  affectedBySkillTree: 1
+  speedEffectType: 25
   laundryPool:
   - {fileID: 11400000, guid: 17ec9974cf079a44eaff0a07256cf79a, type: 2}
   - {fileID: 11400000, guid: b0c3586c5a2e73b479bf6eaf51eca95c, type: 2}
   baseCost: 150
   costMultiplier: 1.42
-  baseThrowInterval: 2
-  minThrowInterval: 0.5
-  affectedBySkillTree: 1
-  speedEffectType: 25

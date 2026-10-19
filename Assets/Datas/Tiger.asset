@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   typeId: Tiger
   characterName: Worker Bot
+  maxPurchaseLimit: 20
   prefab: {fileID: 6976302719149478641, guid: 31a8aed5b6dc9b14aa2d079ad8a8cf90, type: 3}
   baseThrowInterval: 2.8
   affectedBySkillTree: 1

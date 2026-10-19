@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   typeId: OldMan
   characterName: OldMan
+  maxPurchaseLimit: 20
   prefab: {fileID: 2375435456798154864, guid: ce7ad51437f89b04ebf37935846c6a5c, type: 3}
   baseThrowInterval: 2.6
   affectedBySkillTree: 1

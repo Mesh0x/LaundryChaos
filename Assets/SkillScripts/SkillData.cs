@@ -39,12 +39,12 @@ public class SkillData : ScriptableObject
         InstantWashChance        = 11,
         SecondMachine            = 12,
         MagnetCursor             = 13,
-        MachineDurability        = 14, // 5 Seviyeli: Seviye 5'te asla bozulmaz!
+        MachineDurability        = 14,
 
         // --- ENDGAME: KİRLİ ÇAMAŞIR FABRİKATÖRÜ ---
-        DirtyLaundryFabricator   = 15, // Max 3 Seviye: Marketteki 3 makinenin kilidi
-        FabricatorInterval       = 16, // Max 10 Seviye: Fırlatma Hızı
-        FabricatorDirtiness      = 17, // Max 10 Seviye: Ekstra Kirlilik Gücü
+        DirtyLaundryFabricator   = 15,
+        FabricatorInterval       = 16,
+        FabricatorDirtiness      = 17,
 
         HumanThrowSpeed          = 20,
         TigerThrowSpeed          = 21,
@@ -52,6 +52,10 @@ public class SkillData : ScriptableObject
         GirlThrowSpeed           = 25,
         AutoWash                 = 22,
         LaundryIncomeMultiplier  = 23,
+
+        // --- YENİ: AIRCRAFT (UÇAK) YETENEKLERİ ---
+        AirCraftThrowSpeed       = 26, // Uçağın atış/geçiş sıklığını artırma
+        AirCraftAirdropChance    = 27, // Özel paraşütlü sandık atma şansı (Max 10 Seviye: %10 -> %80)
 
         SockIncomeMultiplier      = 30, 
         BriefIncomeMultiplier     = 35, 
@@ -96,18 +100,19 @@ public class SkillData : ScriptableObject
     {
         if (IsLaundrySpecificSkill())
         {
-            if (targetLaundry == null || !targetLaundry.isUnlocked) return false;
+            if (targetLaundry != null && !targetLaundry.isUnlocked)
+            {
+                return false;
+            }
         }
 
         if (SkillTreeGraphBuilder1.Instance == null) return false;
 
-        // 1. Tekli şart kontrolü
         if (prerequisiteSkill != null)
         {
             if (SkillTreeGraphBuilder1.Instance.GetLevel(prerequisiteSkill) <= 0) return false;
         }
 
-        // 2. Çoklu şart kontrolü
         if (prerequisiteSkills != null && prerequisiteSkills.Count > 0)
         {
             for (int i = 0; i < prerequisiteSkills.Count; i++)
@@ -177,6 +182,12 @@ public class SkillData : ScriptableObject
             case SkillEffectType.GirlThrowSpeed:
                 recommendedBaseCost = 90; costGrowthMultiplier = 1.40f; break;
 
+            // Uçak Ekonomisi
+            case SkillEffectType.AirCraftThrowSpeed:
+                recommendedBaseCost = 180; costGrowthMultiplier = 1.42f; break;
+            case SkillEffectType.AirCraftAirdropChance:
+                recommendedBaseCost = 250; costGrowthMultiplier = 1.48f; break;
+
             case SkillEffectType.GroundDirtinessAccumulation:
                 recommendedBaseCost = 25; costGrowthMultiplier = 1.30f; break;
             case SkillEffectType.CrowCount:
@@ -238,13 +249,12 @@ public class SkillData : ScriptableObject
             case SkillEffectType.SecondMachine:
                 recommendedBaseCost = 1500; costGrowthMultiplier = 1.6f; break;
 
-            // --- FABRİKATÖR EKONOMİSİ ---
             case SkillEffectType.DirtyLaundryFabricator:
-                recommendedBaseCost = 50000; costGrowthMultiplier = 2.5f; break; // Lvl 1: $50k, Lvl 2: $125k, Lvl 3: $312.5k
+                recommendedBaseCost = 50000; costGrowthMultiplier = 2.5f; break;
             case SkillEffectType.FabricatorInterval:
-                recommendedBaseCost = 4000; costGrowthMultiplier = 1.55f; break; // 10 Seviye için dengeli büyüme
+                recommendedBaseCost = 4000; costGrowthMultiplier = 1.55f; break;
             case SkillEffectType.FabricatorDirtiness:
-                recommendedBaseCost = 5000; costGrowthMultiplier = 1.60f; break; // 10 Seviye için dengeli büyüme
+                recommendedBaseCost = 5000; costGrowthMultiplier = 1.60f; break;
 
             default:
                 recommendedBaseCost = 40; costGrowthMultiplier = 1.35f; break;
@@ -260,7 +270,14 @@ public class SkillData : ScriptableObject
 
         if (effectType == SkillEffectType.DirtyLaundryFabricator)
         {
-            return level; // Kaç seviye ise o kadar Thrower açma hakkı (1, 2, 3)
+            return level;
+        }
+
+        // Sandık atma şansı: 10 Seviyede %8'den %60'a kadar şans
+        if (effectType == SkillEffectType.AirCraftAirdropChance)
+        {
+            float prog = (float)level / maxLvl;
+            return (float)Math.Round(Mathf.Lerp(0.08f, 0.60f, prog), 2);
         }
 
         float t = (float)level / maxLvl;
@@ -268,11 +285,9 @@ public class SkillData : ScriptableObject
 
         switch (effectType)
         {
-            // 10 Seviyede %30 hız artışından 4x (%400) fırlatma hızına
             case SkillEffectType.FabricatorInterval:
                 return (float)Math.Round(Mathf.Lerp(0.30f, 4.0f, curvedT), 2);
 
-            // 10 Seviyede +5 taban kirlilikten +65 kirliliğe kadar
             case SkillEffectType.FabricatorDirtiness:
                 return (float)Math.Round(Mathf.Lerp(5.0f, 65.0f, curvedT), 1);
 
@@ -303,6 +318,7 @@ public class SkillData : ScriptableObject
             case SkillEffectType.TigerThrowSpeed:
             case SkillEffectType.BabyThrowSpeed:
             case SkillEffectType.GirlThrowSpeed:
+            case SkillEffectType.AirCraftThrowSpeed:
                 return (float)Math.Round(Mathf.Lerp(0.30f, 11.0f, curvedT), 2);
 
             case SkillEffectType.MachineCapacity:
@@ -348,6 +364,9 @@ public class SkillData : ScriptableObject
             SkillEffectType.FabricatorInterval          => "Conveyor Overclock",
             SkillEffectType.FabricatorDirtiness         => "Hazardous Chemical Stainer",
             SkillEffectType.MachineDurability           => "Industrial Reinforced Parts",
+
+            SkillEffectType.AirCraftThrowSpeed          => "Twin-Turboprop Boost",
+            SkillEffectType.AirCraftAirdropChance       => "Parachute Supply Crate",
 
             SkillEffectType.CrowCount                   => "Crow Flock",
             SkillEffectType.DirtinessMultiplier         => "Stubborn Stains",
@@ -402,6 +421,9 @@ public class SkillData : ScriptableObject
             SkillEffectType.FabricatorDirtiness         => "Injects chemical sludge across 10 levels, heavily increasing dirtiness and detergent payout when washed.",
             SkillEffectType.MachineDurability           => "Reinforces internal washer components. Reduces breakdown chance by 20% per level. At Level 5, washers NEVER break down!",
 
+            SkillEffectType.AirCraftThrowSpeed          => "Supercharges the aircraft's engines and flight frequency, dropping laundry across the facility much faster.",
+            SkillEffectType.AirCraftAirdropChance       => "Increases the chance of dropping a rare parachute supply crate packed with massive laundry bundles!",
+
             SkillEffectType.CrowCount                   => "Attracts crows to circle over the laundromat. Each level summons another crow!",
             SkillEffectType.DirtinessMultiplier         => "Laundry gets thrown onto the ground with much tougher stains, increasing base dirtiness.",
             SkillEffectType.GroundDirtinessAccumulation => "Laundry gathers dust faster while sitting on the floor, piling up dirtiness over time.",
@@ -449,7 +471,6 @@ public class SkillData : ScriptableObject
     [ContextMenu("1. Bu Yetenegi Dengeli Uret")]
     public void GenerateBalancedLevels()
     {
-        // Özel seviye sınırları
         if (effectType == SkillEffectType.MachineDurability)
         {
             maxLevel = 5;
@@ -458,7 +479,9 @@ public class SkillData : ScriptableObject
         {
             maxLevel = 3;
         }
-        else if (effectType == SkillEffectType.FabricatorInterval || effectType == SkillEffectType.FabricatorDirtiness)
+        else if (effectType == SkillEffectType.FabricatorInterval || 
+                 effectType == SkillEffectType.FabricatorDirtiness || 
+                 effectType == SkillEffectType.AirCraftAirdropChance)
         {
             maxLevel = 10;
         }

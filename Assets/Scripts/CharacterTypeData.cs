@@ -6,6 +6,10 @@ public class CharacterTypeData : ScriptableObject
 {
     public string typeId = "Worker";
     public string characterName = "Worker Bot";
+    
+    [Header("Satın Alma Sınırı")]
+[Tooltip("Bu karakterden en fazla kaç adet satın alınabilir? (0 veya daha küçükse sınırsız)")]
+public int maxPurchaseLimit = 5;
 
     [Header("Görsel (Hata Veren Kısım)")]
     public GameObject prefab; // YENİ: Eksik olan prefab tanımı buraya eklendi!

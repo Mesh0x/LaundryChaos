@@ -21,6 +21,18 @@ public class CharacterManager : MonoBehaviour
     [SerializeField] private float minSpawnY = -8.2f;
     [SerializeField] private float maxSpawnY = -7.4f;
 
+    [Header("AirCraft (Uçak) Özel Uçuş Hattı ve Menzili")]
+    [Tooltip("Uçağın gökyüzünde seyredeceği temel Y yüksekliği")]
+    [SerializeField] private float aircraftFlightY = 4.5f;
+    [Tooltip("Birden fazla uçak olduğunda irtifa katman farkı")]
+    [SerializeField] private float aircraftAltitudeStep = 0.45f;
+    [Tooltip("Uçağın ekranın solunda başlayacağı X koordinatı")]
+    [SerializeField] private float aircraftStartX = -8.0f;
+    [Tooltip("Uçağın ekranın sağında ulaşacağı bitiş X koordinatı")]
+    [SerializeField] private float aircraftEndX = 8.0f;
+    [Tooltip("Art arda doğan uçaklar arasındaki güvenli yatay tampon mesafe")]
+    [SerializeField] private float aircraftSpacingX = 2.2f;
+
     [Header("3. Paraşüt Süzülme Ayarları")]
     [Tooltip("Paraşütle iniş süresi (saniye)")]
     [SerializeField] private float dropDuration = 1.6f;
@@ -37,6 +49,10 @@ public class CharacterManager : MonoBehaviour
 
     public static event Action<string, int> OnAnyCharacterCostChanged;
 
+    public float AircraftFlightY => aircraftFlightY;
+    public float AircraftStartX => aircraftStartX;
+    public float AircraftEndX => aircraftEndX;
+
     private void Awake()
     {
         if (Instance == null) Instance = this;
@@ -49,9 +65,6 @@ public class CharacterManager : MonoBehaviour
         StartCoroutine(LoadAndSpawnSavedCharactersRoutine());
     }
 
-    // ---------------------------------------------------------------
-    // AYNI typeId'ye sahip birden fazla eleman var mı kontrol et
-    // ---------------------------------------------------------------
     private void ValidateCharacterTypes()
     {
         if (characterTypes == null) return;
@@ -79,7 +92,7 @@ public class CharacterManager : MonoBehaviour
         }
     }
 
-    private CharacterTypeData FindTypeData(string typeId)
+    public CharacterTypeData FindTypeData(string typeId)
     {
         if (characterTypes == null || string.IsNullOrWhiteSpace(typeId)) return null;
 
@@ -99,27 +112,73 @@ public class CharacterManager : MonoBehaviour
         return Mathf.RoundToInt(baseC * Mathf.Pow(multiplier, count));
     }
 
-    public void BuyCharacter(string typeId)
+    public int GetMaxLimit(string typeId)
     {
         CharacterTypeData data = FindTypeData(typeId);
-        if (data == null || GameManager.Instance == null) return;
-
-        int cost = GetCurrentCost(typeId);
-
-        if (GameManager.Instance.SpendCash(cost))
-        {
-            int count = PlayerPrefs.GetInt($"Count_{data.typeId}", 0);
-            PlayerPrefs.SetInt($"Count_{data.typeId}", count + 1);
-            PlayerPrefs.Save();
-
-            SpawnCharacterInstance(data, shouldDropFromSky: true);
-            OnAnyCharacterCostChanged?.Invoke(data.typeId, GetCurrentCost(data.typeId));
-        }
+        if (data == null) return 0;
+        return data.maxPurchaseLimit;
     }
 
-    // ---------------------------------------------------------------
-    // PARAŞÜT BULMA
-    // ---------------------------------------------------------------
+    public int GetBoughtCount(string typeId)
+    {
+        CharacterTypeData data = FindTypeData(typeId);
+        if (data == null) return 0;
+        return PlayerPrefs.GetInt($"Count_{data.typeId}", 0);
+    }
+
+    public bool CanBuyCharacter(string typeId)
+    {
+        CharacterTypeData data = FindTypeData(typeId);
+        if (data == null) return false;
+
+        int boughtCount = GetBoughtCount(typeId);
+        if (data.maxPurchaseLimit > 0 && boughtCount >= data.maxPurchaseLimit)
+        {
+            return false;
+        }
+
+        return true;
+    }
+
+    public int GetLiveCharacterCount(string typeId)
+    {
+        if (string.IsNullOrWhiteSpace(typeId)) return 0;
+
+        int count = 0;
+        ThrowLaundry[] allThrowers = FindObjectsByType<ThrowLaundry>(FindObjectsSortMode.None);
+
+        for (int i = 0; i < allThrowers.Length; i++)
+        {
+            if (allThrowers[i].typeData != null && 
+                string.Equals(allThrowers[i].typeData.typeId?.Trim(), typeId.Trim(), StringComparison.OrdinalIgnoreCase))
+            {
+                count++;
+            }
+        }
+
+        return count;
+    }
+
+    public Dictionary<string, int> GetAllCharacterCounts()
+    {
+        Dictionary<string, int> counts = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+        ThrowLaundry[] allThrowers = FindObjectsByType<ThrowLaundry>(FindObjectsSortMode.None);
+
+        for (int i = 0; i < allThrowers.Length; i++)
+        {
+            if (allThrowers[i].typeData != null && !string.IsNullOrEmpty(allThrowers[i].typeData.typeId))
+            {
+                string id = allThrowers[i].typeData.typeId.Trim();
+                if (counts.ContainsKey(id))
+                    counts[id]++;
+                else
+                    counts[id] = 1;
+            }
+        }
+
+        return counts;
+    }
+
     private Transform FindParachute(GameObject characterObj)
     {
         Parachute p = characterObj.GetComponentInChildren<Parachute>(true);
@@ -137,9 +196,6 @@ public class CharacterManager : MonoBehaviour
         return null;
     }
 
-    // ---------------------------------------------------------------
-    // PARAŞÜTÜ KARAKTERDEN AYIR VE MANAGER İLE YOK ET
-    // ---------------------------------------------------------------
     private void DetachAndFadeParachute(Transform parachuteTr, Vector3 worldPos)
     {
         if (parachuteTr == null) return;
@@ -208,6 +264,47 @@ public class CharacterManager : MonoBehaviour
     {
         if (data == null || data.prefab == null) return;
 
+        bool isAirCraft = !string.IsNullOrEmpty(data.typeId) && 
+                          data.typeId.Trim().ToLowerInvariant().Contains("aircraft");
+
+        if (isAirCraft)
+        {
+            int existingAirCraftCount = GetLiveCharacterCount("AirCraft");
+            float laneDirection = (existingAirCraftCount % 2 == 0) ? 1f : -1f;
+            int layerIndex = (existingAirCraftCount + 1) / 2;
+            float finalFlightY = aircraftFlightY + (layerIndex * aircraftAltitudeStep * laneDirection);
+
+            float finalStartX = aircraftStartX - (existingAirCraftCount * aircraftSpacingX);
+
+            Vector3 airCraftPos = new Vector3(finalStartX, finalFlightY, 0f);
+            GameObject airCraftObj = Instantiate(data.prefab, airCraftPos, Quaternion.identity);
+            airCraftObj.name = $"{data.typeId}_{Time.time}";
+
+            SpriteRenderer[] airRenderers = airCraftObj.GetComponentsInChildren<SpriteRenderer>(true);
+            if (airRenderers != null)
+            {
+                int orderOffset = Mathf.RoundToInt(-finalFlightY * 10);
+                foreach (var sr in airRenderers)
+                {
+                    sr.enabled = true;
+                    sr.sortingOrder = 150 + orderOffset;
+                }
+            }
+
+            ThrowLaundry airThrower = airCraftObj.GetComponent<ThrowLaundry>();
+            if (airThrower != null)
+            {
+                airThrower.typeData = data;
+                airThrower.enabled = true;
+                airThrower.ResetTimer();
+            }
+
+            Transform airParachute = FindParachute(airCraftObj);
+            if (airParachute != null) airParachute.gameObject.SetActive(false);
+
+            return;
+        }
+
         float targetX = Random.Range(minSpawnX, maxSpawnX);
         float targetGroundY = Random.Range(minSpawnY, maxSpawnY);
         Vector3 groundTargetPos = new Vector3(targetX, targetGroundY, 0f);
@@ -239,13 +336,6 @@ public class CharacterManager : MonoBehaviour
         if (shouldDropFromSky)
         {
             Transform parachuteTr = FindParachute(obj);
-            if (parachuteTr == null)
-            {
-                Debug.LogWarning(
-                    $"[CharacterManager] Paraşüt bulunamadı: {obj.name} | " +
-                    $"asset: {data.name} | prefab: {data.prefab.name}");
-            }
-
             StartCoroutine(ParachuteDropRoutine(obj, parachuteTr, spawnPos, groundTargetPos, thrower));
         }
         else
@@ -265,7 +355,6 @@ public class CharacterManager : MonoBehaviour
     {
         if (characterObj == null) yield break;
 
-        // 1. Scriptleri ve fiziği dondur
         if (thrower != null) thrower.enabled = false;
 
         MonoBehaviour[] allScripts = characterObj.GetComponentsInChildren<MonoBehaviour>();
@@ -274,7 +363,6 @@ public class CharacterManager : MonoBehaviour
         {
             if (s == null || !s.enabled || s == thrower) continue;
 
-            // Paraşüt ve altındakilere dokunma
             if (parachuteTr != null && s.transform.IsChildOf(parachuteTr)) continue;
 
             s.enabled = false;
@@ -294,7 +382,6 @@ public class CharacterManager : MonoBehaviour
 
         characterObj.transform.position = skyStartPos;
 
-        // 2. Paraşütle salınarak süzülme
         float elapsed = 0f;
         while (elapsed < dropDuration)
         {
@@ -319,19 +406,16 @@ public class CharacterManager : MonoBehaviour
         characterObj.transform.position = groundTargetPos;
         characterObj.transform.rotation = Quaternion.identity;
 
-        // 3. Paraşütü ayır (ses hata verse bile çalışsın diye sesten ÖNCE)
         if (parachuteTr != null)
         {
             DetachAndFadeParachute(parachuteTr, groundTargetPos + new Vector3(0.35f, 0.1f, 0f));
         }
 
-        // Yere temas sesi
         if (SoundManager.Instance != null)
         {
             SoundManager.Instance.PlayCharacterLandSound();
         }
 
-        // Ezilme yaylanması (Squash & Stretch)
         Vector3 origScale = characterObj.transform.localScale;
         characterObj.transform.localScale = new Vector3(origScale.x * 1.2f, origScale.y * 0.8f, origScale.z);
 
@@ -350,7 +434,6 @@ public class CharacterManager : MonoBehaviour
         }
         characterObj.transform.localScale = origScale;
 
-        // 4. Scriptleri tekrar aç
         if (rb != null) rb.simulated = wasSimulated;
         foreach (var s in disabledScripts)
         {
@@ -364,12 +447,64 @@ public class CharacterManager : MonoBehaviour
         }
     }
 
+    public void BuyCharacter(string typeId)
+    {
+        CharacterTypeData data = FindTypeData(typeId);
+        if (data == null || GameManager.Instance == null) return;
+
+        if (!CanBuyCharacter(typeId))
+        {
+            Debug.LogWarning($"[CharacterManager] {typeId} için maksimum satın alma sınırına ulaşıldı!");
+            return;
+        }
+
+        int cost = GetCurrentCost(typeId);
+
+        if (GameManager.Instance.SpendCash(cost))
+        {
+            int count = PlayerPrefs.GetInt($"Count_{data.typeId}", 0);
+            PlayerPrefs.SetInt($"Count_{data.typeId}", count + 1);
+            PlayerPrefs.Save();
+
+            UnlockCharacterLaundriesIfSpecial(data);
+
+            SpawnCharacterInstance(data, shouldDropFromSky: true);
+            OnAnyCharacterCostChanged?.Invoke(data.typeId, GetCurrentCost(data.typeId));
+        }
+    }
+
+    private void UnlockCharacterLaundriesIfSpecial(CharacterTypeData data)
+    {
+        if (data == null || data.laundryPool == null) return;
+
+        string id = (data.typeId ?? "").Trim().ToLowerInvariant();
+        bool isSpecial = id.Contains("girl") || id.Contains("baby") || id.Contains("tiger") || id.Contains("oldman");
+
+        if (isSpecial)
+        {
+            bool anyUnlocked = false;
+            for (int i = 0; i < data.laundryPool.Count; i++)
+            {
+                LaundryData laundry = data.laundryPool[i];
+                if (laundry != null && !laundry.isUnlocked)
+                {
+                    laundry.isUnlocked = true;
+                    anyUnlocked = true;
+                }
+            }
+
+            if (anyUnlocked && SkillTreeGraphBuilder1.Instance != null)
+            {
+                SkillTreeGraphBuilder1.Instance.RefreshAll();
+            }
+        }
+    }
+
     private IEnumerator LoadAndSpawnSavedCharactersRoutine()
     {
         yield return new WaitForSeconds(0.1f);
         if (characterTypes == null) yield break;
 
-        // Aynı typeId iki kez işlenmesin (aynı Count_ kaydı iki kez spawn olmasın)
         HashSet<string> processedTypeIds = new HashSet<string>();
 
         foreach (var data in characterTypes)
@@ -380,6 +515,12 @@ public class CharacterManager : MonoBehaviour
             if (!processedTypeIds.Add(key)) continue;
 
             int count = PlayerPrefs.GetInt($"Count_{data.typeId}", 0);
+
+            if (count > 0)
+            {
+                UnlockCharacterLaundriesIfSpecial(data);
+            }
+
             for (int i = 0; i < count; i++)
             {
                 SpawnCharacterInstance(data, shouldDropFromSky: true);
@@ -401,5 +542,8 @@ public class CharacterManager : MonoBehaviour
         Vector3 skyStart = new Vector3(minSpawnX, spawnSkyY, 0f);
         Vector3 skyEnd = new Vector3(maxSpawnX, spawnSkyY, 0f);
         Gizmos.DrawLine(skyStart, skyEnd);
+
+        Gizmos.color = Color.magenta;
+        Gizmos.DrawLine(new Vector3(aircraftStartX, aircraftFlightY, 0f), new Vector3(aircraftEndX, aircraftFlightY, 0f));
     }
 }

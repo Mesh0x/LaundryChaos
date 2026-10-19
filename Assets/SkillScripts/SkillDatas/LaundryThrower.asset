@@ -23,7 +23,16 @@ MonoBehaviour:
   costs: a8610000409c000060ea0000
   effectType: 15
   prerequisiteSkill: {fileID: 0}
-  prerequisiteSkills: []
+  prerequisiteSkills:
+  - {fileID: 11400000, guid: 06cd0615d414970428954c8723730e23, type: 2}
+  - {fileID: 11400000, guid: 54f4cc0bbf55de242bb52fe98217cc97, type: 2}
+  - {fileID: 11400000, guid: 46bbed25e65a0a640ac32372c9746d51, type: 2}
+  - {fileID: 11400000, guid: 4f406db3881643e47933dbe07647cef8, type: 2}
+  - {fileID: 11400000, guid: 6a1799ede942ec94c85d2b7237269d6f, type: 2}
+  - {fileID: 11400000, guid: 551f4d9f76e09d04c89bd63f0a57c4fa, type: 2}
+  - {fileID: 11400000, guid: f68f7920012f48941abd8d8e67f3c668, type: 2}
+  - {fileID: 11400000, guid: bfe29f5060051b64c9ab81b7a581b05c, type: 2}
+  - {fileID: 11400000, guid: d1656fe021638784ea880b9385deb636, type: 2}
   targetLaundry: {fileID: 0}
   levelsValue:
   - 1

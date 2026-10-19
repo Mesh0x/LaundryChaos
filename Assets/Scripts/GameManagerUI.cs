@@ -8,13 +8,14 @@ using UnityEngine.UI;
 
 public class GameManagerUI : MonoBehaviour
 {
+    
     [Header("UI Text References")]
     [SerializeField] private TextMeshProUGUI cashText;
     [SerializeField] private TextMeshProUGUI detergentText; 
-
-    [Header("Character Purchase UI")]
+[Header("Character Purchase UI")]
     [SerializeField] private Button characterPurchaseButton;
     [SerializeField] private TextMeshProUGUI characterCostText; 
+    [SerializeField] private TextMeshProUGUI characterCountText; // YENİ: Sayac Text'i (Örn: 2/5)
     private int _currentCharacterCost = 0;
     private Vector3 _charButtonOriginalPos;
     private Color _charButtonOriginalTextColor = Color.white;
@@ -23,6 +24,7 @@ public class GameManagerUI : MonoBehaviour
     [Header("Baby Purchase UI")]
     [SerializeField] private Button babyPurchaseButton;
     [SerializeField] private TextMeshProUGUI babyCostText;
+    [SerializeField] private TextMeshProUGUI babyCountText; // YENİ
     private int _currentBabyCost = 0;
     private Vector3 _babyButtonOriginalPos;
     private Color _babyButtonOriginalTextColor = Color.white;
@@ -31,6 +33,7 @@ public class GameManagerUI : MonoBehaviour
     [Header("Girl Purchase UI")]
     [SerializeField] private Button girlPurchaseButton;
     [SerializeField] private TextMeshProUGUI girlCostText;
+    [SerializeField] private TextMeshProUGUI girlCountText; // YENİ
     private int _currentGirlCost = 0;
     private Vector3 _girlButtonOriginalPos;
     private Color _girlButtonOriginalTextColor = Color.white;
@@ -39,10 +42,20 @@ public class GameManagerUI : MonoBehaviour
     [Header("Tiger Purchase UI")]
     [SerializeField] private Button tigerPurchaseButton;
     [SerializeField] private TextMeshProUGUI tigerCostText;
+    [SerializeField] private TextMeshProUGUI tigerCountText; // YENİ
     private int _currentTigerCost = 0;
     private Vector3 _tigerButtonOriginalPos;
     private Color _tigerButtonOriginalTextColor = Color.white;
     private Coroutine _tigerFeedbackCoroutine;
+
+    [Header("AirCraft Purchase UI")]
+    [SerializeField] private Button airCraftPurchaseButton;
+    [SerializeField] private TextMeshProUGUI airCraftCostText;
+    [SerializeField] private TextMeshProUGUI airCraftCountText; // YENİ
+    private int _currentAirCraftCost = 0;
+    private Vector3 _airCraftButtonOriginalPos;
+    private Color _airCraftButtonOriginalTextColor = Color.white;
+    private Coroutine _airCraftFeedbackCoroutine;
 
     [Header("Basket Upgrade UI")]
     [SerializeField] private Button basketUpgradeButton;
@@ -79,6 +92,15 @@ public class GameManagerUI : MonoBehaviour
     private Coroutine _machineFeedbackCoroutine;
     private Vector3 _machineButtonOriginalPos;
     private Color _machineButtonOriginalTextColor = Color.white;
+
+    [Header("Fabricator / Thrower Purchase UI")]
+    [SerializeField] private Button buyFabricatorButton;
+    [SerializeField] private TextMeshProUGUI buyFabricatorCostText;
+    [SerializeField] private GameObject fabricatorLockOverlay;
+    private int _currentFabricatorCost = 0;
+    private Coroutine _fabricatorFeedbackCoroutine;
+    private Vector3 _fabricatorButtonOriginalPos;
+    private Color _fabricatorButtonOriginalTextColor = Color.white;
 
     public GameObject SkillBack;
 
@@ -139,7 +161,9 @@ public class GameManagerUI : MonoBehaviour
         DisableButtonNavigation(tigerPurchaseButton);
         DisableButtonNavigation(babyPurchaseButton);
         DisableButtonNavigation(girlPurchaseButton);
+        DisableButtonNavigation(airCraftPurchaseButton);
         DisableButtonNavigation(buyMachineButton);
+        DisableButtonNavigation(buyFabricatorButton);
         DisableButtonNavigation(skillTreeToggleButton);
         DisableButtonNavigation(skillTreeCloseButton);
     }
@@ -193,6 +217,14 @@ public class GameManagerUI : MonoBehaviour
         }
         if (girlCostText != null) _girlButtonOriginalTextColor = girlCostText.color;
 
+        if (airCraftPurchaseButton != null)
+        {
+            _airCraftButtonOriginalPos = airCraftPurchaseButton.transform.localPosition;
+            airCraftPurchaseButton.onClick.RemoveListener(OnAirCraftPurchaseButtonClick);
+            airCraftPurchaseButton.onClick.AddListener(OnAirCraftPurchaseButtonClick);
+        }
+        if (airCraftCostText != null) _airCraftButtonOriginalTextColor = airCraftCostText.color;
+
         if (basketUpgradeButton != null)
         {
             _basketButtonOriginalPos = basketUpgradeButton.transform.localPosition;
@@ -224,6 +256,14 @@ public class GameManagerUI : MonoBehaviour
             buyMachineButton.onClick.AddListener(OnBuyMachineButtonClick);
         }
         if (buyMachineCostText != null) _machineButtonOriginalTextColor = buyMachineCostText.color;
+
+        if (buyFabricatorButton != null)
+        {
+            _fabricatorButtonOriginalPos = buyFabricatorButton.transform.localPosition;
+            buyFabricatorButton.onClick.RemoveListener(OnBuyFabricatorButtonClick);
+            buyFabricatorButton.onClick.AddListener(OnBuyFabricatorButtonClick);
+        }
+        if (buyFabricatorCostText != null) _fabricatorButtonOriginalTextColor = buyFabricatorCostText.color;
 
         if (drawLaundryButton != null)
         {
@@ -268,40 +308,27 @@ public class GameManagerUI : MonoBehaviour
 
     private void ForceRefreshAllData()
     {
-        int charCost = CharacterManager.Instance != null 
-            ? CharacterManager.Instance.GetCurrentCost("Worker") 
-            : 150;
+        int charCost = CharacterManager.Instance != null ? CharacterManager.Instance.GetCurrentCost("Worker") : 150;
         UpdateCharacterCostUI(charCost);
 
-        int tigerCost = CharacterManager.Instance != null 
-            ? CharacterManager.Instance.GetCurrentCost("Tiger") 
-            : 300;
+        int tigerCost = CharacterManager.Instance != null ? CharacterManager.Instance.GetCurrentCost("Tiger") : 300;
         UpdateTigerCostUI(tigerCost);
 
-        int babyCost = CharacterManager.Instance != null 
-            ? CharacterManager.Instance.GetCurrentCost("Baby") 
-            : 400;
+        int babyCost = CharacterManager.Instance != null ? CharacterManager.Instance.GetCurrentCost("Baby") : 400;
         UpdateBabyCostUI(babyCost);
 
-        int girlCost = CharacterManager.Instance != null 
-            ? CharacterManager.Instance.GetCurrentCost("Girl") 
-            : 600;
+        int girlCost = CharacterManager.Instance != null ? CharacterManager.Instance.GetCurrentCost("Girl") : 600;
         UpdateGirlCostUI(girlCost);
 
-        int basketCost = BasketManager.Instance != null 
-            ? BasketManager.Instance.CurrentUpgradeCost 
-            : PlayerPrefs.GetInt("BasketUpgrade_Cost", 60);
-        int basketCap = BasketManager.Instance != null 
-            ? BasketManager.Instance.BasketMaxCapacity 
-            : PlayerPrefs.GetInt("BasketCapacity", 10);
+        int airCraftCost = CharacterManager.Instance != null ? CharacterManager.Instance.GetCurrentCost("AirCraft") : 1200;
+        UpdateAirCraftCostUI(airCraftCost);
+
+        int basketCost = BasketManager.Instance != null ? BasketManager.Instance.CurrentUpgradeCost : PlayerPrefs.GetInt("BasketUpgrade_Cost", 60);
+        int basketCap = BasketManager.Instance != null ? BasketManager.Instance.BasketMaxCapacity : PlayerPrefs.GetInt("BasketCapacity", 10);
         UpdateBasketUpgradeUI(basketCap, basketCost);
 
-        int detLevel = DetergentManager.Instance != null 
-            ? DetergentManager.Instance.CurrentLevel 
-            : PlayerPrefs.GetInt("Detergent_Upgrade_Level", 0);
-        int detCost = DetergentManager.Instance != null 
-            ? DetergentManager.Instance.GetCurrentCost() 
-            : Mathf.RoundToInt(60 * Mathf.Pow(1.32f, detLevel));
+        int detLevel = DetergentManager.Instance != null ? DetergentManager.Instance.CurrentLevel : PlayerPrefs.GetInt("Detergent_Upgrade_Level", 0);
+        int detCost = DetergentManager.Instance != null ? DetergentManager.Instance.GetCurrentCost() : Mathf.RoundToInt(60 * Mathf.Pow(1.32f, detLevel));
         UpdateDetergentUI(detLevel, detCost);
 
         if (BotManager.Instance != null)
@@ -311,6 +338,7 @@ public class GameManagerUI : MonoBehaviour
 
         UpdateDrawLaundryUI();
         UpdateMachineShopUI();
+        UpdateFabricatorShopUI();
     }
 
     private IEnumerator RefreshAllCostsNextFrameRoutine()
@@ -347,7 +375,8 @@ public class GameManagerUI : MonoBehaviour
         DetergentManager.OnDetergentUpgraded += UpdateDetergentUI;
         BotManager.OnBotUpgradeStateChanged += UpdateBotUI;
         CharacterManager.OnAnyCharacterCostChanged += HandleCharacterCostChanged;
-        SkillTreeManager.OnSkillDataReady += UpdateMachineShopUI;
+        SkillTreeManager.OnSkillDataReady += HandleSkillDataReady;
+        FabricatorManager.OnFabricatorPurchased += UpdateFabricatorShopUI;
     }
 
     void OnDisable()
@@ -360,7 +389,14 @@ public class GameManagerUI : MonoBehaviour
         DetergentManager.OnDetergentUpgraded -= UpdateDetergentUI;
         BotManager.OnBotUpgradeStateChanged -= UpdateBotUI;
         CharacterManager.OnAnyCharacterCostChanged -= HandleCharacterCostChanged;
-        SkillTreeManager.OnSkillDataReady -= UpdateMachineShopUI;
+        SkillTreeManager.OnSkillDataReady -= HandleSkillDataReady;
+        FabricatorManager.OnFabricatorPurchased -= UpdateFabricatorShopUI;
+    }
+
+    private void HandleSkillDataReady()
+    {
+        UpdateMachineShopUI();
+        UpdateFabricatorShopUI();
     }
 
     private void HandleCharacterCostChanged(string typeId, int newCost)
@@ -369,6 +405,7 @@ public class GameManagerUI : MonoBehaviour
         else if (typeId == "Tiger") UpdateTigerCostUI(newCost);
         else if (typeId == "Baby") UpdateBabyCostUI(newCost);
         else if (typeId == "Girl") UpdateGirlCostUI(newCost);
+        else if (typeId == "AirCraft") UpdateAirCraftCostUI(newCost);
     }
 
     private void UpdateCashUI(int newCashAmount)
@@ -386,43 +423,71 @@ public class GameManagerUI : MonoBehaviour
         if (totalCollectedText != null) totalCollectedText.text = $"Collected: {totalCount}";
     }
 
+    // --- AKTİF/MAX FORMATLI KARAKTER UI GÜNCELLEMELERİ ---
+    
+
     private void UpdateCharacterCostUI(int newCost)
     {
         _currentCharacterCost = newCost;
-        if (characterCostText != null && _charFeedbackCoroutine == null)
-        {
-            characterCostText.color = _charButtonOriginalTextColor;
-            characterCostText.text = $"${newCost}";
-        }
+        UpdateSpecificCharacterButton("Worker", characterPurchaseButton, characterCostText, characterCountText, _charButtonOriginalTextColor, newCost, _charFeedbackCoroutine);
     }
 
     private void UpdateTigerCostUI(int newCost)
     {
         _currentTigerCost = newCost;
-        if (tigerCostText != null && _tigerFeedbackCoroutine == null)
-        {
-            tigerCostText.color = _tigerButtonOriginalTextColor;
-            tigerCostText.text = $"${newCost}";
-        }
+        UpdateSpecificCharacterButton("Tiger", tigerPurchaseButton, tigerCostText, tigerCountText, _tigerButtonOriginalTextColor, newCost, _tigerFeedbackCoroutine);
     }
 
     private void UpdateBabyCostUI(int newCost)
     {
         _currentBabyCost = newCost;
-        if (babyCostText != null && _babyFeedbackCoroutine == null)
-        {
-            babyCostText.color = _babyButtonOriginalTextColor;
-            babyCostText.text = $"${newCost}";
-        }
+        UpdateSpecificCharacterButton("Baby", babyPurchaseButton, babyCostText, babyCountText, _babyButtonOriginalTextColor, newCost, _babyFeedbackCoroutine);
     }
 
     private void UpdateGirlCostUI(int newCost)
     {
         _currentGirlCost = newCost;
-        if (girlCostText != null && _girlFeedbackCoroutine == null)
+        UpdateSpecificCharacterButton("Girl", girlPurchaseButton, girlCostText, girlCountText, _girlButtonOriginalTextColor, newCost, _girlFeedbackCoroutine);
+    }
+
+    private void UpdateAirCraftCostUI(int newCost)
+    {
+        _currentAirCraftCost = newCost;
+        UpdateSpecificCharacterButton("AirCraft", airCraftPurchaseButton, airCraftCostText, airCraftCountText, _airCraftButtonOriginalTextColor, newCost, _airCraftFeedbackCoroutine);
+    }
+
+    private void UpdateSpecificCharacterButton(
+        string typeId, 
+        Button btn, 
+        TextMeshProUGUI costText, 
+        TextMeshProUGUI countText, 
+        Color origColor, 
+        int cost, 
+        Coroutine feedbackCoroutine)
+    {
+        if (CharacterManager.Instance == null) return;
+
+        int currentCount = CharacterManager.Instance.GetBoughtCount(typeId);
+        int maxLimit = CharacterManager.Instance.GetMaxLimit(typeId);
+
+        bool hasLimit = maxLimit > 0;
+        bool isMaxed = hasLimit && currentCount >= maxLimit;
+
+        // 1. Buton tıklanabilirlik kontrolü
+        if (btn != null) btn.interactable = !isMaxed;
+
+        // 2. Sayaç UI Metni (Ayrı kutu)
+        if (countText != null)
         {
-            girlCostText.color = _girlButtonOriginalTextColor;
-            girlCostText.text = $"${newCost}";
+            countText.text = hasLimit ? $"{currentCount}/{maxLimit}" : $"{currentCount}";
+            countText.color = isMaxed ? Color.red : Color.white;
+        }
+
+        // 3. Fiyat UI Metni (Geri bildirim animasyonu oynamıyorsa güncelle)
+        if (costText != null && feedbackCoroutine == null)
+        {
+            costText.color = origColor;
+            costText.text = isMaxed ? "MAX" : $"${cost}";
         }
     }
 
@@ -554,6 +619,63 @@ public class GameManagerUI : MonoBehaviour
         }
     }
 
+    public void UpdateFabricatorShopUI()
+    {
+        if (buyFabricatorButton == null || FabricatorManager.Instance == null) return;
+
+        int purchased = FabricatorManager.Instance.PurchasedCount;
+        int maxAllowedBySkill = FabricatorManager.Instance.MaxAllowedBySkill;
+
+        if (purchased >= 3)
+        {
+            if (fabricatorLockOverlay != null) fabricatorLockOverlay.SetActive(false);
+            if (buyFabricatorCostText != null) buyFabricatorCostText.text = "MAXED";
+            buyFabricatorButton.interactable = false;
+        }
+        else if (purchased >= maxAllowedBySkill)
+        {
+            if (fabricatorLockOverlay != null) fabricatorLockOverlay.SetActive(true);
+            if (buyFabricatorCostText != null) buyFabricatorCostText.text = "LOCKED";
+            buyFabricatorButton.interactable = false;
+        }
+        else
+        {
+            if (fabricatorLockOverlay != null) fabricatorLockOverlay.SetActive(false);
+            _currentFabricatorCost = FabricatorManager.Instance.GetNextCost();
+            if (buyFabricatorCostText != null) buyFabricatorCostText.text = $"${_currentFabricatorCost}";
+            buyFabricatorButton.interactable = true;
+        }
+    }
+
+    public void OnBuyFabricatorButtonClick()
+    {
+        DeselectClickedButton();
+        if (GameManager.Instance == null || FabricatorManager.Instance == null) return;
+
+        int cost = FabricatorManager.Instance.GetNextCost();
+
+        if (FabricatorManager.Instance.CanBuyNext())
+        {
+            bool success = FabricatorManager.Instance.TryBuyNextFabricator();
+            if (success)
+            {
+                if (_fabricatorFeedbackCoroutine != null) StopCoroutine(_fabricatorFeedbackCoroutine);
+                _fabricatorFeedbackCoroutine = StartCoroutine(ShowSuccessRoutine(buyFabricatorCostText, _fabricatorButtonOriginalTextColor, "BOUGHT!", () => {
+                    _fabricatorFeedbackCoroutine = null;
+                    UpdateFabricatorShopUI();
+                }));
+            }
+        }
+        else
+        {
+            if (_fabricatorFeedbackCoroutine != null) StopCoroutine(_fabricatorFeedbackCoroutine);
+            _fabricatorFeedbackCoroutine = StartCoroutine(ShakeAndFailRoutine(buyFabricatorButton, buyFabricatorCostText, _fabricatorButtonOriginalTextColor, cost, () => {
+                _fabricatorFeedbackCoroutine = null;
+                UpdateFabricatorShopUI();
+            }));
+        }
+    }
+
     private IEnumerator DrawSuccessRoutine(string laundryName)
     {
         drawLaundryButtonText.color = successColor;
@@ -571,7 +693,7 @@ public class GameManagerUI : MonoBehaviour
             textComp.text = successTitle;
         }
 
-        yield return new WaitForSeconds(0.85f); // 0.85s sonra eski rengine dönüp yeni fiyatı yazsın
+        yield return new WaitForSeconds(0.85f);
 
         if (textComp != null)
         {
@@ -631,6 +753,12 @@ public class GameManagerUI : MonoBehaviour
         _isPanelOpen = !_isPanelOpen;
         float targetX = _isPanelOpen ? openXPosition : closedXPosition;
         _swipeCoroutine = StartCoroutine(SwipePanelRoutine(targetX));
+
+        if (_isPanelOpen)
+        {
+            UpdateMachineShopUI();
+            UpdateFabricatorShopUI();
+        }
     }
 
     private IEnumerator SwipePanelRoutine(float targetX)
@@ -671,9 +799,14 @@ public class GameManagerUI : MonoBehaviour
 
         UpdateSkillTreeToggleButtonUI();
 
-        if (!_isSkillPanelOpen && SkillTreeGraphTooltip1.Instance != null)
+        if (!_isSkillPanelOpen)
         {
-            SkillTreeGraphTooltip1.Instance.Hide();
+            if (SkillTreeGraphTooltip1.Instance != null)
+            {
+                SkillTreeGraphTooltip1.Instance.Hide();
+            }
+            UpdateMachineShopUI();
+            UpdateFabricatorShopUI();
         }
 
         if (EnvironmentVisibilityController.Instance != null)
@@ -751,103 +884,85 @@ public class GameManagerUI : MonoBehaviour
         }
     }
 
+    
     public void OnCharacterPurchaseButtonClick()
     {
-        DeselectClickedButton();
-        if (CharacterManager.Instance == null || GameManager.Instance == null) return;
-
-        int cost = CharacterManager.Instance.GetCurrentCost("Worker");
-        if (GameManager.Instance.CurrentCash >= cost)
-        {
-            CharacterManager.Instance.BuyCharacter("Worker");
-            if (_charFeedbackCoroutine != null) StopCoroutine(_charFeedbackCoroutine);
-            _charFeedbackCoroutine = StartCoroutine(ShowSuccessRoutine(characterCostText, _charButtonOriginalTextColor, "Hired!", () => { 
-                _charFeedbackCoroutine = null; 
-                UpdateCharacterCostUI(CharacterManager.Instance.GetCurrentCost("Worker"));
-            }));
-        }
-        else
-        {
-            if (_charFeedbackCoroutine != null) StopCoroutine(_charFeedbackCoroutine);
-            _charFeedbackCoroutine = StartCoroutine(ShakeAndFailRoutine(characterPurchaseButton, characterCostText, _charButtonOriginalTextColor, cost, () => { 
-                _charFeedbackCoroutine = null; 
-                UpdateCharacterCostUI(CharacterManager.Instance.GetCurrentCost("Worker"));
-            }));
-        }
+        TryBuyCharacterGeneric("Worker", characterPurchaseButton, characterCostText, _charButtonOriginalTextColor, 
+            _charFeedbackCoroutine, 
+            c => _charFeedbackCoroutine = c, 
+            () => UpdateCharacterCostUI(CharacterManager.Instance.GetCurrentCost("Worker")));
     }
 
     public void OnTigerPurchaseButtonClick()
     {
-        DeselectClickedButton();
-        if (CharacterManager.Instance == null || GameManager.Instance == null) return;
-
-        int cost = CharacterManager.Instance.GetCurrentCost("Tiger");
-        if (GameManager.Instance.CurrentCash >= cost)
-        {
-            CharacterManager.Instance.BuyCharacter("Tiger");
-            if (_tigerFeedbackCoroutine != null) StopCoroutine(_tigerFeedbackCoroutine);
-            _tigerFeedbackCoroutine = StartCoroutine(ShowSuccessRoutine(tigerCostText, _tigerButtonOriginalTextColor, "Tiger!", () => { 
-                _tigerFeedbackCoroutine = null; 
-                UpdateTigerCostUI(CharacterManager.Instance.GetCurrentCost("Tiger"));
-            }));
-        }
-        else
-        {
-            if (_tigerFeedbackCoroutine != null) StopCoroutine(_tigerFeedbackCoroutine);
-            _tigerFeedbackCoroutine = StartCoroutine(ShakeAndFailRoutine(tigerPurchaseButton, tigerCostText, _tigerButtonOriginalTextColor, cost, () => { 
-                _tigerFeedbackCoroutine = null; 
-                UpdateTigerCostUI(CharacterManager.Instance.GetCurrentCost("Tiger"));
-            }));
-        }
+        TryBuyCharacterGeneric("Tiger", tigerPurchaseButton, tigerCostText, _tigerButtonOriginalTextColor, 
+            _tigerFeedbackCoroutine, 
+            c => _tigerFeedbackCoroutine = c, 
+            () => UpdateTigerCostUI(CharacterManager.Instance.GetCurrentCost("Tiger")));
     }
 
     public void OnBabyPurchaseButtonClick()
     {
-        DeselectClickedButton();
-        if (CharacterManager.Instance == null || GameManager.Instance == null) return;
-
-        int cost = CharacterManager.Instance.GetCurrentCost("Baby");
-        if (GameManager.Instance.CurrentCash >= cost)
-        {
-            CharacterManager.Instance.BuyCharacter("Baby");
-            if (_babyFeedbackCoroutine != null) StopCoroutine(_babyFeedbackCoroutine);
-            _babyFeedbackCoroutine = StartCoroutine(ShowSuccessRoutine(babyCostText, _babyButtonOriginalTextColor, "Baby!", () => { 
-                _babyFeedbackCoroutine = null; 
-                UpdateBabyCostUI(CharacterManager.Instance.GetCurrentCost("Baby"));
-            }));
-        }
-        else
-        {
-            if (_babyFeedbackCoroutine != null) StopCoroutine(_babyFeedbackCoroutine);
-            _babyFeedbackCoroutine = StartCoroutine(ShakeAndFailRoutine(babyPurchaseButton, babyCostText, _babyButtonOriginalTextColor, cost, () => { 
-                _babyFeedbackCoroutine = null; 
-                UpdateBabyCostUI(CharacterManager.Instance.GetCurrentCost("Baby"));
-            }));
-        }
+        TryBuyCharacterGeneric("Baby", babyPurchaseButton, babyCostText, _babyButtonOriginalTextColor, 
+            _babyFeedbackCoroutine, 
+            c => _babyFeedbackCoroutine = c, 
+            () => UpdateBabyCostUI(CharacterManager.Instance.GetCurrentCost("Baby")));
     }
 
     public void OnGirlPurchaseButtonClick()
     {
+        TryBuyCharacterGeneric("Girl", girlPurchaseButton, girlCostText, _girlButtonOriginalTextColor, 
+            _girlFeedbackCoroutine, 
+            c => _girlFeedbackCoroutine = c, 
+            () => UpdateGirlCostUI(CharacterManager.Instance.GetCurrentCost("Girl")));
+    }
+
+    public void OnAirCraftPurchaseButtonClick()
+    {
+        TryBuyCharacterGeneric("AirCraft", airCraftPurchaseButton, airCraftCostText, _airCraftButtonOriginalTextColor, 
+            _airCraftFeedbackCoroutine, 
+            c => _airCraftFeedbackCoroutine = c, 
+            () => UpdateAirCraftCostUI(CharacterManager.Instance.GetCurrentCost("AirCraft")));
+    }
+
+    private void TryBuyCharacterGeneric(
+        string typeId, 
+        Button btn, 
+        TextMeshProUGUI costText, 
+        Color origColor, 
+        Coroutine currentCoroutine, 
+        Action<Coroutine> setCoroutine, 
+        Action onComplete)
+    {
         DeselectClickedButton();
         if (CharacterManager.Instance == null || GameManager.Instance == null) return;
 
-        int cost = CharacterManager.Instance.GetCurrentCost("Girl");
+        if (!CharacterManager.Instance.CanBuyCharacter(typeId))
+        {
+            return;
+        }
+
+        int cost = CharacterManager.Instance.GetCurrentCost(typeId);
         if (GameManager.Instance.CurrentCash >= cost)
         {
-            CharacterManager.Instance.BuyCharacter("Girl");
-            if (_girlFeedbackCoroutine != null) StopCoroutine(_girlFeedbackCoroutine);
-            _girlFeedbackCoroutine = StartCoroutine(ShowSuccessRoutine(girlCostText, _girlButtonOriginalTextColor, "Girl!", () => { 
-                _girlFeedbackCoroutine = null; 
-                UpdateGirlCostUI(CharacterManager.Instance.GetCurrentCost("Girl"));
+            CharacterManager.Instance.BuyCharacter(typeId);
+            if (currentCoroutine != null) StopCoroutine(currentCoroutine);
+            
+            Coroutine running = StartCoroutine(ShowSuccessRoutine(costText, origColor, "Hired!", () => { 
+                setCoroutine(null); 
+                onComplete?.Invoke();
             }));
+            setCoroutine(running);
         }
         else
         {
-            if (_girlFeedbackCoroutine != null) StopCoroutine(_girlFeedbackCoroutine);
-            _girlFeedbackCoroutine = StartCoroutine(ShakeAndFailRoutine(girlPurchaseButton, girlCostText, _girlButtonOriginalTextColor, cost, () => { 
-                _girlFeedbackCoroutine = null; 
-                UpdateGirlCostUI(CharacterManager.Instance.GetCurrentCost("Girl"));
+            if (currentCoroutine != null) StopCoroutine(currentCoroutine);
+            
+            Coroutine running = StartCoroutine(ShakeAndFailRoutine(btn, costText, origColor, cost, () => { 
+                setCoroutine(null); 
+                onComplete?.Invoke();
             }));
+            setCoroutine(running);
         }
     }
 
@@ -944,8 +1059,6 @@ public class GameManagerUI : MonoBehaviour
             PlayerPrefs.SetInt(saveKey, _unlockCount);
             PlayerPrefs.Save();
 
-            Debug.Log($"<color=cyan>[MARKET]</color> Yeni Kıyafet Açıldı ve Kaydedildi: {drawnData.laundryName} / Dosya: {drawnData.name}");
-
             if (SkillTreeGraphBuilder1.Instance != null)
             {
                 SkillTreeGraphBuilder1.Instance.RefreshAll();
@@ -973,6 +1086,5 @@ public class GameManagerUI : MonoBehaviour
         PlayerPrefs.DeleteKey(saveKey);
         PlayerPrefs.Save();
         UpdateDrawLaundryUI();
-        Debug.Log("<color=green>[UI]</color> Kıyafet çekiliş sayacı ve buton fiyatı $100'e sıfırlandı!");
     }
 }

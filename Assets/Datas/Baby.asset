@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   typeId: Baby
   characterName: Baby
+  maxPurchaseLimit: 20
   prefab: {fileID: 7312156512161726142, guid: 7fd4ffd92fb73364e9ee848c010b42eb, type: 3}
   baseThrowInterval: 2.6
   affectedBySkillTree: 1

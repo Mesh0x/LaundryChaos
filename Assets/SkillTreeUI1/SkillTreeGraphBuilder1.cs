@@ -269,6 +269,26 @@ public sealed class SkillTreeGraphBuilder1 : MonoBehaviour
     {
         if (data == null || string.IsNullOrWhiteSpace(data.skillID)) return 0;
         return _levelsById.TryGetValue(data.skillID, out int level) ? level : 0;
+    }public int GetLevelByEffectType(SkillData.SkillEffectType effectType)
+    {
+        foreach (KeyValuePair<string, SkillData> pair in _dataById)
+        {
+            if (pair.Value != null && pair.Value.effectType == effectType)
+            {
+                return GetLevel(pair.Value);
+            }
+        }
+
+        // Eğer _dataById henüz dolmadıysa veya editördeysen doğrudan _nodes üzerinden ara
+        foreach (SkillTreeGeneratedNode1 node in _nodes)
+        {
+            if (node != null && node.Data != null && node.Data.effectType == effectType)
+            {
+                return GetLevel(node.Data);
+            }
+        }
+
+        return 0;
     }
 
     public int GetLevel(SkillTreeGeneratedNode1 node) => node != null ? GetLevel(node.Data) : 0;

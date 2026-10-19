@@ -26,7 +26,8 @@ public class SoundManager : MonoBehaviour
     private AudioClip _generatedUpgradeClip;
     private AudioClip _generatedClickClip;
     private AudioClip _generatedLandClip;
-    private AudioClip _generatedMachineLoadClip; // Çamaşır makineye girme sesi
+    private AudioClip _generatedMachineLoadClip;
+    private AudioClip _generatedFabricatorLaunchClip; // YENİ: Fabrikatör fırlatma sesi
 
     private float _currentPitch;
     private float _lastCollectTime;
@@ -93,17 +94,16 @@ public class SoundManager : MonoBehaviour
         _generatedClickClip = CreateButtonClickSound();
         _generatedLandClip = CreateLandThudSound();
         _generatedMachineLoadClip = CreateMachineLoadSound();
+        _generatedFabricatorLaunchClip = CreateFabricatorLaunchSound();
     }
 
-    // 1. Çamaşır Alma: Tok, yuvarlak, sulu ve çıtır "Plop / Pop" efekti
-   // 1. Çamaşır Alma: Tokluğu azaltılmış, daha hafif, berrak ve çıtır baloncuk "Pop"
+    // 1. Çamaşır Alma: Tokluğu azaltılmış, daha hafif, berrak ve çıtır baloncuk "Pop"
     private AudioClip CreateCollectBubbleSound()
     {
         float duration = 0.065f;
         int sampleCount = Mathf.RoundToInt(SampleRate * duration);
         float[] samples = new float[sampleCount];
 
-        // 360Hz -> 620Hz: Ağır alt baslar temizlendi, daha hafif ve neşeli tona taşındı
         float startFreq = 360f;
         float peakFreq = 620f;
 
@@ -111,65 +111,21 @@ public class SoundManager : MonoBehaviour
         {
             float t = (float)i / sampleCount;
 
-            // Hızlı kavisli yükseliş
             float freqProgress = Mathf.Sin(Mathf.Clamp01(t * 2.2f) * (Mathf.PI * 0.5f));
             float currentFreq = Mathf.Lerp(startFreq, peakFreq, freqProgress);
             float phase = 2f * Mathf.PI * currentFreq * (i / (float)SampleRate);
 
-            // Daha hızlı ve keskin sönümleme (tokluğu önler)
             float attack = Mathf.Clamp01(t * 35f);
             float decay = Mathf.Exp(-t * 18f);
             float envelope = attack * decay;
 
-            // Saf ana pop tonu (ağırlaştıran alt harmonik kaldırıldı)
             float body = Mathf.Sin(phase);
-
-            // Girişte minik, çıtır kumaş/balon ayrılma pıtırtısı
             float transientClick = (t < 0.04f) ? Mathf.Sin(2f * Mathf.PI * 1100f * (i / (float)SampleRate)) * (1f - (t / 0.04f)) * 0.18f : 0f;
 
             samples[i] = (body * envelope * 0.4f) + transientClick;
         }
 
         AudioClip clip = AudioClip.Create("Synth_CollectCrispPop", sampleCount, 1, SampleRate, false);
-        clip.SetData(samples, 0);
-        return clip;
-    }
-
-    // 7. Makineye Çamaşır Girişi: Bir tık daha ince, berrak arcade "Ting! / Point" tınısı
-    private AudioClip CreateMachineLoadSound()
-    {
-        float duration = 0.10f;
-        int sampleCount = Mathf.RoundToInt(SampleRate * duration);
-        float[] samples = new float[sampleCount];
-
-        // G6 (1568 Hz) ve D7 (2349 Hz): Çok daha parlak, saf ve tatlı arcade puan tınısı
-        float freq1 = 1567.98f;
-        float freq2 = 2349.32f;
-
-        int offsetSamples = Mathf.RoundToInt(SampleRate * 0.015f);
-
-        for (int i = 0; i < sampleCount; i++)
-        {
-            float t = (float)i / sampleCount;
-
-            // 1. Ana parlak çan
-            float env1 = Mathf.Exp(-t * 24f);
-            float tone1 = Mathf.Sin(2f * Mathf.PI * freq1 * (i / (float)SampleRate)) * env1;
-
-            // 2. Bir tık gecikmeli vuran ince kristal ışıltı
-            float tone2 = 0f;
-            if (i >= offsetSamples)
-            {
-                float t2 = (float)(i - offsetSamples) / sampleCount;
-                float env2 = Mathf.Exp(-t2 * 26f);
-                tone2 = Mathf.Sin(2f * Mathf.PI * freq2 * ((i - offsetSamples) / (float)SampleRate)) * env2;
-            }
-
-            // Sıfır tokluk, saf puan/arıza hissi olmayan melodik ding
-            samples[i] = (tone1 * 0.32f + tone2 * 0.42f) * 0.38f;
-        }
-
-        AudioClip clip = AudioClip.Create("Synth_MachinePointChimeThin", sampleCount, 1, SampleRate, false);
         clip.SetData(samples, 0);
         return clip;
     }
@@ -305,8 +261,74 @@ public class SoundManager : MonoBehaviour
         return clip;
     }
 
-    // 7. Makineye Çamaşır Girişi: Metalik Tambur Tokmağı / Islak Kumaş Çarpması
-    
+    // 7. Makineye Çamaşır Girişi: İnce, berrak arcade "Ting! / Point" tınısı
+    private AudioClip CreateMachineLoadSound()
+    {
+        float duration = 0.10f;
+        int sampleCount = Mathf.RoundToInt(SampleRate * duration);
+        float[] samples = new float[sampleCount];
+
+        float freq1 = 1567.98f;
+        float freq2 = 2349.32f;
+
+        int offsetSamples = Mathf.RoundToInt(SampleRate * 0.015f);
+
+        for (int i = 0; i < sampleCount; i++)
+        {
+            float t = (float)i / sampleCount;
+
+            float env1 = Mathf.Exp(-t * 24f);
+            float tone1 = Mathf.Sin(2f * Mathf.PI * freq1 * (i / (float)SampleRate)) * env1;
+
+            float tone2 = 0f;
+            if (i >= offsetSamples)
+            {
+                float t2 = (float)(i - offsetSamples) / sampleCount;
+                float env2 = Mathf.Exp(-t2 * 26f);
+                tone2 = Mathf.Sin(2f * Mathf.PI * freq2 * ((i - offsetSamples) / (float)SampleRate)) * env2;
+            }
+
+            samples[i] = (tone1 * 0.32f + tone2 * 0.42f) * 0.38f;
+        }
+
+        AudioClip clip = AudioClip.Create("Synth_MachinePointChimeThin", sampleCount, 1, SampleRate, false);
+        clip.SetData(samples, 0);
+        return clip;
+    }
+
+    // 8. Fabricator Fırlatma: Basınçlı hava tahliyesi ("pff-thump!")
+    private AudioClip CreateFabricatorLaunchSound()
+    {
+        float duration = 0.22f;
+        int sampleCount = Mathf.RoundToInt(SampleRate * duration);
+        float[] samples = new float[sampleCount];
+
+        System.Random rnd = new System.Random();
+
+        for (int i = 0; i < sampleCount; i++)
+        {
+            float t = (float)i / sampleCount;
+            float progress = (float)i / sampleCount;
+
+            // Düşük frekanslı mekanik vuruş (120 Hz -> 40 Hz)
+            float freq = Mathf.Lerp(120f, 40f, progress);
+            float subBass = Mathf.Sin(2f * Mathf.PI * freq * (i / (float)SampleRate));
+
+            // Basınçlı hava fısıltısı (Pnömatik gürültü)
+            float noise = ((float)rnd.NextDouble() * 2f - 1f);
+
+            // Zarf: Hızlı yükseliş (attack) ve üssel sönümleme (decay)
+            float attack = Mathf.Clamp01(t / 0.015f);
+            float decay = Mathf.Exp(-t * 18f);
+
+            float sample = (subBass * 0.55f + noise * 0.45f) * attack * decay;
+            samples[i] = Mathf.Clamp(sample * 0.55f, -1f, 1f);
+        }
+
+        AudioClip clip = AudioClip.Create("Synth_FabricatorLaunch", sampleCount, 1, SampleRate, false);
+        clip.SetData(samples, 0);
+        return clip;
+    }
 
     #endregion
 
@@ -367,9 +389,19 @@ public class SoundManager : MonoBehaviour
     {
         if (_generatedMachineLoadClip == null || sfxSource == null) return;
 
-        // Tamburun doluluğuna organik hava katmak için hafif rastgele pitch
         sfxSource.pitch = Random.Range(0.96f, 1.04f);
         sfxSource.PlayOneShot(_generatedMachineLoadClip);
+    }
+
+    public void PlayFabricatorLaunchSound()
+    {
+        if (_generatedFabricatorLaunchClip == null || sfxSource == null) return;
+
+        // Her atışta organik bir farklılık olması için hafif pitch varyasyonu
+        float prevPitch = sfxSource.pitch;
+        sfxSource.pitch = Random.Range(0.92f, 1.08f);
+        sfxSource.PlayOneShot(_generatedFabricatorLaunchClip);
+        sfxSource.pitch = prevPitch;
     }
 
     #endregion
