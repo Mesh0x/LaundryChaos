@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d76c53aeba9c1d74db867bb150b67c70, type: 3}
+  m_Name: LaundryThrowerInterval
+  m_EditorClassIdentifier: 
+  freeUnlockInEditor: 0
+  skillID: DirtyLaundryFabricator
+  skillName: Conveyor Overclock
+  description: Overclocks the fabricator's exhaust pipes across 10 levels, drastically
+    increasing laundry production speed.
+  icon: {fileID: -3401511418760785195, guid: 5ff331d92d9528b478c216544214caab, type: 3}
+  maxLevel: 10
+  baseCost: 4000
+  costs: a00f00003818000080250000343a00003c5a0000d88b0000ccd80000f04f01007c090200a4260300
+  effectType: 16
+  prerequisiteSkill: {fileID: 11400000, guid: 5074e7be24a66704dbaa4f3601447303, type: 2}
+  prerequisiteSkills: []
+  targetLaundry: {fileID: 0}
+  levelsValue:
+  - 0.49
+  - 0.76
+  - 1.07
+  - 1.42
+  - 1.8
+  - 2.2
+  - 2.63
+  - 3.07
+  - 3.53
+  - 4

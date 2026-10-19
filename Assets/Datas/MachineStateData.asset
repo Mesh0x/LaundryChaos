@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 83142384c2be3654abab5fb7f004a7e0, type: 3}
   m_Name: MachineStateData
   m_EditorClassIdentifier: 
-  baseCapacity: 5
+  baseCapacity: 222
   baseWashDuration: 10
   baseRewardPerWash: 1

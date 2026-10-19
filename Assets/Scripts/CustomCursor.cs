@@ -1,60 +1,66 @@
 using UnityEngine;
-using UnityEngine.UI;
 
-public class CustomCursorUI : MonoBehaviour
+public class CustomCursor : MonoBehaviour
 {
-    [Tooltip("İmleç sprite'ını tutan UI Image bileşeni")]
-    [SerializeField] private Image cursorImage;
-
-    [Tooltip("Tıklama noktasının sprite üzerindeki ofseti (Piksel cinsinden, örn: sol üst uç için)")]
-    [SerializeField] private Vector2 hotSpotOffset = Vector2.zero;
-
-    private RectTransform _rectTransform;
-    private Canvas _parentCanvas;
-
-    private void Awake()
+    public enum HotspotType
     {
-        _rectTransform = GetComponent<RectTransform>();
-        _parentCanvas = GetComponentInParent<Canvas>();
-
-        // Gerçek sistem imlecini tamamen gizle
-        Cursor.visible = false;
+        TopLeft,     // Sol üst uç (0,0)
+        Center,      // Tam orta
+        Bottom,      // TAM ALTI (Alt-orta uç) - Tıklama noktası görselin en altı olur
+        Custom       // Piksel piksel elle girilen nokta
     }
 
-    private void Update()
+    [Header("Cursor Görseli")]
+    [SerializeField] private Texture2D cursorTexture;
+
+    [Header("Tıklama Noktası (Hotspot)")]
+    [SerializeField] private HotspotType hotspotType = HotspotType.Bottom;
+
+    [Tooltip("Sadece Custom seçildiğinde kullanılır (Sol üst = 0,0)")]
+    [SerializeField] private Vector2 customHotspotPixels = Vector2.zero;
+
+    private void Start()
     {
-        // Fare ekran dışına çıkarsa objeyi gizle, içerdeyse göster
-        bool isInsideScreen = Input.mousePosition.x >= 0 && Input.mousePosition.x <= Screen.width &&
-                              Input.mousePosition.y >= 0 && Input.mousePosition.y <= Screen.height;
-
-        if (cursorImage != null && cursorImage.enabled != isInsideScreen)
-        {
-            cursorImage.enabled = isInsideScreen;
-        }
-
-        // Fare pozisyonunu Canvas koordinatlarına dönüştür
-        if (_parentCanvas != null && _parentCanvas.renderMode == RenderMode.ScreenSpaceOverlay)
-        {
-            _rectTransform.position = Input.mousePosition + (Vector3)hotSpotOffset;
-        }
-        else
-        {
-            RectTransformUtility.ScreenPointToLocalPointInRectangle(
-                _parentCanvas.transform as RectTransform,
-                Input.mousePosition,
-                _parentCanvas.worldCamera,
-                out Vector2 localPoint
-            );
-            _rectTransform.localPosition = localPoint + hotSpotOffset;
-        }
+        SetCustomCursor();
     }
 
-    private void OnApplicationFocus(bool hasFocus)
+    public void SetCustomCursor()
     {
-        // Kullanıcı tarayıcı sekmesine geri döndüğünde imlecin gizliliğini koru
-        if (hasFocus)
+        if (cursorTexture == null)
         {
-            Cursor.visible = false;
+            Debug.LogWarning("CustomCursor: 'cursorTexture' atanmamış!");
+            return;
         }
+
+        Vector2 hotspot = Vector2.zero;
+
+        switch (hotspotType)
+        {
+            case HotspotType.TopLeft:
+                hotspot = Vector2.zero;
+                break;
+
+            case HotspotType.Center:
+                hotspot = new Vector2(cursorTexture.width * 0.5f, cursorTexture.height * 0.5f);
+                break;
+
+            case HotspotType.Bottom:
+                // TAM ALTI: Genişliğin yarısı (X-orta) ve yüksekliğin tamamı (Y-en alt)
+                hotspot = new Vector2(cursorTexture.width * 0.5f, cursorTexture.height);
+                break;
+
+            case HotspotType.Custom:
+                hotspot = customHotspotPixels;
+                break;
+        }
+
+        // İmleci ve tıklama ucunu sisteme uygula
+        Cursor.SetCursor(cursorTexture, hotspot, CursorMode.Auto);
+    }
+
+    private void OnDisable()
+    {
+        // Script kapanırsa veya sahne değişirse orijinal işletim sistemi imlecine geri döner
+        Cursor.SetCursor(null, Vector2.zero, CursorMode.Auto);
     }
 }

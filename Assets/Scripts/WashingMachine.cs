@@ -217,11 +217,15 @@ public class WashingMachine : MonoBehaviour
 
         _currentLaundryCount++;
         _totalAccumulatedDirtiness += dirtinessValue;
-
-       // Debug.Log($"<color=cyan>[{name} GİRDİ]</color> Gelen Kir: <b>{dirtinessValue:F1}</b> | Tambur Toplamı: <b>{_totalAccumulatedDirtiness:F1}</b> ({_currentLaundryCount}/{cap})");
         
         UpdateDisplay();
         TriggerItemDropJuice();
+
+        // Çamaşır tambura girdiğinde tok metalik vuruş sesini çal
+        if (SoundManager.Instance != null)
+        {
+            SoundManager.Instance.PlayMachineLoadSound();
+        }
 
         if (_currentLaundryCount >= cap)
         {

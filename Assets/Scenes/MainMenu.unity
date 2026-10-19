@@ -976,7 +976,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b1c4e66fab46444a955ce785e63612e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  backgroundMusic: {fileID: 8300000, guid: 4923d2466a7e87e41b88287cb1572e5f, type: 3}
+  backgroundMusic: {fileID: 8300000, guid: 39d9977d06edba64f80c59cb90408df2, type: 3}
 --- !u!82 &437811426
 AudioSource:
   m_ObjectHideFlags: 0

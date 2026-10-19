@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Parachute : MonoBehaviour
@@ -7,40 +8,81 @@ public class Parachute : MonoBehaviour
     [SerializeField] private float stayDuration = 1.0f;
     [SerializeField] private float fadeDuration = 0.6f;
 
-    private SpriteRenderer _sr;
+    private readonly List<SpriteRenderer> _renderers = new List<SpriteRenderer>();
+    private bool _detached = false;
 
     private void Awake()
     {
-        _sr = GetComponentInChildren<SpriteRenderer>();
+        CacheRenderers();
     }
 
+    private void CacheRenderers()
+    {
+        _renderers.Clear();
+        SpriteRenderer[] found = GetComponentsInChildren<SpriteRenderer>(true);
+        if (found != null)
+        {
+            _renderers.AddRange(found);
+        }
+    }
+
+    /// <summary>
+    /// Karakter yere İNDİKTEN SONRA bir kez çağır.
+    /// </summary>
     public void DetachAndDestroy()
     {
-        transform.SetParent(null);
-        Destroy(gameObject, stayDuration + fadeDuration + 0.1f);
+        // Çift çağrıyı engelle
+        if (_detached) return;
+        _detached = true;
+
+        // 1. Karakterden kopar
+        transform.SetParent(null, true);
+
+        // 2. Kapalıysa tekrar aç
+        enabled = true;
+        gameObject.SetActive(true);
+
+        // 3. Renderer listesini garantiye al
+        if (_renderers.Count == 0)
+        {
+            CacheRenderers();
+        }
+
+        // 4. Garanti sigorta (timeScale'den bağımsız çalışması için coroutine içinde de var)
+        Destroy(gameObject, stayDuration + fadeDuration + 0.5f);
+
+        // 5. Fade başlat
+        StopAllCoroutines();
         StartCoroutine(FadeRoutine());
     }
 
     private IEnumerator FadeRoutine()
     {
-        yield return new WaitForSeconds(stayDuration);
+        // timeScale 0 olsa bile çalışsın
+        yield return new WaitForSecondsRealtime(stayDuration);
 
-        if (_sr != null)
+        List<Color> startColors = new List<Color>(_renderers.Count);
+        for (int i = 0; i < _renderers.Count; i++)
         {
-            Color startColor = _sr.color;
-            float elapsed = 0f;
+            startColors.Add(_renderers[i] != null ? _renderers[i].color : Color.white);
+        }
 
-            while (elapsed < fadeDuration)
+        float elapsed = 0f;
+        while (elapsed < fadeDuration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float t = Mathf.Clamp01(elapsed / fadeDuration);
+
+            for (int i = 0; i < _renderers.Count; i++)
             {
-                elapsed += Time.deltaTime;
-                float t = Mathf.Clamp01(elapsed / fadeDuration);
+                if (_renderers[i] == null) continue;
 
-                Color c = startColor;
-                c.a = Mathf.Lerp(startColor.a, 0f, t);
-                _sr.color = c;
-
-                yield return null;
+                Color c = startColors[i];
+                c.a = Mathf.Lerp(startColors[i].a, 0f, t);
+                _renderers[i].color = c;
             }
+
+            yield return null;
         }
 
         Destroy(gameObject);

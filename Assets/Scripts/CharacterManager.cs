@@ -29,6 +29,12 @@ public class CharacterManager : MonoBehaviour
     [Tooltip("Salınma hızı (frekansı)")]
     [SerializeField] private float swayFrequency = 7f;
 
+    [Header("4. Paraşüt Yok Olma Ayarları")]
+    [Tooltip("Karakter indikten sonra paraşütün yerde kalma süresi")]
+    [SerializeField] private float parachuteStayDuration = 1.0f;
+    [Tooltip("Paraşütün solarak yok olma süresi")]
+    [SerializeField] private float parachuteFadeDuration = 0.6f;
+
     public static event Action<string, int> OnAnyCharacterCostChanged;
 
     private void Awake()
@@ -39,14 +45,45 @@ public class CharacterManager : MonoBehaviour
 
     private void Start()
     {
+        ValidateCharacterTypes();
         StartCoroutine(LoadAndSpawnSavedCharactersRoutine());
+    }
+
+    // ---------------------------------------------------------------
+    // AYNI typeId'ye sahip birden fazla eleman var mı kontrol et
+    // ---------------------------------------------------------------
+    private void ValidateCharacterTypes()
+    {
+        if (characterTypes == null) return;
+
+        Dictionary<string, CharacterTypeData> seen = new Dictionary<string, CharacterTypeData>();
+        foreach (var data in characterTypes)
+        {
+            if (data == null) continue;
+
+            string key = (data.typeId ?? "").Trim().ToLowerInvariant();
+            if (seen.TryGetValue(key, out CharacterTypeData first))
+            {
+                string firstPrefab = first.prefab != null ? first.prefab.name : "YOK";
+                string thisPrefab = data.prefab != null ? data.prefab.name : "YOK";
+                Debug.LogError(
+                    $"[CharacterManager] AYNI typeId birden fazla kez tanımlı: '{data.typeId}'\n" +
+                    $"  1. asset: {first.name} (prefab: {firstPrefab})\n" +
+                    $"  2. asset: {data.name} (prefab: {thisPrefab})\n" +
+                    "  Gereksiz olanı Character Types listesinden çıkar.");
+            }
+            else
+            {
+                seen.Add(key, data);
+            }
+        }
     }
 
     private CharacterTypeData FindTypeData(string typeId)
     {
         if (characterTypes == null || string.IsNullOrWhiteSpace(typeId)) return null;
 
-        return characterTypes.Find(t => t != null && 
+        return characterTypes.Find(t => t != null &&
             string.Equals(t.typeId?.Trim(), typeId.Trim(), StringComparison.OrdinalIgnoreCase));
     }
 
@@ -80,6 +117,93 @@ public class CharacterManager : MonoBehaviour
         }
     }
 
+    // ---------------------------------------------------------------
+    // PARAŞÜT BULMA
+    // ---------------------------------------------------------------
+    private Transform FindParachute(GameObject characterObj)
+    {
+        Parachute p = characterObj.GetComponentInChildren<Parachute>(true);
+        if (p != null) return p.transform;
+
+        Transform[] all = characterObj.GetComponentsInChildren<Transform>(true);
+        foreach (Transform t in all)
+        {
+            if (t == characterObj.transform) continue;
+            string n = t.name.ToLowerInvariant();
+            if (n.Contains("parachute") || n.Contains("parasut") || n.Contains("paraşüt"))
+                return t;
+        }
+
+        return null;
+    }
+
+    // ---------------------------------------------------------------
+    // PARAŞÜTÜ KARAKTERDEN AYIR VE MANAGER İLE YOK ET
+    // ---------------------------------------------------------------
+    private void DetachAndFadeParachute(Transform parachuteTr, Vector3 worldPos)
+    {
+        if (parachuteTr == null) return;
+
+        parachuteTr.SetParent(null, true);
+        parachuteTr.position = worldPos;
+        parachuteTr.rotation = Quaternion.Euler(0f, 0f, Random.Range(-15f, 15f));
+        parachuteTr.gameObject.SetActive(true);
+
+        Parachute oldScript = parachuteTr.GetComponent<Parachute>();
+        if (oldScript != null) oldScript.enabled = false;
+
+        Animator[] animators = parachuteTr.GetComponentsInChildren<Animator>(true);
+        foreach (var a in animators)
+        {
+            if (a != null) a.enabled = false;
+        }
+
+        SpriteRenderer[] renderers = parachuteTr.GetComponentsInChildren<SpriteRenderer>(true);
+        foreach (var sr in renderers)
+        {
+            if (sr != null) sr.enabled = true;
+        }
+
+        GameObject parachuteObj = parachuteTr.gameObject;
+
+        Destroy(parachuteObj, parachuteStayDuration + parachuteFadeDuration + 0.5f);
+        StartCoroutine(ParachuteFadeRoutine(parachuteObj, renderers));
+    }
+
+    private IEnumerator ParachuteFadeRoutine(GameObject parachuteObj, SpriteRenderer[] renderers)
+    {
+        yield return new WaitForSecondsRealtime(parachuteStayDuration);
+
+        if (parachuteObj == null) yield break;
+
+        Color[] startColors = new Color[renderers.Length];
+        for (int i = 0; i < renderers.Length; i++)
+        {
+            startColors[i] = renderers[i] != null ? renderers[i].color : Color.white;
+        }
+
+        float elapsed = 0f;
+        while (elapsed < parachuteFadeDuration)
+        {
+            if (parachuteObj == null) yield break;
+
+            elapsed += Time.unscaledDeltaTime;
+            float t = Mathf.Clamp01(elapsed / parachuteFadeDuration);
+
+            for (int i = 0; i < renderers.Length; i++)
+            {
+                if (renderers[i] == null) continue;
+                Color c = startColors[i];
+                c.a = Mathf.Lerp(startColors[i].a, 0f, t);
+                renderers[i].color = c;
+            }
+
+            yield return null;
+        }
+
+        if (parachuteObj != null) Destroy(parachuteObj);
+    }
+
     private void SpawnCharacterInstance(CharacterTypeData data, bool shouldDropFromSky)
     {
         if (data == null || data.prefab == null) return;
@@ -88,8 +212,8 @@ public class CharacterManager : MonoBehaviour
         float targetGroundY = Random.Range(minSpawnY, maxSpawnY);
         Vector3 groundTargetPos = new Vector3(targetX, targetGroundY, 0f);
 
-        Vector3 spawnPos = shouldDropFromSky 
-            ? new Vector3(targetX, spawnSkyY, 0f) 
+        Vector3 spawnPos = shouldDropFromSky
+            ? new Vector3(targetX, spawnSkyY, 0f)
             : groundTargetPos;
 
         GameObject obj = Instantiate(data.prefab, spawnPos, Quaternion.identity);
@@ -114,11 +238,19 @@ public class CharacterManager : MonoBehaviour
 
         if (shouldDropFromSky)
         {
-            StartCoroutine(ParachuteDropRoutine(obj, spawnPos, groundTargetPos, thrower));
+            Transform parachuteTr = FindParachute(obj);
+            if (parachuteTr == null)
+            {
+                Debug.LogWarning(
+                    $"[CharacterManager] Paraşüt bulunamadı: {obj.name} | " +
+                    $"asset: {data.name} | prefab: {data.prefab.name}");
+            }
+
+            StartCoroutine(ParachuteDropRoutine(obj, parachuteTr, spawnPos, groundTargetPos, thrower));
         }
         else
         {
-            Transform parachuteTr = obj.transform.Find("Parachute");
+            Transform parachuteTr = FindParachute(obj);
             if (parachuteTr != null) parachuteTr.gameObject.SetActive(false);
 
             if (thrower != null)
@@ -129,7 +261,7 @@ public class CharacterManager : MonoBehaviour
         }
     }
 
-    private IEnumerator ParachuteDropRoutine(GameObject characterObj, Vector3 skyStartPos, Vector3 groundTargetPos, ThrowLaundry thrower)
+    private IEnumerator ParachuteDropRoutine(GameObject characterObj, Transform parachuteTr, Vector3 skyStartPos, Vector3 groundTargetPos, ThrowLaundry thrower)
     {
         if (characterObj == null) yield break;
 
@@ -140,11 +272,13 @@ public class CharacterManager : MonoBehaviour
         List<MonoBehaviour> disabledScripts = new List<MonoBehaviour>();
         foreach (var s in allScripts)
         {
-            if (s != null && s.enabled && s != thrower)
-            {
-                s.enabled = false;
-                disabledScripts.Add(s);
-            }
+            if (s == null || !s.enabled || s == thrower) continue;
+
+            // Paraşüt ve altındakilere dokunma
+            if (parachuteTr != null && s.transform.IsChildOf(parachuteTr)) continue;
+
+            s.enabled = false;
+            disabledScripts.Add(s);
         }
 
         Rigidbody2D rb = characterObj.GetComponent<Rigidbody2D>();
@@ -156,7 +290,6 @@ public class CharacterManager : MonoBehaviour
             rb.linearVelocity = Vector2.zero;
         }
 
-        Transform parachuteTr = characterObj.transform.Find("Parachute");
         if (parachuteTr != null) parachuteTr.gameObject.SetActive(true);
 
         characterObj.transform.position = skyStartPos;
@@ -186,30 +319,19 @@ public class CharacterManager : MonoBehaviour
         characterObj.transform.position = groundTargetPos;
         characterObj.transform.rotation = Quaternion.identity;
 
-        // 3. Yere temas: Tok iniş sesini çal
+        // 3. Paraşütü ayır (ses hata verse bile çalışsın diye sesten ÖNCE)
+        if (parachuteTr != null)
+        {
+            DetachAndFadeParachute(parachuteTr, groundTargetPos + new Vector3(0.35f, 0.1f, 0f));
+        }
+
+        // Yere temas sesi
         if (SoundManager.Instance != null)
         {
             SoundManager.Instance.PlayCharacterLandSound();
         }
 
-        // Paraşütü ayırıp zemine bırak
-        if (parachuteTr != null)
-        {
-            parachuteTr.position = groundTargetPos + new Vector3(0.35f, 0.1f, 0f);
-            parachuteTr.rotation = Quaternion.Euler(0f, 0f, Random.Range(-15f, 15f));
-
-            if (parachuteTr.TryGetComponent<Parachute>(out var parachuteScript))
-            {
-                parachuteScript.DetachAndDestroy();
-            }
-            else
-            {
-                parachuteTr.SetParent(null);
-                Destroy(parachuteTr.gameObject, 1.5f);
-            }
-        }
-
-        // Yere inince ezilme yaylanması (Squash & Stretch)
+        // Ezilme yaylanması (Squash & Stretch)
         Vector3 origScale = characterObj.transform.localScale;
         characterObj.transform.localScale = new Vector3(origScale.x * 1.2f, origScale.y * 0.8f, origScale.z);
 
@@ -247,9 +369,15 @@ public class CharacterManager : MonoBehaviour
         yield return new WaitForSeconds(0.1f);
         if (characterTypes == null) yield break;
 
+        // Aynı typeId iki kez işlenmesin (aynı Count_ kaydı iki kez spawn olmasın)
+        HashSet<string> processedTypeIds = new HashSet<string>();
+
         foreach (var data in characterTypes)
         {
             if (data == null) continue;
+
+            string key = (data.typeId ?? "").Trim().ToLowerInvariant();
+            if (!processedTypeIds.Add(key)) continue;
 
             int count = PlayerPrefs.GetInt($"Count_{data.typeId}", 0);
             for (int i = 0; i < count; i++)

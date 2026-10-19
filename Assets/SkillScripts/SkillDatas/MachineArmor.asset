@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d76c53aeba9c1d74db867bb150b67c70, type: 3}
+  m_Name: MachineArmor
+  m_EditorClassIdentifier: 
+  freeUnlockInEditor: 0
+  skillID: MachineDurability
+  skillName: Industrial Reinforced Parts
+  description: Reinforces internal washer components. Reduces breakdown chance by
+    20% per level. At Level 5, washers NEVER break down!
+  icon: {fileID: 7201325694441271794, guid: 152fedcf6d6c555428cbe3b72d275c7e, type: 3}
+  maxLevel: 5
+  baseCost: 250
+  costs: fa0000000d0200004c04000015090000f2120000
+  effectType: 14
+  prerequisiteSkill: {fileID: 0}
+  targetLaundry: {fileID: 0}
+  levelsValue:
+  - 0.2
+  - 0.4
+  - 0.6
+  - 0.8
+  - 1

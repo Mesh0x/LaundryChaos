@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d76c53aeba9c1d74db867bb150b67c70, type: 3}
+  m_Name: LaundryThrower
+  m_EditorClassIdentifier: 
+  freeUnlockInEditor: 0
+  skillID: DirtyLaundryFabricator
+  skillName: Industrial Laundry Fabricator
+  description: Constructs up to 3 giant industrial machines that synthesize and shoot
+    endless dirty laundry onto the floor automatically!
+  icon: {fileID: 5455682098882140646, guid: 5ff331d92d9528b478c216544214caab, type: 3}
+  maxLevel: 3
+  baseCost: 25000
+  costs: a8610000409c000060ea0000
+  effectType: 15
+  prerequisiteSkill: {fileID: 0}
+  prerequisiteSkills: []
+  targetLaundry: {fileID: 0}
+  levelsValue:
+  - 1
+  - 2
+  - 3

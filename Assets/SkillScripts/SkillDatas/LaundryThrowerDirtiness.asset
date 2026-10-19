@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d76c53aeba9c1d74db867bb150b67c70, type: 3}
+  m_Name: LaundryThrowerDirtiness
+  m_EditorClassIdentifier: 
+  freeUnlockInEditor: 0
+  skillID: DirtyLaundryFabricator
+  skillName: Hazardous Chemical Stainer
+  description: Injects chemical sludge across 10 levels, heavily increasing dirtiness
+    and detergent payout when washed.
+  icon: {fileID: 5097752098273644885, guid: 5ff331d92d9528b478c216544214caab, type: 3}
+  maxLevel: 10
+  baseCost: 5000
+  costs: 88130000401f000000320000145000002080000014cd000020480100700b0200e4450300cc3d0500
+  effectType: 17
+  prerequisiteSkill: {fileID: 11400000, guid: 5074e7be24a66704dbaa4f3601447303, type: 2}
+  prerequisiteSkills: []
+  targetLaundry: {fileID: 0}
+  levelsValue:
+  - 8
+  - 12.4
+  - 17.5
+  - 23.2
+  - 29.4
+  - 35.9
+  - 42.7
+  - 49.9
+  - 57.3
+  - 65

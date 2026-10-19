@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 87d64920c81eb77448f8784af4de093d, type: 3}
   m_Name: OldMan
   m_EditorClassIdentifier: 
-  typeId: Baby
-  characterName: Baby
+  typeId: OldMan
+  characterName: OldMan
   prefab: {fileID: 2375435456798154864, guid: ce7ad51437f89b04ebf37935846c6a5c, type: 3}
   baseThrowInterval: 2.6
   affectedBySkillTree: 1

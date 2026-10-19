@@ -24,7 +24,6 @@ public class MachineBreakdownManager : MonoBehaviour
     private float _currentInterval;
     private readonly List<WashingMachine> _registeredMachines = new();
 
-    // Event: UI veya ses sistemleri dinlemek isterse
     public static event Action<WashingMachine> OnMachineBroken;
     public static event Action<WashingMachine> OnMachineRepaired;
 
@@ -40,6 +39,16 @@ public class MachineBreakdownManager : MonoBehaviour
     {
         if (!breakdownEnabled) return;
 
+        // 1. Skill Durability Kontrolü: 5 Seviye ise ASLA bozulmaz!
+        if (SkillTreeManager.Instance != null)
+        {
+            int durabilityLevel = SkillTreeManager.Instance.GetLevelByEffectType(SkillData.SkillEffectType.MachineDurability);
+            if (durabilityLevel >= 5)
+            {
+                return; // Tam bağışıklık
+            }
+        }
+
         // Sahnedeki bozuk makine sayısı sınırı aştıysa yeni arıza üretme
         if (GetBrokenMachineCount() >= maxSimultaneousBreakdowns) return;
 
@@ -54,7 +63,15 @@ public class MachineBreakdownManager : MonoBehaviour
 
     private void SetNextInterval()
     {
-        _currentInterval = Random.Range(minCooldown, maxCooldown);
+        float intervalBonus = 1f;
+        // Seviye 1-4 arası arıza süre aralığını kademeli uzatır
+        if (SkillTreeManager.Instance != null)
+        {
+            float reduction = SkillTreeManager.Instance.GetTotalEffectValue(SkillData.SkillEffectType.MachineDurability);
+            intervalBonus += reduction * 1.5f; // Her seviye arızayı daha da geciktirir
+        }
+
+        _currentInterval = Random.Range(minCooldown, maxCooldown) * intervalBonus;
     }
 
     public void RegisterMachine(WashingMachine machine)
@@ -85,7 +102,17 @@ public class MachineBreakdownManager : MonoBehaviour
 
     private void TriggerRandomBreakdown()
     {
-        // Yalnızca aktif, sahnede açık ve şu an SAĞLAM olan makineleri filtrele
+        // Seviye 1-4 dayanıklılık şans koruması
+        if (SkillTreeManager.Instance != null)
+        {
+            float durabilityReduction = SkillTreeManager.Instance.GetTotalEffectValue(SkillData.SkillEffectType.MachineDurability);
+            if (Random.value < durabilityReduction)
+            {
+                Debug.Log("<color=green>[ARIZA ENGELLENDİ]</color> Güçlendirilmiş parçalar sayesinde arıza teğet geçti!");
+                return;
+            }
+        }
+
         List<WashingMachine> eligibleMachines = new();
 
         for (int i = 0; i < _registeredMachines.Count; i++)
@@ -99,7 +126,6 @@ public class MachineBreakdownManager : MonoBehaviour
 
         if (eligibleMachines.Count == 0) return;
 
-        // Rastgele bir makine seç ve arızayı patlat
         WashingMachine target = eligibleMachines[Random.Range(0, eligibleMachines.Count)];
         target.SetBrokenState(true);
 
@@ -110,7 +136,6 @@ public class MachineBreakdownManager : MonoBehaviour
     public void NotifyMachineRepaired(WashingMachine machine)
     {
         OnMachineRepaired?.Invoke(machine);
-        // Tamir edilince sayacı sıfırlayarak en az 2 dakika kafa dinlet
         _timer = 0f;
         SetNextInterval();
     }
