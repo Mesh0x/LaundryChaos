@@ -103,13 +103,24 @@ public class WashingMachine : MonoBehaviour
 
         UpdateDisplay();
     }
-
+private void OnEnable()
+{
+    GoldenLaundryManager.OnFrenzyStarted += HandleFrenzyStarted;
+}
     private void OnDisable()
     {
         _reservedLaundryCount = 0;
         ResetVisualTransforms();
+        GoldenLaundryManager.OnFrenzyStarted -= HandleFrenzyStarted;
     }
-
+private void HandleFrenzyStarted()
+{
+    // Makine boşta ve içinde yıkanacak çamaşır varsa hemen başlat
+    if (!_isWashing && _currentLaundryCount > 0 && !_isBroken)
+    {
+        StartWashCycle();
+    }
+}
     private void OnDestroy()
     {
         if (MachineBreakdownManager.Instance != null)
@@ -315,7 +326,7 @@ public class WashingMachine : MonoBehaviour
         return true;
     }
 
-    private IEnumerator WashCycleRoutine()
+   private IEnumerator WashCycleRoutine()
     {
         _isWashing = true;
 
@@ -325,7 +336,10 @@ public class WashingMachine : MonoBehaviour
             ? SkillTreeManager.Instance.GetTotalEffectValue(SkillData.SkillEffectType.MachineSpeed) 
             : 0f;
 
-        float finalDuration = Mathf.Max(0.2f, baseWashDuration / (1f + Mathf.Max(0f, speedBonus)));
+        // FRENZY KONTROLÜ (Başlangıç): Frenzy aktifse bekleme yok (0.05s)
+        bool isFrenzyAtStart = GoldenLaundryManager.Instance != null && GoldenLaundryManager.Instance.IsFrenzyActive;
+        float calculatedDuration = Mathf.Max(0.2f, baseWashDuration / (1f + Mathf.Max(0f, speedBonus)));
+        float finalDuration = isFrenzyAtStart ? 0.05f : calculatedDuration;
 
         float elapsed = 0f;
         int frameIndex = 0;
@@ -334,6 +348,12 @@ public class WashingMachine : MonoBehaviour
 
         while (elapsed < finalDuration)
         {
+            // FRENZY KONTROLÜ (Çalışma Anı): Yıkama ortasında Frenzy başlarsa beklemeden anında bitir!
+            if (GoldenLaundryManager.Instance != null && GoldenLaundryManager.Instance.IsFrenzyActive)
+            {
+                break;
+            }
+
             if (!_isBroken)
             {
                 elapsed += Time.deltaTime;
@@ -418,15 +438,28 @@ public class WashingMachine : MonoBehaviour
             ? SkillTreeManager.Instance.GetTotalEffectValue(SkillData.SkillEffectType.DetergentPerDirtiness) 
             : 0f;
 
-        // 1:1 DÖNÜŞÜM
-        int earnedDetergent = Mathf.RoundToInt(_totalAccumulatedDirtiness * (1f + extractMultiplier));
+        // FRENZY ÇARPANI KONTROLÜ (Aktifse x3, değilse x1)
+        float frenzyMultiplier = GoldenLaundryManager.Instance != null 
+            ? GoldenLaundryManager.Instance.FrenzyCashMultiplier 
+            : 1f;
+
+        // 1:1 DÖNÜŞÜM + Frenzy Bonusu
+        int earnedDetergent = Mathf.RoundToInt((_totalAccumulatedDirtiness * (1f + extractMultiplier)) * frenzyMultiplier);
         earnedDetergent = Mathf.Max(1, earnedDetergent);
 
-        Debug.Log($"<color=green>[{name} YIKAMA BİTTİ]</color> Toplam Kirlilik: <b>{_totalAccumulatedDirtiness:F1}</b> | Çarpan: x{1f + extractMultiplier:F2} | Deterjan: <b>+{earnedDetergent}</b>");
+        Debug.Log($"<color=green>[{name} YIKAMA BİTTİ]</color> Toplam Kirlilik: <b>{_totalAccumulatedDirtiness:F1}</b> | Çarpan: x{1f + extractMultiplier:F2} | Frenzy: x{frenzyMultiplier} | Deterjan: <b>+{earnedDetergent}</b>");
 
         if (GameManager.Instance != null)
         {
             GameManager.Instance.AddDetergent(earnedDetergent);
+
+            // Frenzy sırasında ek nakit bonusu (Örn: Çamaşır başına $25 ekstra nakit)
+            if (GoldenLaundryManager.Instance != null && GoldenLaundryManager.Instance.IsFrenzyActive)
+            {
+                int frenzyBonusCash = _currentLaundryCount * 25;
+                GameManager.Instance.AddCashOnly(frenzyBonusCash);
+            }
+
             for (int i = 0; i < _currentLaundryCount; i++)
             {
                 GameManager.Instance.RegisterWashedLaundryStats();

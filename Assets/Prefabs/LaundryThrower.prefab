@@ -221,13 +221,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6b636c65fa090d4d979932e011e90a9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  characterData: {fileID: 11400000, guid: 94dbf02177f97a045bc563a830112bd2, type: 2}
   visualTransform: {fileID: 3641756325799232864}
   throwPoint: {fileID: 8667651614284703863}
-  baseInterval: 3.5
-  baseDirtiness: 8
+  fallbackInterval: 3.5
+  fallbackDirtiness: 8
+  recoilDistance: 0.18
   targetGroundMin: {x: -4, y: -4}
   targetGroundMax: {x: 4, y: -1}
-  recoilDistance: 0.18
 --- !u!114 &61416244078783674
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -15,6 +15,13 @@ public class WashingMachineManager : MonoBehaviour
 
     // Oyuncunun satın aldığı toplam makine sayısı (Varsayılan: 1)
     public int BoughtMachineCount => PlayerPrefs.GetInt("Bought_Machines", 1);
+    /// <summary>
+    /// Botların çamaşır toplamadan önce makinelerde yer olup olmadığını kontrol etmesi için
+    /// </summary>
+    public bool HasAvailableSlot()
+    {
+        return !IsMachineFull && GetAvailableMachine() != null;
+    }
 
     public bool IsMachineFull
     {

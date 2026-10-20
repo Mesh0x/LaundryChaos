@@ -15,6 +15,12 @@ public class ThrowLaundry : MonoBehaviour
     [Header("Ayarlar")]
     [SerializeField] private bool autoThrow = true;
 
+    [Header("Altın Çamaşır (Golden Laundry)")]
+    [Tooltip("Altın çamaşır prefab'ı")]
+    [SerializeField] private GameObject goldenLaundryPrefab;
+    [Tooltip("Skill yokken taban altın çamaşır şansı (%0.5 çok nadir)")]
+    [SerializeField] private float baseGoldenChance = 0.005f;
+
     [Header("AirCraft Özel: Paraşütlü İkmal Sandığı")]
     [Tooltip("Uçağın şans tuttuğunda normal çamaşır yerine fırlatacağı paraşütlü sandık prefab'ı")]
     [SerializeField] private GameObject airdropSupplyCratePrefab;
@@ -37,7 +43,7 @@ public class ThrowLaundry : MonoBehaviour
 
     private Transform _machineTarget;
     private float _cooldownTimer;
-    private float _airdropTimer; // Sandık bekleme süresi sayacı
+    private float _airdropTimer;
     private Vector3 _originalScale;
     private Coroutine _squashCoroutine;
 
@@ -99,10 +105,16 @@ public class ThrowLaundry : MonoBehaviour
 
     private void Update()
     {
-        // Sandık atış bekleme süresini sürekli say
         _airdropTimer += Time.deltaTime;
 
+        // Manuel test tuşları
         if (Input.GetKeyDown(KeyCode.Space)) ThrowItem(baseSquashDuration);
+        
+        // G TUŞU: ANINDA ALTIN TİŞÖRT FIRLAT (TEST / HİLE)
+        if (Input.GetKeyDown(KeyCode.G))
+        {
+            SpawnGoldenLaundryManual();
+        }
 
         if (autoThrow && typeData != null)
         {
@@ -119,8 +131,24 @@ public class ThrowLaundry : MonoBehaviour
                 }
             }
 
-            float finalInterval = typeData.baseThrowInterval / (1f + Mathf.Max(0f, skillBonus));
-            finalInterval = Mathf.Max(finalInterval, 0.05f);
+            // Normal hız hesabı
+            float baseInterval = typeData.baseThrowInterval / (1f + Mathf.Max(0f, skillBonus));
+
+            // FRENZY KONTROLÜ: Frenzy esnasında işçiler 2.5x daha hızlı atar!
+            float frenzySpeedMult = GoldenLaundryManager.Instance != null 
+                ? GoldenLaundryManager.Instance.FrenzyThrowSpeedMultiplier 
+                : 1f;
+
+            // ZEMİN KİRLİLİĞİ (DIRT DEBUFF): Zemin kirlendikçe fırlatma hızı yavaşlar
+            float dirtSpeedMultiplier = FloorDirtManager.Instance != null 
+                ? FloorDirtManager.Instance.SpeedDebuffMultiplier 
+                : 1f;
+
+            // Hız çarpanlarını birleştir (Frenzy hızlandırır, Kirlilik yavaşlatır)
+            float combinedSpeed = Mathf.Max(0.2f, frenzySpeedMult * dirtSpeedMultiplier);
+
+            float finalInterval = baseInterval / combinedSpeed;
+            finalInterval = Mathf.Max(finalInterval, 0.04f);
 
             if (_cooldownTimer >= finalInterval)
             {
@@ -145,6 +173,27 @@ public class ThrowLaundry : MonoBehaviour
         float randomX = Random.Range(minDropX, maxDropX);
         float randomY = Random.Range(minDropY, maxDropY);
         Vector3 targetLandingPos = new Vector3(randomX, randomY, 0f);
+
+        // --- ALTIN ÇAMAŞIR ŞANSI (Çok Nadir: %0.5 + Skill) ---
+        if (goldenLaundryPrefab != null)
+        {
+            float goldenBonus = 0f;
+            if (SkillTreeManager.Instance != null)
+            {
+                goldenBonus = SkillTreeManager.Instance.GetTotalEffectValue(SkillData.SkillEffectType.GoldenLaundryChance);
+            }
+
+            float finalGoldenChance = Mathf.Min(baseGoldenChance + goldenBonus, 0.035f); // Max %3.5 tavan
+            if (Random.value <= finalGoldenChance)
+            {
+                GameObject goldObj = Instantiate(goldenLaundryPrefab, transform.position, Quaternion.identity);
+                if (goldObj.TryGetComponent<GoldenLaundryItem>(out GoldenLaundryItem goldItem))
+                {
+                    goldItem.Launch(transform.position, targetLandingPos);
+                }
+                return;
+            }
+        }
 
         bool isAirCraft = !string.IsNullOrEmpty(typeData.typeId) &&
                           typeData.typeId.Trim().ToLowerInvariant().Contains("aircraft");
@@ -177,7 +226,7 @@ public class ThrowLaundry : MonoBehaviour
                 }
             }
 
-            // 2. Paraşütlü Sandık (Airdrop) Kontrolü (Minimum 30sn Cooldown + Düşük Şans)
+            // 2. Paraşütlü Sandık (Airdrop) Kontrolü
             if (airdropSupplyCratePrefab != null && _airdropTimer >= airdropCooldown)
             {
                 float crateBonus = 0f;
@@ -190,7 +239,7 @@ public class ThrowLaundry : MonoBehaviour
 
                 if (Random.value <= totalCrateChance)
                 {
-                    _airdropTimer = 0f; // Zamanlayıcıyı sıfırla
+                    _airdropTimer = 0f;
 
                     GameObject supplyCrate = Instantiate(airdropSupplyCratePrefab, transform.position, Quaternion.identity);
 
@@ -222,6 +271,21 @@ public class ThrowLaundry : MonoBehaviour
         if (newLaundry.TryGetComponent<LaundryBomb>(out LaundryBomb bomb))
         {
             bomb.InitializeThrow(transform.position, targetLandingPos, _machineTarget, selectedData);
+        }
+    }
+
+    private void SpawnGoldenLaundryManual()
+    {
+        if (goldenLaundryPrefab == null) return;
+
+        float randomX = Random.Range(minDropX, maxDropX);
+        float randomY = Random.Range(minDropY, maxDropY);
+        Vector3 targetPos = new Vector3(randomX, randomY, 0f);
+
+        GameObject goldObj = Instantiate(goldenLaundryPrefab, transform.position, Quaternion.identity);
+        if (goldObj.TryGetComponent<GoldenLaundryItem>(out GoldenLaundryItem goldItem))
+        {
+            goldItem.Launch(transform.position, targetPos);
         }
     }
 

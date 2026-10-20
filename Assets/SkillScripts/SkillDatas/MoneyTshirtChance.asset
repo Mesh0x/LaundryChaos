@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d76c53aeba9c1d74db867bb150b67c70, type: 3}
+  m_Name: MoneyTshirtChance
+  m_EditorClassIdentifier: 
+  freeUnlockInEditor: 0
+  skillID: GoldenLaundryChance
+  skillName: Laundry Upgrade
+  description: Upgrades laundry operations.
+  icon: {fileID: -5839563864970539866, guid: 00cb103a807799a429277710dcc797a5, type: 3}
+  maxLevel: 10
+  baseCost: 300
+  costs: 2c010000b3010000710200009d0300002d05000085070000f00a0000d20f00000c17000034210000
+  effectType: 60
+  prerequisiteSkill: {fileID: 0}
+  prerequisiteSkills: []
+  targetLaundry: {fileID: 0}
+  levelsValue:
+  - 0.008
+  - 0.011
+  - 0.014
+  - 0.017
+  - 0.02
+  - 0.023
+  - 0.026
+  - 0.029
+  - 0.032
+  - 0.035

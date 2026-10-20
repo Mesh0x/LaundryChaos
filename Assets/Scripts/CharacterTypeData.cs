@@ -65,4 +65,35 @@ public int maxPurchaseLimit = 5;
 
         return unlockedLaundries[unlockedLaundries.Count - 1]; // Fallback
     }
+    // Fabricator gibi makineler için: Kilidi kapalı olsa bile tüm kıyafetleri ağırlığına göre seçer
+    public LaundryData GetRandomLaundryIgnoreLock()
+    {
+        if (laundryPool == null || laundryPool.Count == 0) return null;
+
+        int totalWeight = 0;
+        foreach (var data in laundryPool)
+        {
+            if (data != null)
+            {
+                totalWeight += Mathf.Max(1, data.spawnWeight);
+            }
+        }
+
+        if (totalWeight <= 0) return laundryPool[0];
+
+        int randomValue = Random.Range(0, totalWeight);
+        int currentWeight = 0;
+
+        foreach (var data in laundryPool)
+        {
+            if (data == null) continue;
+            currentWeight += Mathf.Max(1, data.spawnWeight);
+            if (randomValue < currentWeight)
+            {
+                return data;
+            }
+        }
+
+        return laundryPool[Random.Range(0, laundryPool.Count)];
+    }
 }

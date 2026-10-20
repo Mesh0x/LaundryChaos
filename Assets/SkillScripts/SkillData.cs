@@ -54,9 +54,13 @@ public class SkillData : ScriptableObject
         LaundryIncomeMultiplier  = 23,
 
         // --- AIRCRAFT (UÇAK) YETENEKLERİ ---
-        AirCraftThrowSpeed       = 26, // Uçağın atış/geçiş sıklığını artırma
-        AirCraftAirdropChance    = 27, // Özel paraşütlü sandık atma şansı
-        AirCraftOilDropChance    = 28, // YENİ: Motor yağı sızdırma oranı (%5 -> %25)
+        AirCraftThrowSpeed       = 26,
+        AirCraftAirdropChance    = 27,
+        AirCraftOilDropChance    = 28,
+
+        // --- ALTIN ÇAMAŞIR ---
+        GoldenLaundryChance      = 60,
+        GoldenLaundryDuration    = 61,
 
         SockIncomeMultiplier      = 30, 
         BriefIncomeMultiplier     = 35, 
@@ -79,17 +83,17 @@ public class SkillData : ScriptableObject
         // --- SAKIZ ATAN ÇOCUK SİSTEMİ ---
         GumKidCount                 = 50,
         GumFrequency                = 51,
-        GumPotency                  = 52
+        GumPotency                  = 52,
+
+        // --- BOT TEMİZLİK SİSTEMİ ---
+        BotMopCleaning              = 70
     }
 
     [Header("Effect Settings")]
     public SkillEffectType effectType;
 
     [Header("Prerequisite / Ön Koşul Bağlantıları")]
-    [Tooltip("Eski tekli referans (Geriye dönük uyumluluk için korundu)")]
     public SkillData prerequisiteSkill;
-
-    [Tooltip("Bu yeteneğin açılması için gereken TÜM yetenekleri buraya ekleyin (Her birinin en az 1 seviye olması gerekir)")]
     public List<SkillData> prerequisiteSkills = new List<SkillData>();
 
     [Header("Laundry Specific Binding (Kıyafet Şartı)")]
@@ -138,7 +142,8 @@ public class SkillData : ScriptableObject
     {
         return effectType == SkillEffectType.DirectToMachine ||
                effectType == SkillEffectType.AutoWash        ||
-               effectType == SkillEffectType.MagnetCursor;
+               effectType == SkillEffectType.MagnetCursor    ||
+               effectType == SkillEffectType.BotMopCleaning;
     }
 
     public float CalculateTotalValue(int currentLevel)
@@ -170,6 +175,14 @@ public class SkillData : ScriptableObject
             case SkillEffectType.ExtraXPReward:
                 recommendedBaseCost = 30; costGrowthMultiplier = 1.30f; break;
 
+            case SkillEffectType.GoldenLaundryChance:
+                recommendedBaseCost = 300; costGrowthMultiplier = 1.45f; break;
+            case SkillEffectType.GoldenLaundryDuration:
+                recommendedBaseCost = 250; costGrowthMultiplier = 1.40f; break;
+
+            case SkillEffectType.BotMopCleaning:
+                recommendedBaseCost = 450; costGrowthMultiplier = 1f; break;
+
             case SkillEffectType.MachineCapacity:
                 recommendedBaseCost = 35; costGrowthMultiplier = 1.34f; break;
             case SkillEffectType.MachineSpeed:
@@ -183,7 +196,6 @@ public class SkillData : ScriptableObject
             case SkillEffectType.GirlThrowSpeed:
                 recommendedBaseCost = 90; costGrowthMultiplier = 1.40f; break;
 
-            // Uçak Ekonomisi
             case SkillEffectType.AirCraftThrowSpeed:
                 recommendedBaseCost = 180; costGrowthMultiplier = 1.42f; break;
             case SkillEffectType.AirCraftAirdropChance:
@@ -282,11 +294,22 @@ public class SkillData : ScriptableObject
             return (float)Math.Round(Mathf.Lerp(0.08f, 0.60f, prog), 2);
         }
 
-        // Yağ Damlatma Şansı: 10 Seviyede %5'ten max %25'e kadar kontrollü artış
         if (effectType == SkillEffectType.AirCraftOilDropChance)
         {
             float prog = (float)level / maxLvl;
             return (float)Math.Round(Mathf.Lerp(0.05f, 0.25f, prog), 2);
+        }
+
+        if (effectType == SkillEffectType.GoldenLaundryChance)
+        {
+            float prog = (float)level / maxLvl;
+            return (float)Math.Round(Mathf.Lerp(0.005f, 0.035f, prog), 3);
+        }
+
+        if (effectType == SkillEffectType.GoldenLaundryDuration)
+        {
+            float prog = (float)level / maxLvl;
+            return (float)Math.Round(Mathf.Lerp(8.0f, 14.0f, prog), 1);
         }
 
         float t = (float)level / maxLvl;
@@ -296,7 +319,6 @@ public class SkillData : ScriptableObject
         {
             case SkillEffectType.FabricatorInterval:
                 return (float)Math.Round(Mathf.Lerp(0.30f, 4.0f, curvedT), 2);
-
             case SkillEffectType.FabricatorDirtiness:
                 return (float)Math.Round(Mathf.Lerp(5.0f, 65.0f, curvedT), 1);
 
@@ -369,6 +391,7 @@ public class SkillData : ScriptableObject
     {
         return effectType switch
         {
+            SkillEffectType.BotMopCleaning              => "Bot Sanitation Module",
             SkillEffectType.DirtyLaundryFabricator      => "Industrial Laundry Fabricator",
             SkillEffectType.FabricatorInterval          => "Conveyor Overclock",
             SkillEffectType.FabricatorDirtiness         => "Hazardous Chemical Stainer",
@@ -426,6 +449,7 @@ public class SkillData : ScriptableObject
     {
         return effectType switch
         {
+            SkillEffectType.BotMopCleaning              => "Equips worker bots with mini scrubbing pads. When no laundry is available or machines are full, bots immediately wipe away dirty floor puddles!",
             SkillEffectType.DirtyLaundryFabricator      => "Constructs up to 3 giant industrial machines that synthesize and shoot endless dirty laundry onto the floor automatically!",
             SkillEffectType.FabricatorInterval          => "Overclocks the fabricator's exhaust pipes across 10 levels, drastically increasing laundry production speed.",
             SkillEffectType.FabricatorDirtiness         => "Injects chemical sludge across 10 levels, heavily increasing dirtiness and detergent payout when washed.",
@@ -467,7 +491,7 @@ public class SkillData : ScriptableObject
             SkillEffectType.AutoWash                    => "Automatically starts the washing cycle as soon as a machine is full.",
             SkillEffectType.LaundryIncomeMultiplier     => "Boosts the base cash value of all clothing types.",
             SkillEffectType.SockIncomeMultiplier        => "Massively increases the cash value of washed Socks.",
-            SkillEffectType.BriefIncomeMultiplier       => "Massively increases the cash value of washed Underwear.",
+            SkillEffectType.BriefIncomeMultiplier       => "Silk Underwear Wash",
             SkillEffectType.TShirtIncomeMultiplier      => "Crisp T-Shirt Press",
             SkillEffectType.ShortIncomeMultiplier       => "Sport Shorts Treatment",
             SkillEffectType.HatIncomeMultiplier         => "Crown Hat Restoration",
@@ -496,6 +520,14 @@ public class SkillData : ScriptableObject
                  effectType == SkillEffectType.AirCraftOilDropChance)
         {
             maxLevel = 10;
+        }
+        else if (effectType == SkillEffectType.GoldenLaundryChance)
+        {
+            maxLevel = 10;
+        }
+        else if (effectType == SkillEffectType.GoldenLaundryDuration)
+        {
+            maxLevel = 5;
         }
 
         GetEconomyParameters(out int recBaseCost, out float growthMult);
