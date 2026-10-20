@@ -54,6 +54,26 @@ public class GameManager : MonoBehaviour
     private void Update()
     {
         totalPlayTime += Time.deltaTime;
+
+        // BACKSPACE basıldığında test amaçlı parayı ve deterjanı maksimum seviyeye çıkarır
+        if (Input.GetKeyDown(KeyCode.Backspace))
+        {
+            AddCheatResources();
+        }
+    }
+
+    private void AddCheatResources()
+    {
+        // 32-bit int taşmasını (overflow) önlemek için int.MaxValue (2.147.483.647) sınırına eşitlenir
+        currentCash = int.MaxValue;
+        currentDetergent = int.MaxValue;
+        totalEarnedCash = int.MaxValue;
+
+        OnCashChanged?.Invoke(currentCash);
+        OnDetergentChanged?.Invoke(currentDetergent);
+        SaveData();
+
+        Debug.Log("<color=green>[CHEAT]</color> Para ve Deterjan maksimum sınıra (int.MaxValue) ayarlandı!");
     }
 
     // Yıkama bittiğinde Deterjan ödülü ekleme metodu

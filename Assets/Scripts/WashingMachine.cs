@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic; // List<> için zorunlu kütüphane
 using UnityEngine;
 using TMPro;
 
@@ -37,7 +38,7 @@ public class WashingMachine : MonoBehaviour
     [SerializeField] private GameObject repairIconObject;
 
     private int _currentLaundryCount = 0;
-    private int _reservedLaundryCount = 0; // YENİ: Havada bu makineye doğru uçan çamaşır sayısı
+    private int _reservedLaundryCount = 0;
     private bool _isWashing = false;
     private bool _isBroken = false;
 
@@ -49,6 +50,9 @@ public class WashingMachine : MonoBehaviour
     private Coroutine _washCoroutine;
     private Coroutine _iconBobbingCoroutine;
     private Coroutine _juiceBounceCoroutine;
+
+    // Makinenin içinde yıkanmakta olan gerçek kıyafet verileri
+    private readonly List<LaundryData> _containedLaundries = new List<LaundryData>();
 
     public int MaxLaundryCapacity
     {
@@ -68,10 +72,7 @@ public class WashingMachine : MonoBehaviour
     public bool IsWashing => _isWashing;
     public bool IsBroken => _isBroken;
 
-    // Makineye anlık çamaşır girebilir mi?
     public bool CanAcceptLaundry => gameObject.activeInHierarchy && !_isWashing && !_isBroken && _currentLaundryCount < MaxLaundryCapacity;
-    
-    // Rezervasyon dahil makine tamamen dolu mu?
     public bool IsMachineFull => !gameObject.activeInHierarchy || _isWashing || _isBroken || _currentLaundryCount >= MaxLaundryCapacity;
 
     private bool IsAutoWashUnlocked()
@@ -103,24 +104,27 @@ public class WashingMachine : MonoBehaviour
 
         UpdateDisplay();
     }
-private void OnEnable()
-{
-    GoldenLaundryManager.OnFrenzyStarted += HandleFrenzyStarted;
-}
+
+    private void OnEnable()
+    {
+        GoldenLaundryManager.OnFrenzyStarted += HandleFrenzyStarted;
+    }
+
     private void OnDisable()
     {
         _reservedLaundryCount = 0;
         ResetVisualTransforms();
         GoldenLaundryManager.OnFrenzyStarted -= HandleFrenzyStarted;
     }
-private void HandleFrenzyStarted()
-{
-    // Makine boşta ve içinde yıkanacak çamaşır varsa hemen başlat
-    if (!_isWashing && _currentLaundryCount > 0 && !_isBroken)
+
+    private void HandleFrenzyStarted()
     {
-        StartWashCycle();
+        if (!_isWashing && _currentLaundryCount > 0 && !_isBroken)
+        {
+            StartWashCycle();
+        }
     }
-}
+
     private void OnDestroy()
     {
         if (MachineBreakdownManager.Instance != null)
@@ -147,7 +151,7 @@ private void HandleFrenzyStarted()
 
         if (_isBroken)
         {
-            _reservedLaundryCount = 0; // Bozulduğunda bekleyen rezervasyonları sıfırla
+            _reservedLaundryCount = 0;
             if (repairIconObject != null)
             {
                 repairIconObject.SetActive(true);
@@ -202,7 +206,6 @@ private void HandleFrenzyStarted()
 
     #region Çamaşır Ekleme & Rezervasyon
 
-    // DÜZELTİLDİ: Artık havada uçan çamaşırlar için gerçek slot ayırıyor
     public bool TryReserveMachineSlot()
     {
         if (!CanAcceptLaundry) return false;
@@ -217,45 +220,14 @@ private void HandleFrenzyStarted()
         if (_reservedLaundryCount > 0) _reservedLaundryCount--;
     }
 
+    // Eski kodlar için geriye dönük uyumlu overload
     public bool TryAddLaundry(int cashValue, float dirtinessValue = 2f)
     {
-        if (_reservedLaundryCount > 0) _reservedLaundryCount--;
-
-        int cap = MaxLaundryCapacity;
-
-        if (_currentLaundryCount >= cap || _isWashing || _isBroken || !gameObject.activeInHierarchy)
-            return false;
-
-        _currentLaundryCount++;
-        _totalAccumulatedDirtiness += dirtinessValue;
-        
-        UpdateDisplay();
-        TriggerItemDropJuice();
-
-        // Çamaşır tambura girdiğinde tok metalik vuruş sesini çal
-        if (SoundManager.Instance != null)
-        {
-            SoundManager.Instance.PlayMachineLoadSound();
-        }
-
-        if (_currentLaundryCount >= cap)
-        {
-            _reservedLaundryCount = 0;
-            if (IsAutoWashUnlocked())
-            {
-                StartWashCycle();
-            }
-            else
-            {
-                if (countText != null)
-                {
-                    countText.text = "<color=yellow>READY!</color>";
-                }
-            }
-        }
-
-        return true;
+        return TryAddLaundry(null, cashValue, dirtinessValue);
     }
+
+    // Çamaşır verisiyle (LaundryData) birlikte ekleme
+   
 
     private void TriggerItemDropJuice()
     {
@@ -326,7 +298,7 @@ private void HandleFrenzyStarted()
         return true;
     }
 
-   private IEnumerator WashCycleRoutine()
+    private IEnumerator WashCycleRoutine()
     {
         _isWashing = true;
 
@@ -336,7 +308,6 @@ private void HandleFrenzyStarted()
             ? SkillTreeManager.Instance.GetTotalEffectValue(SkillData.SkillEffectType.MachineSpeed) 
             : 0f;
 
-        // FRENZY KONTROLÜ (Başlangıç): Frenzy aktifse bekleme yok (0.05s)
         bool isFrenzyAtStart = GoldenLaundryManager.Instance != null && GoldenLaundryManager.Instance.IsFrenzyActive;
         float calculatedDuration = Mathf.Max(0.2f, baseWashDuration / (1f + Mathf.Max(0f, speedBonus)));
         float finalDuration = isFrenzyAtStart ? 0.05f : calculatedDuration;
@@ -348,7 +319,6 @@ private void HandleFrenzyStarted()
 
         while (elapsed < finalDuration)
         {
-            // FRENZY KONTROLÜ (Çalışma Anı): Yıkama ortasında Frenzy başlarsa beklemeden anında bitir!
             if (GoldenLaundryManager.Instance != null && GoldenLaundryManager.Instance.IsFrenzyActive)
             {
                 break;
@@ -425,7 +395,53 @@ private void HandleFrenzyStarted()
         foam.Setup(selectedFoam, launchDir, speed: randomSpeed, lifeTime: randomLife, scale: randomScale, sortingLayer: "Fx", sortingOrder: 950);
     }
 
-    private void CompleteWash()
+    // Makinenin içinde yıkanmakta olan gerçek çamaşır verileri
+    private readonly List<LaundryItemData> _containedItems = new List<LaundryItemData>();
+
+    // Çamaşır makineye girerken kimliğiyle kaydedilir
+    public bool TryAddLaundry(LaundryData data, int cashValue, float dirtinessValue = 2f)
+    {
+        if (_reservedLaundryCount > 0) _reservedLaundryCount--;
+
+        int cap = MaxLaundryCapacity;
+
+        if (_currentLaundryCount >= cap || _isWashing || _isBroken || !gameObject.activeInHierarchy)
+            return false;
+
+        _currentLaundryCount++;
+        _totalAccumulatedDirtiness += dirtinessValue;
+
+        // FRENZY KONTROLÜ
+        bool isGoldenFrenzy = GoldenLaundryManager.Instance != null && GoldenLaundryManager.Instance.IsFrenzyActive;
+
+        // Veri listesine ekle
+        _containedItems.Add(new LaundryItemData(data, cashValue, dirtinessValue, isGoldenFrenzy));
+
+        UpdateDisplay();
+        TriggerItemDropJuice();
+
+        if (SoundManager.Instance != null)
+        {
+            SoundManager.Instance.PlayMachineLoadSound();
+        }
+
+        if (_currentLaundryCount >= cap)
+        {
+            _reservedLaundryCount = 0;
+            if (IsAutoWashUnlocked())
+            {
+                StartWashCycle();
+            }
+            else
+            {
+                if (countText != null) countText.text = "<color=yellow>READY!</color>";
+            }
+        }
+
+        return true;
+    }
+
+   private void CompleteWash()
     {
         _isWashing = false;
         _reservedLaundryCount = 0;
@@ -434,31 +450,21 @@ private void HandleFrenzyStarted()
         if (doorRenderer != null) doorRenderer.enabled = true;
         if (machineRenderer != null && idleSprite != null) machineRenderer.sprite = idleSprite;
 
+        // Deterjan hesabı
         float extractMultiplier = SkillTreeManager.Instance != null 
             ? SkillTreeManager.Instance.GetTotalEffectValue(SkillData.SkillEffectType.DetergentPerDirtiness) 
             : 0f;
 
-        // FRENZY ÇARPANI KONTROLÜ (Aktifse x3, değilse x1)
         float frenzyMultiplier = GoldenLaundryManager.Instance != null 
             ? GoldenLaundryManager.Instance.FrenzyCashMultiplier 
             : 1f;
 
-        // 1:1 DÖNÜŞÜM + Frenzy Bonusu
         int earnedDetergent = Mathf.RoundToInt((_totalAccumulatedDirtiness * (1f + extractMultiplier)) * frenzyMultiplier);
         earnedDetergent = Mathf.Max(1, earnedDetergent);
-
-        Debug.Log($"<color=green>[{name} YIKAMA BİTTİ]</color> Toplam Kirlilik: <b>{_totalAccumulatedDirtiness:F1}</b> | Çarpan: x{1f + extractMultiplier:F2} | Frenzy: x{frenzyMultiplier} | Deterjan: <b>+{earnedDetergent}</b>");
 
         if (GameManager.Instance != null)
         {
             GameManager.Instance.AddDetergent(earnedDetergent);
-
-            // Frenzy sırasında ek nakit bonusu (Örn: Çamaşır başına $25 ekstra nakit)
-            if (GoldenLaundryManager.Instance != null && GoldenLaundryManager.Instance.IsFrenzyActive)
-            {
-                int frenzyBonusCash = _currentLaundryCount * 25;
-                GameManager.Instance.AddCashOnly(frenzyBonusCash);
-            }
 
             for (int i = 0; i < _currentLaundryCount; i++)
             {
@@ -468,11 +474,23 @@ private void HandleFrenzyStarted()
 
         ShowDetergentPopup(earnedDetergent);
 
-        if (SoundManager.Instance != null)
+        // --- BORU EFEKTİ & TEK TEK AKTARMA DÖNGÜSÜ ---
+        if (_containedItems.Count > 0)
         {
-            SoundManager.Instance.PlayCashSound();
+            // Varsa bu makinenin arkasındaki boruyu şişir
+            if (TryGetComponent<ModularPipeBulge>(out var localPipe))
+            {
+                localPipe.TriggerBulge();
+            }
+
+            // Çamaşırları ana transfer makinesine gönder
+            if (WallTransferMachine.Instance != null)
+            {
+                WallTransferMachine.Instance.ReceiveFromWashers(_containedItems);
+            }
         }
 
+        _containedItems.Clear();
         _currentLaundryCount = 0;
         _totalAccumulatedDirtiness = 0f;
         _washCoroutine = null;

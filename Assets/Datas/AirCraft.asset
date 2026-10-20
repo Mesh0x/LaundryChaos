@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   typeId: AirCraft
   characterName: AirCraft
-  maxPurchaseLimit: 10
+  maxPurchaseLimit: 5
   prefab: {fileID: 4948467221719449967, guid: 6e2618eea806e6145864318ffa3604f9, type: 3}
-  baseThrowInterval: 0.7
+  baseThrowInterval: 2
   affectedBySkillTree: 0
   speedEffectType: 6
   laundryPool:
