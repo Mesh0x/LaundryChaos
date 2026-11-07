@@ -13,11 +13,8 @@ public class WashingMachineManager : MonoBehaviour
     [SerializeField] private WashingMachine primaryMachine;
     [SerializeField] private WashingMachine secondaryMachine;
 
-    // Oyuncunun satın aldığı toplam makine sayısı (Varsayılan: 1)
     public int BoughtMachineCount => PlayerPrefs.GetInt("Bought_Machines", 1);
-    /// <summary>
-    /// Botların çamaşır toplamadan önce makinelerde yer olup olmadığını kontrol etmesi için
-    /// </summary>
+
     public bool HasAvailableSlot()
     {
         return !IsMachineFull && GetAvailableMachine() != null;
@@ -163,12 +160,19 @@ public class WashingMachineManager : MonoBehaviour
         return null;
     }
 
+    // Eski kodlar için fallback
     public bool TryAddLaundry(int cashValue = 5, float dirtinessValue = 2f)
+    {
+        return TryAddLaundry(null, cashValue, dirtinessValue, null);
+    }
+
+    // Toplanan gerçek objeyi ve veriyi makineye ileten ana metot
+    public bool TryAddLaundry(LaundryData data, int cashValue, float dirtinessValue, GameObject physicalInstance)
     {
         WashingMachine target = GetAvailableMachine();
         if (target != null)
         {
-            return target.TryAddLaundry(cashValue, dirtinessValue);
+            return target.TryAddLaundry(data, cashValue, dirtinessValue, physicalInstance);
         }
         return false;
     }

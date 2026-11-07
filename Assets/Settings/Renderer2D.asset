@@ -26,7 +26,8 @@ MonoBehaviour:
     probeVolumeBlendStatesCS: {fileID: 0}
   m_RendererFeatures:
   - {fileID: 509619778011468700}
-  m_RendererFeatureMap: 9c13e3ee7c881207
+  - {fileID: 7779093015600964121}
+  m_RendererFeatureMap: 9c13e3ee7c88120719229edde1e3f46b
   m_UseNativeRenderPass: 0
   m_LayerMask:
     serializedVersion: 2
@@ -77,3 +78,22 @@ MonoBehaviour:
   passIndex: 0
   bindDepthStencilAttachment: 0
   m_Version: 1
+--- !u!114 &7779093015600964121
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9265c48e9394d144b1528b7fdcad960, type: 3}
+  m_Name: LiveBlurRenderFeature
+  m_EditorClassIdentifier: 
+  m_Active: 1
+  settings:
+    renderPassEvent: 400
+    downsample: 2
+    iterations: 3
+    blurSize: 1.5
+    blurShader: {fileID: 4800000, guid: 6eeb2cf8a93712a49bdc6cdc08d0bb8a, type: 3}

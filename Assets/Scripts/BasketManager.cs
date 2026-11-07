@@ -11,7 +11,7 @@ public class BasketManager : MonoBehaviour
     [Header("Basket Target Reference")]
     [SerializeField] private Transform basketTarget; 
 
-    [Header("Laundry Visual Prefab")]
+    [Header("Laundry Visual Prefab (Fallback)")]
     [SerializeField] private GameObject laundryPrefab; 
 
     [Header("Basket Counter UI")]
@@ -52,7 +52,24 @@ public class BasketManager : MonoBehaviour
     private int _currentBasketCount = 0;
     private int _reservedCount = 0;
 
-    private readonly Queue<(int cash, float dirtiness)> _basketLaundryData = new Queue<(int, float)>();
+    // GERÇEK ÇAMAŞIR VERİSİ VE FİZİKSEL NESNEYİ SAKLAYAN KUYRUK
+    private struct BasketItemEntry
+    {
+        public int cash;
+        public float dirtiness;
+        public LaundryData data;
+        public GameObject physicalObject;
+
+        public BasketItemEntry(int cash, float dirtiness, LaundryData data, GameObject physicalObject)
+        {
+            this.cash = cash;
+            this.dirtiness = dirtiness;
+            this.data = data;
+            this.physicalObject = physicalObject;
+        }
+    }
+
+    private readonly Queue<BasketItemEntry> _basketLaundryQueue = new Queue<BasketItemEntry>();
 
     private bool _isMoving = false; 
     private bool _isUnloading = false; 
@@ -83,10 +100,6 @@ public class BasketManager : MonoBehaviour
         if (basketCountText == null)
         {
             basketCountText = GetComponentInChildren<TextMeshPro>();
-            if (basketCountText == null)
-            {
-                Debug.LogWarning("<color=red>[BasketManager]</color> basketCountText Inspector'da BOŞ! Sayaç ekranda görünmeyebilir.");
-            }
         }
 
         basketMaxCapacity = PlayerPrefs.GetInt("Saved_BasketCapacity", 10);
@@ -106,10 +119,6 @@ public class BasketManager : MonoBehaviour
         if (basketCountText != null)
         {
             basketCountText.text = $"{_currentBasketCount}/{basketMaxCapacity}";
-        }
-        else
-        {
-            Debug.LogError("<color=red>[BasketManager HATA]</color> basketCountText NULL olduğu için ekrana sayı yazılamıyor!");
         }
     }
 
@@ -147,33 +156,32 @@ public class BasketManager : MonoBehaviour
 
     public bool TryReserveSlot()
     {
-        if (IsBasketBusy || IsBasketFull)
-        {
-            Debug.Log($"<color=orange>[BasketManager]</color> Rezervasyon reddedildi! Busy: {IsBasketBusy}, Full: {IsBasketFull} (Mevcut: {_currentBasketCount}, Rezerv: {_reservedCount}, Kapasite: {basketMaxCapacity})");
-            return false;
-        }
+        if (IsBasketBusy || IsBasketFull) return false;
         _reservedCount++; 
-        Debug.Log($"<color=cyan>[BasketManager]</color> Slot rezerve edildi. Toplam Rezerv: {_reservedCount}");
         return true;
     }
 
-   public bool TryAddLaundryToBasket(int cashValue, float dirtinessValue)
+    // Geriye dönük uyumluluk overload'u
+    public bool TryAddLaundryToBasket(int cashValue, float dirtinessValue)
     {
-        Debug.Log($"<color=yellow>[BasketManager]</color> TryAddLaundryToBasket ÇAĞRILDI! Gelen: {cashValue}$ | Önceki Sayı: {_currentBasketCount}/{basketMaxCapacity}");
+        return TryAddLaundryToBasket(cashValue, dirtinessValue, null, null);
+    }
 
-        if (_currentBasketCount >= basketMaxCapacity)
+    // GERÇEK ÇAMAŞIR OBJESİ VE VERİSİNİ ALAN ANA METOT
+    public bool TryAddLaundryToBasket(int cashValue, float dirtinessValue, LaundryData laundryData, GameObject laundryObject)
+    {
+        if (_currentBasketCount >= basketMaxCapacity) return false;
+
+        if (_reservedCount > 0) _reservedCount--;
+        _currentBasketCount++;
+
+        // Obje sahnede duruyorsa sepete girdiği için gizle
+        if (laundryObject != null)
         {
-            Debug.LogWarning("<color=red>[BasketManager RED]</color> Sepet tamamen dolu!");
-            return false;
+            laundryObject.SetActive(false);
         }
 
-        // Rezervasyonu erit (0'ın altına düşürmeden)
-        if (_reservedCount > 0) _reservedCount--;
-        
-        _currentBasketCount++;
-        _basketLaundryData.Enqueue((cashValue, dirtinessValue));
-
-        Debug.Log($"<color=green>[BasketManager BAŞARILI]</color> YENİ SAYI: <b>{_currentBasketCount}/{basketMaxCapacity}</b> (Kalan Rezerv: {_reservedCount})");
+        _basketLaundryQueue.Enqueue(new BasketItemEntry(cashValue, dirtinessValue, laundryData, laundryObject));
 
         UpdateBasketCounterDisplay();
         UpdateBasketVisual();
@@ -273,33 +281,36 @@ public class BasketManager : MonoBehaviour
                 {
                     if (_currentBasketCount <= 0 || !activeTargetMachine.CanAcceptLaundry) break;
 
-                    int realValue = 5;
-                    float realDirtiness = 2f;
-                    if (_basketLaundryData.Count > 0)
+                    BasketItemEntry item = new BasketItemEntry(5, 2f, null, null);
+                    if (_basketLaundryQueue.Count > 0)
                     {
-                        var data = _basketLaundryData.Dequeue();
-                        realValue = data.cash;
-                        realDirtiness = data.dirtiness;
+                        item = _basketLaundryQueue.Dequeue();
                     }
 
-                    if (activeTargetMachine.TryAddLaundry(realValue, realDirtiness))
+                    // TOPLANAN GERÇEK NESNEYİ VE VERİYİ MAKİNEYE TESLİM ET
+                    if (activeTargetMachine.TryAddLaundry(item.data, item.cash, item.dirtiness, item.physicalObject))
                     {
                         _currentBasketCount--;
                         UpdateBasketCounterDisplay();
                         UpdateBasketVisual();
                         batchAccepted = true;
 
-                        if (SoundManager.Instance != null)
+                        if (SoundManager.Instance != null) SoundManager.Instance.PlayBasketDumpSound();
+
+                        // Uçuş görsel efekti: Eğer toplanan obje varsa onu, yoksa fallback prefab'ı uçur
+                        GameObject visualLaundry = item.physicalObject;
+                        if (visualLaundry != null)
                         {
-                            SoundManager.Instance.PlayBasketDumpSound();
+                            visualLaundry.transform.position = spawnPos;
+                            visualLaundry.SetActive(true);
+                        }
+                        else if (laundryPrefab != null)
+                        {
+                            visualLaundry = Instantiate(laundryPrefab, spawnPos, Quaternion.identity);
                         }
 
-                        if (laundryPrefab != null)
+                        if (visualLaundry != null)
                         {
-                            Vector3 randomOffset = new Vector3(UnityEngine.Random.Range(-0.2f, 0.2f), UnityEngine.Random.Range(-0.2f, 0.2f), 0f);
-                            Vector3 finalMachinePos = targetTransform.position + randomOffset;
-                            GameObject visualLaundry = Instantiate(laundryPrefab, spawnPos, Quaternion.identity);
-
                             SpriteRenderer flyingSr = visualLaundry.GetComponent<SpriteRenderer>();
                             if (flyingSr != null)
                             {
@@ -310,7 +321,11 @@ public class BasketManager : MonoBehaviour
                             LaundryBomb oldBomb = visualLaundry.GetComponent<LaundryBomb>();
                             if (oldBomb != null) Destroy(oldBomb);
 
-                            BasketLaundryEffect fx = visualLaundry.AddComponent<BasketLaundryEffect>();
+                            BasketLaundryEffect fx = visualLaundry.GetComponent<BasketLaundryEffect>();
+                            if (fx == null) fx = visualLaundry.AddComponent<BasketLaundryEffect>();
+
+                            Vector3 randomOffset = new Vector3(UnityEngine.Random.Range(-0.2f, 0.2f), UnityEngine.Random.Range(-0.2f, 0.2f), 0f);
+                            Vector3 finalMachinePos = targetTransform.position + randomOffset;
                             float randomArc = UnityEngine.Random.Range(0.6f, 1.4f);
                             float randomDuration = UnityEngine.Random.Range(0.35f, 0.5f);
                             fx.SetupEffect(spawnPos, finalMachinePos, randomDuration, randomArc);
@@ -318,6 +333,15 @@ public class BasketManager : MonoBehaviour
                     }
                     else
                     {
+                        // Makine o an kabul etmediyse eşyayı kuyruğun önüne geri koy
+                        if (item.physicalObject != null || item.data != null)
+                        {
+                            // Kuyruğa geri ekle
+                            var tempList = new List<BasketItemEntry>(_basketLaundryQueue);
+                            _basketLaundryQueue.Clear();
+                            _basketLaundryQueue.Enqueue(item);
+                            for (int k = 0; k < tempList.Count; k++) _basketLaundryQueue.Enqueue(tempList[k]);
+                        }
                         break;
                     }
                 }
@@ -327,7 +351,7 @@ public class BasketManager : MonoBehaviour
             }
         }
 
-        if (_currentBasketCount == 0) _basketLaundryData.Clear();
+        if (_currentBasketCount == 0) _basketLaundryQueue.Clear();
 
         Quaternion originalRot = Quaternion.identity; 
         while (Quaternion.Angle(transform.rotation, originalRot) > 1f)

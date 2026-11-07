@@ -44,6 +44,10 @@ public class ThrowLaundry : MonoBehaviour
     private Transform _machineTarget;
     private float _cooldownTimer;
     private float _airdropTimer;
+    private float _cachedFinalInterval = 1f;
+    private bool _isAirCraftCached = false;
+    private CharacterTypeData _lastCachedTypeData;
+
     private Vector3 _originalScale;
     private Coroutine _squashCoroutine;
 
@@ -53,6 +57,7 @@ public class ThrowLaundry : MonoBehaviour
         set
         {
             typeData = value;
+            CacheCharacterTypeInfo();
             ResetTimer();
         }
     }
@@ -62,11 +67,15 @@ public class ThrowLaundry : MonoBehaviour
         if (visualTransform == null) visualTransform = transform;
         _originalScale = visualTransform.localScale;
         if (_originalScale.sqrMagnitude < 0.001f) _originalScale = Vector3.one;
+
+        CacheCharacterTypeInfo();
     }
 
     private void OnEnable()
     {
+        CacheCharacterTypeInfo();
         ResetTimer();
+        RecalculateThrowInterval();
     }
 
     private void OnDisable()
@@ -82,7 +91,23 @@ public class ThrowLaundry : MonoBehaviour
     private void Start()
     {
         FindMachineTarget();
+        CacheCharacterTypeInfo();
         ResetTimer();
+        RecalculateThrowInterval();
+    }
+
+    // String tahsisatını (GC Alloc) önlemek için uçak kontrolünü sadece 1 kez önbelleğe alır
+    private void CacheCharacterTypeInfo()
+    {
+        _lastCachedTypeData = typeData;
+        if (typeData != null && !string.IsNullOrEmpty(typeData.typeId))
+        {
+            _isAirCraftCached = typeData.typeId.Trim().ToLowerInvariant().Contains("aircraft");
+        }
+        else
+        {
+            _isAirCraftCached = false;
+        }
     }
 
     public void ResetTimer()
@@ -103,6 +128,41 @@ public class ThrowLaundry : MonoBehaviour
         if (targetObj != null) _machineTarget = targetObj.transform;
     }
 
+    // Hız hesabını her karede (Update) yapmak yerine sadece gerektiğinde hesaplar
+    private void RecalculateThrowInterval()
+    {
+        if (typeData == null)
+        {
+            _cachedFinalInterval = 1f;
+            return;
+        }
+
+        float skillBonus = 0f;
+        if (typeData.affectedBySkillTree && SkillTreeManager.Instance != null)
+        {
+            skillBonus = SkillTreeManager.Instance.GetTotalEffectValue(typeData.speedEffectType);
+
+            if (skillBonus <= 0f && typeData.speedEffectType == SkillData.SkillEffectType.HumanThrowSpeed)
+            {
+                skillBonus = SkillTreeManager.Instance.GetTotalEffectValue(SkillData.SkillEffectType.WorkerThrowSpeed);
+            }
+        }
+
+        float baseInterval = typeData.baseThrowInterval / (1f + Mathf.Max(0f, skillBonus));
+
+        float frenzySpeedMult = GoldenLaundryManager.Instance != null 
+            ? GoldenLaundryManager.Instance.FrenzyThrowSpeedMultiplier 
+            : 1f;
+
+        float dirtSpeedMultiplier = FloorDirtManager.Instance != null 
+            ? FloorDirtManager.Instance.SpeedDebuffMultiplier 
+            : 1f;
+
+        float combinedSpeed = Mathf.Max(0.2f, frenzySpeedMult * dirtSpeedMultiplier);
+
+        _cachedFinalInterval = Mathf.Max(baseInterval / combinedSpeed, 0.04f);
+    }
+
     private void Update()
     {
         _airdropTimer += Time.deltaTime;
@@ -118,45 +178,30 @@ public class ThrowLaundry : MonoBehaviour
 
         if (autoThrow && typeData != null)
         {
+            if (_lastCachedTypeData != typeData) CacheCharacterTypeInfo();
+
             _cooldownTimer += Time.deltaTime;
 
-            float skillBonus = 0f;
-            if (typeData.affectedBySkillTree && SkillTreeManager.Instance != null)
-            {
-                skillBonus = SkillTreeManager.Instance.GetTotalEffectValue(typeData.speedEffectType);
-
-                if (skillBonus <= 0f && typeData.speedEffectType == SkillData.SkillEffectType.HumanThrowSpeed)
-                {
-                    skillBonus = SkillTreeManager.Instance.GetTotalEffectValue(SkillData.SkillEffectType.WorkerThrowSpeed);
-                }
-            }
-
-            // Normal hız hesabı
-            float baseInterval = typeData.baseThrowInterval / (1f + Mathf.Max(0f, skillBonus));
-
-            // FRENZY KONTROLÜ: Frenzy esnasında işçiler 2.5x daha hızlı atar!
-            float frenzySpeedMult = GoldenLaundryManager.Instance != null 
-                ? GoldenLaundryManager.Instance.FrenzyThrowSpeedMultiplier 
-                : 1f;
-
-            // ZEMİN KİRLİLİĞİ (DIRT DEBUFF): Zemin kirlendikçe fırlatma hızı yavaşlar
-            float dirtSpeedMultiplier = FloorDirtManager.Instance != null 
-                ? FloorDirtManager.Instance.SpeedDebuffMultiplier 
-                : 1f;
-
-            // Hız çarpanlarını birleştir (Frenzy hızlandırır, Kirlilik yavaşlatır)
-            float combinedSpeed = Mathf.Max(0.2f, frenzySpeedMult * dirtSpeedMultiplier);
-
-            float finalInterval = baseInterval / combinedSpeed;
-            finalInterval = Mathf.Max(finalInterval, 0.04f);
-
-            if (_cooldownTimer >= finalInterval)
+            if (_cooldownTimer >= _cachedFinalInterval)
             {
                 _cooldownTimer = 0f;
-                float dynamicAnimDuration = Mathf.Min(baseSquashDuration, finalInterval * 0.85f);
+                // Bir sonraki atış için güncel çarpanları (Frenzy, Dirt, Skill) çek
+                RecalculateThrowInterval();
+
+                float dynamicAnimDuration = Mathf.Min(baseSquashDuration, _cachedFinalInterval * 0.85f);
                 ThrowItem(dynamicAnimDuration);
             }
         }
+    }
+
+    // Object Pool varsa havuzdan çeker, yoksa normal Instantiate yapar
+    private GameObject SpawnObject(GameObject prefab, Vector3 pos)
+    {
+        if (LaundryPool.Instance != null)
+        {
+            return LaundryPool.Instance.Spawn(prefab, pos);
+        }
+        return Instantiate(prefab, pos, Quaternion.identity);
     }
 
     private void ThrowItem(float animDuration)
@@ -170,57 +215,55 @@ public class ThrowLaundry : MonoBehaviour
             TriggerThrowJuice(animDuration);
         }
 
-        float randomX = Random.Range(minDropX, maxDropX);
-        float randomY = Random.Range(minDropY, maxDropY);
-        Vector3 targetLandingPos = new Vector3(randomX, randomY, 0f);
+        Vector3 currentPos = transform.position;
+        Vector3 targetLandingPos = new Vector3(
+            Random.Range(minDropX, maxDropX),
+            Random.Range(minDropY, maxDropY),
+            0f
+        );
 
         // --- ALTIN ÇAMAŞIR ŞANSI (Çok Nadir: %0.5 + Skill) ---
         if (goldenLaundryPrefab != null)
         {
-            float goldenBonus = 0f;
-            if (SkillTreeManager.Instance != null)
-            {
-                goldenBonus = SkillTreeManager.Instance.GetTotalEffectValue(SkillData.SkillEffectType.GoldenLaundryChance);
-            }
+            float goldenBonus = SkillTreeManager.Instance != null 
+                ? SkillTreeManager.Instance.GetTotalEffectValue(SkillData.SkillEffectType.GoldenLaundryChance) 
+                : 0f;
 
-            float finalGoldenChance = Mathf.Min(baseGoldenChance + goldenBonus, 0.035f); // Max %3.5 tavan
+            float finalGoldenChance = Mathf.Min(baseGoldenChance + goldenBonus, 0.035f);
             if (Random.value <= finalGoldenChance)
             {
-                GameObject goldObj = Instantiate(goldenLaundryPrefab, transform.position, Quaternion.identity);
+                GameObject goldObj = SpawnObject(goldenLaundryPrefab, currentPos);
                 if (goldObj.TryGetComponent<GoldenLaundryItem>(out GoldenLaundryItem goldItem))
                 {
-                    goldItem.Launch(transform.position, targetLandingPos);
+                    goldItem.Launch(currentPos, targetLandingPos);
                 }
                 return;
             }
         }
 
-        bool isAirCraft = !string.IsNullOrEmpty(typeData.typeId) &&
-                          typeData.typeId.Trim().ToLowerInvariant().Contains("aircraft");
-
         // --- AIRCRAFT ÖZEL KONTROLLERİ ---
-        if (isAirCraft)
+        if (_isAirCraftCached)
         {
             // 1. Motor Yağı Kontrolü
             if (oilDropPrefab != null)
             {
-                float oilSkillBonus = 0f;
-                if (SkillTreeManager.Instance != null)
-                {
-                    oilSkillBonus = SkillTreeManager.Instance.GetTotalEffectValue(SkillData.SkillEffectType.AirCraftOilDropChance);
-                }
+                float oilSkillBonus = SkillTreeManager.Instance != null 
+                    ? SkillTreeManager.Instance.GetTotalEffectValue(SkillData.SkillEffectType.AirCraftOilDropChance) 
+                    : 0f;
 
                 float totalOilChance = Mathf.Min(baseOilDropChance + oilSkillBonus, 0.25f);
                 if (Random.value <= totalOilChance)
                 {
-                    GameObject oilObj = Instantiate(oilDropPrefab, transform.position, Quaternion.identity);
+                    GameObject oilObj = SpawnObject(oilDropPrefab, currentPos);
                     if (EnvironmentVisibilityController.Instance != null)
                         EnvironmentVisibilityController.Instance.HideNewObjectRenderer(oilObj);
 
                     if (oilObj.TryGetComponent<LaundryBomb>(out LaundryBomb oilBomb))
                     {
+                        oilBomb.enabled = true;
+                        oilBomb.SetState(LaundryBomb.LaundryState.Dirty);
                         LaundryData dummyData = typeData.GetRandomLaundry();
-                        oilBomb.InitializeThrow(transform.position, targetLandingPos, _machineTarget, dummyData);
+                        oilBomb.InitializeThrow(currentPos, targetLandingPos, _machineTarget, dummyData);
                     }
                     return;
                 }
@@ -229,26 +272,22 @@ public class ThrowLaundry : MonoBehaviour
             // 2. Paraşütlü Sandık (Airdrop) Kontrolü
             if (airdropSupplyCratePrefab != null && _airdropTimer >= airdropCooldown)
             {
-                float crateBonus = 0f;
-                if (SkillTreeManager.Instance != null)
-                {
-                    crateBonus = SkillTreeManager.Instance.GetTotalEffectValue(SkillData.SkillEffectType.AirCraftAirdropChance);
-                }
+                float crateBonus = SkillTreeManager.Instance != null 
+                    ? SkillTreeManager.Instance.GetTotalEffectValue(SkillData.SkillEffectType.AirCraftAirdropChance) 
+                    : 0f;
 
-                float totalCrateChance = baseCrateChance + crateBonus;
-
-                if (Random.value <= totalCrateChance)
+                if (Random.value <= (baseCrateChance + crateBonus))
                 {
                     _airdropTimer = 0f;
 
-                    GameObject supplyCrate = Instantiate(airdropSupplyCratePrefab, transform.position, Quaternion.identity);
+                    GameObject supplyCrate = SpawnObject(airdropSupplyCratePrefab, currentPos);
 
                     if (EnvironmentVisibilityController.Instance != null)
                         EnvironmentVisibilityController.Instance.HideNewObjectRenderer(supplyCrate);
 
                     if (supplyCrate.TryGetComponent<AirdropSupplyCrate>(out AirdropSupplyCrate crateScript))
                     {
-                        crateScript.InitializeDrop(transform.position);
+                        crateScript.InitializeDrop(currentPos);
                     }
 
                     return;
@@ -260,7 +299,7 @@ public class ThrowLaundry : MonoBehaviour
         LaundryData selectedData = typeData.GetRandomLaundry();
         if (selectedData == null || selectedData.prefab == null) return;
 
-        GameObject newLaundry = Instantiate(selectedData.prefab, transform.position, Quaternion.identity);
+        GameObject newLaundry = SpawnObject(selectedData.prefab, currentPos);
 
         if (EnvironmentVisibilityController.Instance != null)
             EnvironmentVisibilityController.Instance.HideNewObjectRenderer(newLaundry);
@@ -270,7 +309,10 @@ public class ThrowLaundry : MonoBehaviour
 
         if (newLaundry.TryGetComponent<LaundryBomb>(out LaundryBomb bomb))
         {
-            bomb.InitializeThrow(transform.position, targetLandingPos, _machineTarget, selectedData);
+            bomb.enabled = true;
+            // Havuzdan dönen çamaşırın kimliğini tekrar 1. Odaya (Dirty) sıfırla
+            bomb.SetState(LaundryBomb.LaundryState.Dirty);
+            bomb.InitializeThrow(currentPos, targetLandingPos, _machineTarget, selectedData);
         }
     }
 
@@ -278,11 +320,13 @@ public class ThrowLaundry : MonoBehaviour
     {
         if (goldenLaundryPrefab == null) return;
 
-        float randomX = Random.Range(minDropX, maxDropX);
-        float randomY = Random.Range(minDropY, maxDropY);
-        Vector3 targetPos = new Vector3(randomX, randomY, 0f);
+        Vector3 targetPos = new Vector3(
+            Random.Range(minDropX, maxDropX),
+            Random.Range(minDropY, maxDropY),
+            0f
+        );
 
-        GameObject goldObj = Instantiate(goldenLaundryPrefab, transform.position, Quaternion.identity);
+        GameObject goldObj = SpawnObject(goldenLaundryPrefab, transform.position);
         if (goldObj.TryGetComponent<GoldenLaundryItem>(out GoldenLaundryItem goldItem))
         {
             goldItem.Launch(transform.position, targetPos);
@@ -304,12 +348,6 @@ public class ThrowLaundry : MonoBehaviour
         Vector3 squashScale = new Vector3(
             _originalScale.x * (1f + squashAmount),
             _originalScale.y * (1f - squashAmount),
-            _originalScale.z
-        );
-
-        Vector3 stretchScale = new Vector3(
-            _originalScale.x * (1f - squashAmount * 0.8f),
-            _originalScale.y * (1f + squashAmount * 0.8f),
             _originalScale.z
         );
 

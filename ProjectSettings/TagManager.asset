@@ -76,5 +76,11 @@ TagManager:
   - name: DropBox
     uniqueID: 3372307673
     locked: 0
+  - name: Overlay
+    uniqueID: 968631817
+    locked: 0
+  - name: Lock
+    uniqueID: 577487931
+    locked: 0
   m_RenderingLayers:
   - Default

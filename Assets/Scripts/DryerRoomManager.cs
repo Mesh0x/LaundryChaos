@@ -7,14 +7,11 @@ public class DryerRoomManager : MonoBehaviour
 {
     public static DryerRoomManager Instance { get; private set; }
 
-    [Header("Katalog Referansı (Asset Eşleştirme)")]
-    [Tooltip("Projedeki tüm LaundryData ScriptableObject'lerini buraya sürükle")]
+    [Header("Katalog Referansı")]
     [SerializeField] private LaundryData[] allLaundryDatabase;
 
     [Header("Depo Durumu (Runtime)")]
     [SerializeField] private List<LaundryItemData> storedWetLaundries = new List<LaundryItemData>();
-
-    [Header("UI & Debug")]
     [SerializeField] private TextMeshProUGUI debugWetStorageText;
 
     private const string SAVE_KEY = "DryerRoom_WetLaundries_JSON";
@@ -23,10 +20,7 @@ public class DryerRoomManager : MonoBehaviour
     public IReadOnlyList<LaundryItemData> StoredLaundries => storedWetLaundries;
 
     [Serializable]
-    private class SaveWrapper
-    {
-        public List<LaundryItemData> items = new List<LaundryItemData>();
-    }
+    private class SaveWrapper { public List<LaundryItemData> items = new List<LaundryItemData>(); }
 
     private void Awake()
     {
@@ -35,25 +29,25 @@ public class DryerRoomManager : MonoBehaviour
 
         LoadData();
         UpdateDisplay();
+        Debug.Log("<color=yellow>[DRYER ROOM]</color> Sistem uyandı. Depoda: " + storedWetLaundries.Count + " çamaşır var.");
     }
 
-    /// <summary>
-    /// Duvardan tek tek fırlatılan çamaşırları doğrudan depoya ekler
-    /// </summary>
     public void ReceiveSingleLaundry(LaundryItemData item)
     {
         if (item == null) return;
+        Debug.Log($"<color=yellow>[DRYER ROOM]</color> {item.assetName} Depoya ULAŞTI VE EKLENDİ!");
 
         item.cachedData = FindLaundryDataByName(item.assetName);
         storedWetLaundries.Add(item);
 
-        SaveData();
         UpdateDisplay();
+        
+        // FPS ÇÖZÜMÜ: Sürekli diske kaydetme işlemini (PlayerPrefs.Save) buradan sildik. 
+        // Sadece belleğe (RAM'e) yazıyoruz.
+        SaveWrapper wrapper = new SaveWrapper { items = storedWetLaundries };
+        PlayerPrefs.SetString(SAVE_KEY, JsonUtility.ToJson(wrapper));
     }
 
-    /// <summary>
-    /// Kurutma makinesi veya kurutma botu sıradaki çamaşırı almak istediğinde çağırır
-    /// </summary>
     public LaundryItemData PullNextLaundry()
     {
         if (storedWetLaundries.Count > 0)
@@ -61,8 +55,12 @@ public class DryerRoomManager : MonoBehaviour
             LaundryItemData item = storedWetLaundries[0];
             storedWetLaundries.RemoveAt(0);
 
-            SaveData();
             UpdateDisplay();
+            
+            SaveWrapper wrapper = new SaveWrapper { items = storedWetLaundries };
+            PlayerPrefs.SetString(SAVE_KEY, JsonUtility.ToJson(wrapper));
+            
+            Debug.Log($"<color=yellow>[DRYER ROOM]</color> {item.assetName} depodan çekildi! Kalan: {storedWetLaundries.Count}");
             return item;
         }
         return null;
@@ -74,19 +72,17 @@ public class DryerRoomManager : MonoBehaviour
         for (int i = 0; i < allLaundryDatabase.Length; i++)
         {
             if (allLaundryDatabase[i] != null && allLaundryDatabase[i].name == assetName)
-            {
                 return allLaundryDatabase[i];
-            }
         }
         return null;
     }
 
-    public void SaveData()
+    public void SaveDataToDisk()
     {
+        Debug.Log("<color=yellow>[DRYER ROOM]</color> Çamaşır deposu diske kaydedildi.");
         SaveWrapper wrapper = new SaveWrapper { items = storedWetLaundries };
-        string json = JsonUtility.ToJson(wrapper);
-        PlayerPrefs.SetString(SAVE_KEY, json);
-        PlayerPrefs.Save();
+        PlayerPrefs.SetString(SAVE_KEY, JsonUtility.ToJson(wrapper));
+        PlayerPrefs.Save(); // Asıl ağırlık yapan fonksiyon bu, sadece oyun kapanırken çalışacak.
     }
 
     public void LoadData()
@@ -106,21 +102,11 @@ public class DryerRoomManager : MonoBehaviour
         }
     }
 
-    private void OnApplicationQuit()
-    {
-        SaveData();
-    }
-
-    private void OnApplicationFocus(bool hasFocus)
-    {
-        if (!hasFocus) SaveData();
-    }
+    private void OnApplicationQuit() { SaveDataToDisk(); }
+    private void OnApplicationFocus(bool hasFocus) { if (!hasFocus) SaveDataToDisk(); }
 
     private void UpdateDisplay()
     {
-        if (debugWetStorageText != null)
-        {
-            debugWetStorageText.text = $"Dryer Storage: {storedWetLaundries.Count}";
-        }
+        if (debugWetStorageText != null) debugWetStorageText.text = $"Dryer Storage: {storedWetLaundries.Count}";
     }
 }

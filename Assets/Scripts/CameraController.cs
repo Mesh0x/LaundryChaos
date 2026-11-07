@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems; // UI kontrolü için eklendi
 
 [RequireComponent(typeof(Camera))]
 public class CameraController : MonoBehaviour
@@ -20,7 +21,7 @@ public class CameraController : MonoBehaviour
     private Camera _cam;
     private float _targetZoom;
     private Vector3 _targetPosition;
-    private Vector3 _dragOrigin;
+    private Vector3 _lastWorldPos;
     private bool _isDragging = false;
 
     private void Awake()
@@ -38,31 +39,52 @@ public class CameraController : MonoBehaviour
         SmoothMoveAndClamp();
     }
 
+    /// <summary>
+    /// İmlecin herhangi bir UI elemanı (Panel, Buton vb.) üzerinde olup olmadığını kontrol eder.
+    /// </summary>
+    private bool IsPointerOverUI()
+    {
+        if (EventSystem.current == null) return false;
+
+#if ENABLE_INPUT_SYSTEM
+        // Yeni Input System için dokunma / fare pointer id'si
+        return EventSystem.current.IsPointerOverGameObject();
+#else
+        return EventSystem.current.IsPointerOverGameObject();
+#endif
+    }
+
+    private Vector2 GetCurrentMouseScreenPos()
+    {
+#if ENABLE_INPUT_SYSTEM
+        if (UnityEngine.InputSystem.Mouse.current != null)
+            return UnityEngine.InputSystem.Mouse.current.position.ReadValue();
+        return Vector2.zero;
+#else
+        return Input.mousePosition;
+#endif
+    }
+
     private void HandleZoom()
     {
-        // 1. Hem Eski hem Yeni Input sistemini destekleyen Scroll okuması
+        // İmleç UI üzerindeyse zoom yapılmasını engelle
+        if (IsPointerOverUI()) return;
+
         float scroll = 0f;
 
 #if ENABLE_INPUT_SYSTEM
-        // Yeni Input System kullanılıyorsa
         if (UnityEngine.InputSystem.Mouse.current != null)
         {
             scroll = UnityEngine.InputSystem.Mouse.current.scroll.ReadValue().y;
             if (Mathf.Abs(scroll) > 0.01f)
-            {
-                scroll = Mathf.Sign(scroll); // Normalize et (+1 veya -1)
-            }
+                scroll = Mathf.Sign(scroll);
         }
 #else
-        // Eski Standart Input Manager
         scroll = Input.GetAxis("Mouse ScrollWheel");
         if (Mathf.Abs(scroll) > 0.01f)
-        {
             scroll = Mathf.Sign(scroll);
-        }
 #endif
 
-        // Scroll algılandıysa boyutu güncelle
         if (Mathf.Abs(scroll) > 0.01f)
         {
             _targetZoom -= scroll * zoomSensitivity;
@@ -90,17 +112,28 @@ public class CameraController : MonoBehaviour
         isMouseUp = Input.GetMouseButtonUp(2);
 #endif
 
+        Vector2 mousePos = GetCurrentMouseScreenPos();
+        Vector3 screenPoint = new Vector3(mousePos.x, mousePos.y, -transform.position.z);
+
+        // Tıklama başladığında imleç UI üzerindeyse sürüklemeyi başlatma
         if (isMouseDown)
         {
-            _dragOrigin = _cam.ScreenToWorldPoint(Input.mousePosition);
-            _isDragging = true;
+            if (!IsPointerOverUI())
+            {
+                _lastWorldPos = _cam.ScreenToWorldPoint(screenPoint);
+                _isDragging = true;
+            }
         }
 
         if (isMouseHeld && _isDragging)
         {
-            Vector3 currentPos = _cam.ScreenToWorldPoint(Input.mousePosition);
-            Vector3 diff = _dragOrigin - currentPos;
-            _targetPosition += diff;
+            Vector3 currentWorldPos = _cam.ScreenToWorldPoint(screenPoint);
+            Vector3 delta = _lastWorldPos - currentWorldPos;
+
+            _targetPosition.x += delta.x;
+            _targetPosition.y += delta.y;
+
+            _lastWorldPos = _cam.ScreenToWorldPoint(screenPoint);
         }
 
         if (isMouseUp)
@@ -111,7 +144,6 @@ public class CameraController : MonoBehaviour
 
     private void SmoothMoveAndClamp()
     {
-        // Zoom geçişi
         _cam.orthographicSize = Mathf.Lerp(_cam.orthographicSize, _targetZoom, Time.deltaTime * zoomDampening);
 
         if (useBounds)
@@ -132,8 +164,8 @@ public class CameraController : MonoBehaviour
         }
 
         transform.position = Vector3.Lerp(
-            transform.position, 
-            new Vector3(_targetPosition.x, _targetPosition.y, transform.position.z), 
+            transform.position,
+            new Vector3(_targetPosition.x, _targetPosition.y, transform.position.z),
             Time.deltaTime * panDampening
         );
     }
