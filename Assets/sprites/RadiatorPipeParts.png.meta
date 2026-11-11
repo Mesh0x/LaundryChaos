@@ -1,0 +1,767 @@
+fileFormatVersion: 2
+guid: b0008c342f3b1ea46800972578515ed4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2287175200270240464
+    second: RadiatorPipeParts_0
+  - first:
+      213: -644852695496844798
+    second: RadiatorPipeParts_1
+  - first:
+      213: -7679596206306809831
+    second: RadiatorPipeParts_2
+  - first:
+      213: -6065343234827167795
+    second: RadiatorPipeParts_3
+  - first:
+      213: -1566435805608403103
+    second: RadiatorPipeParts_4
+  - first:
+      213: 2966003871490188938
+    second: RadiatorPipeParts_5
+  - first:
+      213: -6272388567965026934
+    second: RadiatorPipeParts_6
+  - first:
+      213: -7128304105630030482
+    second: RadiatorPipeParts_7
+  - first:
+      213: -6457681242909727245
+    second: RadiatorPipeParts_8
+  - first:
+      213: -5568009555941081403
+    second: RadiatorPipeParts_9
+  - first:
+      213: 2870597349872547399
+    second: RadiatorPipeParts_10
+  - first:
+      213: -5962214721253031527
+    second: RadiatorPipeParts_11
+  - first:
+      213: 1337268025469132639
+    second: RadiatorPipeParts_12
+  - first:
+      213: -2854159928297437237
+    second: RadiatorPipeParts_13
+  - first:
+      213: -3574669885036547699
+    second: RadiatorPipeParts_14
+  - first:
+      213: -3169228035284999146
+    second: RadiatorPipeParts_15
+  - first:
+      213: 6841605408412353987
+    second: RadiatorPipeParts_16
+  - first:
+      213: 5569777347346970127
+    second: RadiatorPipeParts_17
+  - first:
+      213: -1309422243888023616
+    second: RadiatorPipeParts_18
+  - first:
+      213: -7239123792717537383
+    second: RadiatorPipeParts_19
+  - first:
+      213: 2381535081302793995
+    second: RadiatorPipeParts_20
+  - first:
+      213: 2034804442395346306
+    second: RadiatorPipeParts_21
+  - first:
+      213: -1391767494855020403
+    second: RadiatorPipeParts_22
+  - first:
+      213: 6033059964837949607
+    second: RadiatorPipeParts_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 220
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: RadiatorPipeParts_0
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 712
+        width: 163
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dac0370abdadbf10800000000000000
+      internalID: 2287175200270240464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RadiatorPipeParts_1
+      rect:
+        serializedVersion: 2
+        x: 546
+        y: 711
+        width: 349
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20a1578d3e50d07f0800000000000000
+      internalID: -644852695496844798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RadiatorPipeParts_2
+      rect:
+        serializedVersion: 2
+        x: 953
+        y: 688
+        width: 82
+        height: 143
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91825a840f79c6590800000000000000
+      internalID: -7679596206306809831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RadiatorPipeParts_3
+      rect:
+        serializedVersion: 2
+        x: 1111
+        y: 672
+        width: 79
+        height: 197
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc7de47a67293dba0800000000000000
+      internalID: -6065343234827167795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RadiatorPipeParts_4
+      rect:
+        serializedVersion: 2
+        x: 1281
+        y: 694
+        width: 138
+        height: 135
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16f12432fe6e24ae0800000000000000
+      internalID: -1566435805608403103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RadiatorPipeParts_5
+      rect:
+        serializedVersion: 2
+        x: 1478
+        y: 695
+        width: 138
+        height: 134
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a862b9a7ecc592920800000000000000
+      internalID: 2966003871490188938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RadiatorPipeParts_6
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 503
+        width: 144
+        height: 146
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a85393974dff3f8a0800000000000000
+      internalID: -6272388567965026934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RadiatorPipeParts_7
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 503
+        width: 144
+        height: 147
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e65a6fcee2d231d90800000000000000
+      internalID: -7128304105630030482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RadiatorPipeParts_8
+      rect:
+        serializedVersion: 2
+        x: 762
+        y: 504
+        width: 194
+        height: 145
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f5a9a3bf15b166a0800000000000000
+      internalID: -6457681242909727245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RadiatorPipeParts_9
+      rect:
+        serializedVersion: 2
+        x: 1012
+        y: 492
+        width: 192
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ceb6283fc47ab2b0800000000000000
+      internalID: -5568009555941081403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RadiatorPipeParts_10
+      rect:
+        serializedVersion: 2
+        x: 1274
+        y: 485
+        width: 130
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 746b454a41966d720800000000000000
+      internalID: 2870597349872547399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RadiatorPipeParts_11
+      rect:
+        serializedVersion: 2
+        x: 1453
+        y: 485
+        width: 135
+        height: 173
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 991cb19dc45f14da0800000000000000
+      internalID: -5962214721253031527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RadiatorPipeParts_12
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 295
+        width: 191
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5f539b1f2eee8210800000000000000
+      internalID: 1337268025469132639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RadiatorPipeParts_13
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 313
+        width: 180
+        height: 137
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc74dadcaacf368d0800000000000000
+      internalID: -2854159928297437237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RadiatorPipeParts_14
+      rect:
+        serializedVersion: 2
+        x: 777
+        y: 313
+        width: 180
+        height: 160
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d813c11dda8346ec0800000000000000
+      internalID: -3574669885036547699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RadiatorPipeParts_15
+      rect:
+        serializedVersion: 2
+        x: 996
+        y: 313
+        width: 170
+        height: 160
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 614e0a8a4e3a404d0800000000000000
+      internalID: -3169228035284999146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RadiatorPipeParts_16
+      rect:
+        serializedVersion: 2
+        x: 1208
+        y: 330
+        width: 106
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c54fcdded342fe50800000000000000
+      internalID: 6841605408412353987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RadiatorPipeParts_17
+      rect:
+        serializedVersion: 2
+        x: 1359
+        y: 325
+        width: 104
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0632aaccf2db4d40800000000000000
+      internalID: 5569777347346970127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RadiatorPipeParts_18
+      rect:
+        serializedVersion: 2
+        x: 1503
+        y: 331
+        width: 97
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c73f04286ff3dde0800000000000000
+      internalID: -1309422243888023616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RadiatorPipeParts_19
+      rect:
+        serializedVersion: 2
+        x: 521
+        y: 214
+        width: 150
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99f1ef9d347798b90800000000000000
+      internalID: -7239123792717537383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RadiatorPipeParts_20
+      rect:
+        serializedVersion: 2
+        x: 747
+        y: 195
+        width: 120
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0f1f2dd989ec0120800000000000000
+      internalID: 2381535081302793995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RadiatorPipeParts_21
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 208
+        width: 63
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2858c580cd31d3c10800000000000000
+      internalID: 2034804442395346306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RadiatorPipeParts_22
+      rect:
+        serializedVersion: 2
+        x: 1048
+        y: 208
+        width: 75
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d803b3b56d27face0800000000000000
+      internalID: -1391767494855020403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RadiatorPipeParts_23
+      rect:
+        serializedVersion: 2
+        x: 1154
+        y: 208
+        width: 58
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a0fbc0d21cb9b350800000000000000
+      internalID: 6033059964837949607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      RadiatorPipeParts_0: 2287175200270240464
+      RadiatorPipeParts_1: -644852695496844798
+      RadiatorPipeParts_10: 2870597349872547399
+      RadiatorPipeParts_11: -5962214721253031527
+      RadiatorPipeParts_12: 1337268025469132639
+      RadiatorPipeParts_13: -2854159928297437237
+      RadiatorPipeParts_14: -3574669885036547699
+      RadiatorPipeParts_15: -3169228035284999146
+      RadiatorPipeParts_16: 6841605408412353987
+      RadiatorPipeParts_17: 5569777347346970127
+      RadiatorPipeParts_18: -1309422243888023616
+      RadiatorPipeParts_19: -7239123792717537383
+      RadiatorPipeParts_2: -7679596206306809831
+      RadiatorPipeParts_20: 2381535081302793995
+      RadiatorPipeParts_21: 2034804442395346306
+      RadiatorPipeParts_22: -1391767494855020403
+      RadiatorPipeParts_23: 6033059964837949607
+      RadiatorPipeParts_3: -6065343234827167795
+      RadiatorPipeParts_4: -1566435805608403103
+      RadiatorPipeParts_5: 2966003871490188938
+      RadiatorPipeParts_6: -6272388567965026934
+      RadiatorPipeParts_7: -7128304105630030482
+      RadiatorPipeParts_8: -6457681242909727245
+      RadiatorPipeParts_9: -5568009555941081403
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

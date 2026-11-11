@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d76c53aeba9c1d74db867bb150b67c70, type: 3}
+  m_Name: FanSkill
+  m_EditorClassIdentifier: 
+  freeUnlockInEditor: 0
+  skillID: VentilatorPower
+  skillName: Industrial Fan Motor
+  description: Upgrades the drying fan motors. Drastically increases fan rotation
+    speed and how fast wet laundry gets dried.
+  icon: {fileID: 4472011959196468650, guid: 7354d33744c46e046972d7fc42eb6929, type: 3}
+  maxLevel: 20
+  baseCost: 1500
+  costs: dc0500007f0800004e0c0000df110000c8190000802500004c360000e84e00007472000004a60000
+  effectType: 80
+  prerequisiteSkill: {fileID: 0}
+  prerequisiteSkills: []
+  targetLaundry: {fileID: 0}
+  levelsValue:
+  - 0.32
+  - 0.49
+  - 0.69
+  - 0.92
+  - 1.16
+  - 1.41
+  - 1.68
+  - 1.96
+  - 2.25
+  - 2.56

@@ -67,14 +67,13 @@ public sealed class SkillTreeGraphBuilder1 : MonoBehaviour
         RefreshAll();
     }
 
-   private void Start()
+    private void Start()
     {
         RecalculateEffectTotals(true);
         RefreshAll();
 
         if (WashingMachineManager.Instance != null)
         {
-            // ŞU SATIRI SİL: WashingMachineManager.Instance.CheckSecondMachineStatus();
             WashingMachineManager.Instance.RefreshAllMachineDisplays();
         }
         
@@ -269,7 +268,9 @@ public sealed class SkillTreeGraphBuilder1 : MonoBehaviour
     {
         if (data == null || string.IsNullOrWhiteSpace(data.skillID)) return 0;
         return _levelsById.TryGetValue(data.skillID, out int level) ? level : 0;
-    }public int GetLevelByEffectType(SkillData.SkillEffectType effectType)
+    }
+
+    public int GetLevelByEffectType(SkillData.SkillEffectType effectType)
     {
         foreach (KeyValuePair<string, SkillData> pair in _dataById)
         {
@@ -279,7 +280,6 @@ public sealed class SkillTreeGraphBuilder1 : MonoBehaviour
             }
         }
 
-        // Eğer _dataById henüz dolmadıysa veya editördeysen doğrudan _nodes üzerinden ara
         foreach (SkillTreeGeneratedNode1 node in _nodes)
         {
             if (node != null && node.Data != null && node.Data.effectType == effectType)
@@ -311,10 +311,7 @@ public sealed class SkillTreeGraphBuilder1 : MonoBehaviour
             if (node != null && node.Data == data && CanUnlock(node))
             {
                 return TryUnlock(node);
-                
             }
-            
-
         }
         return false;
     }
@@ -392,7 +389,6 @@ public sealed class SkillTreeGraphBuilder1 : MonoBehaviour
 
         if (!isFree && GameManager.Instance != null)
         {
-            // YENİ EKONOMİ: Beceriler DETERJAN (Kirlilik Özütü) kullanılarak açılır!
             if (!GameManager.Instance.SpendDetergent(cost))
                 return false;
         }
@@ -408,17 +404,19 @@ public sealed class SkillTreeGraphBuilder1 : MonoBehaviour
         if (SoundManager.Instance != null) SoundManager.Instance.PlayUpgradeSound();
         if (WashingMachineManager.Instance != null)
         {
-            // ŞU SATIRI SİL: WashingMachineManager.Instance.CheckSecondMachineStatus();
             WashingMachineManager.Instance.RefreshAllMachineDisplays();
         }
 
-        // YENİ: Karga sayısı yükseltmesi satın alındığında sahnedeki karga sayısını anında güncelle
         if (data != null && data.effectType == SkillData.SkillEffectType.CrowCount && CrowManager.Instance != null)
         {
             CrowManager.Instance.UpdateCrowCount();
         }
 
-        if (SkillTreeGraphTooltip1.Instance != null) SkillTreeGraphTooltip1.Instance.Show(node);
+        if (SkillTreeGraphTooltip1.Instance != null)
+        {
+            SkillTreeGraphTooltip1.Instance.Show(node);
+        }
+
         return true;
     }
 

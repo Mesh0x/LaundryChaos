@@ -1,31 +1,58 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public sealed class SkillTreeGraphTooltip1 : MonoBehaviour
+public sealed class SkillTreeGraphTooltip1 : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     public static SkillTreeGraphTooltip1 Instance { get; private set; }
+
+    [Header("UI Paneli")]
     public GameObject container;
+    public Vector2 offset = new Vector2(8f, 8f);
+
+    [Header("Metin Alanları")]
     public TextMeshProUGUI title;
     public TextMeshProUGUI description;
     public TextMeshProUGUI level;
     public TextMeshProUGUI cost;
-    public Vector2 offset = new Vector2(8f, 8f);
+
+    [Header("Skill İkonu")]
+    public Image skillIcon;
+
+    [Header("Yükseltme / Satın Alma Butonu")]
+    public Button upgradeButton;
+    public TextMeshProUGUI upgradeButtonText;
 
     private RectTransform _rect;
     private RectTransform _canvasRect;
     private Canvas _canvas;
     private SkillTreeGeneratedNode1 _current;
 
+    private bool _isPointerOverTooltip = false;
+    private Coroutine _hideDelayCoroutine;
+
     private void Awake()
     {
         if (Instance != null && Instance != this) { Destroy(gameObject); return; }
         Instance = this;
+
         if (container == null) container = gameObject;
         _rect = container.transform as RectTransform;
         _canvas = GetComponentInParent<Canvas>();
         _canvasRect = _canvas != null ? _canvas.transform as RectTransform : null;
+
+        BindButtonListener();
         Hide();
+    }
+
+    private void BindButtonListener()
+    {
+        if (upgradeButton != null)
+        {
+            upgradeButton.onClick.RemoveListener(OnUpgradeButtonClicked);
+            upgradeButton.onClick.AddListener(OnUpgradeButtonClicked);
+        }
     }
 
     private void OnDestroy() 
@@ -36,8 +63,29 @@ public sealed class SkillTreeGraphTooltip1 : MonoBehaviour
     public void Show(SkillTreeGeneratedNode1 node)
     {
         if (node == null || node.Data == null || SkillTreeGraphBuilder1.Instance == null || container == null) return;
+
+        if (_hideDelayCoroutine != null)
+        {
+            StopCoroutine(_hideDelayCoroutine);
+            _hideDelayCoroutine = null;
+        }
+
         _current = node;
-        SkillData data = node.Data;
+
+        // EMNİYET: Buton listener'ı düşmüşse veya Awake kaçtıysa tekrar bağla
+        BindButtonListener();
+
+        UpdateContent();
+
+        container.SetActive(true);
+        Position(node);
+    }
+
+    public void UpdateContent()
+    {
+        if (_current == null || _current.Data == null || SkillTreeGraphBuilder1.Instance == null) return;
+
+        SkillData data = _current.Data;
         SkillTreeGraphBuilder1 manager = SkillTreeGraphBuilder1.Instance;
         int currentLevel = manager.GetLevel(data);
         int maxLevel = Mathf.Max(1, data.maxLevel);
@@ -45,37 +93,118 @@ public sealed class SkillTreeGraphTooltip1 : MonoBehaviour
         if (title != null) title.text = data.skillName;
         if (description != null) description.text = data.description;
         if (level != null) level.text = $"Level {currentLevel}/{maxLevel}";
-        
-        if (cost != null)
+
+        if (skillIcon != null)
         {
-            // 1. Durum: Max Seviye
-            if (currentLevel >= maxLevel)
+            if (data.icon != null)
             {
-                cost.text = "<color=#00FF66>MAX LEVEL</color>";
+                skillIcon.sprite = data.icon;
+                skillIcon.gameObject.SetActive(true);
             }
-            // 2. Durum: Kıyafet Dükkanda Henüz Açılmamış!
-            else if (data.IsLaundrySpecificSkill() && !data.IsPrerequisiteMet())
-            {
-                string laundryName = data.targetLaundry != null ? data.targetLaundry.laundryName : "Clothing";
-                cost.text = $"<color=#FF3333>Locked: Unlock {laundryName} First!</color>";
-            }
-            // 3. Durum: Satın Alınabilir Normal Fiyat (Deterjan Para Birimi)
             else
             {
-                int price = manager.GetNextCost(node);
-                bool affordable = GameManager.Instance != null && GameManager.Instance.CurrentDetergent >= price;
-                cost.text = $"Cost: <color={(affordable ? "#00FFFF" : "#FF4444")}>{price} Detergent</color>";
+                skillIcon.gameObject.SetActive(false);
             }
         }
 
-        container.SetActive(true);
-        Position(node);
+        bool isMax = currentLevel >= maxLevel;
+        bool isLockedLaundry = data.IsLaundrySpecificSkill() && !data.IsPrerequisiteMet();
+        bool isPrereqMet = data.IsPrerequisiteMet();
+        int price = manager.GetNextCost(_current);
+        bool canAfford = GameManager.Instance != null && GameManager.Instance.CurrentDetergent >= price;
+
+        if (isMax)
+        {
+            if (cost != null) cost.text = "<color=#00FF66>MAX LEVEL</color>";
+            SetButton(false, "MAXED");
+        }
+        else if (isLockedLaundry)
+        {
+            string laundryName = data.targetLaundry != null ? data.targetLaundry.laundryName : "Clothing";
+            if (cost != null) cost.text = $"<color=#FF3333>Locked: Unlock {laundryName} First!</color>";
+            SetButton(false, "LOCKED");
+        }
+        else if (!isPrereqMet)
+        {
+            if (cost != null) cost.text = "<color=#FF3333>Locked: Prerequisites Not Met!</color>";
+            SetButton(false, "LOCKED");
+        }
+        else
+        {
+            if (cost != null)
+            {
+                cost.text = $"Cost: <color={(canAfford ? "#00FFFF" : "#FF4444")}>{price} Detergent</color>";
+            }
+            SetButton(canAfford, canAfford ? "UPGRADE" : "NOT ENOUGH");
+        }
+    }
+
+    private void SetButton(bool interactable, string btnText)
+    {
+        if (upgradeButton != null) upgradeButton.interactable = interactable;
+        if (upgradeButtonText != null) upgradeButtonText.text = btnText;
+    }
+
+    // Butonun tetikleyeceği fonksiyon (Public yaptık ki Inspector'dan da bağlanabilsin)
+    public void OnUpgradeButtonClicked()
+    {
+        Debug.Log("<color=yellow>[TOOLTIP BUTTON]</color> Satın alma butonuna tıklandı!");
+
+        if (_current == null || SkillTreeGraphBuilder1.Instance == null)
+        {
+            Debug.LogError("<color=red>[TOOLTIP BUTTON]</color> _current node veya Builder1.Instance NULL!");
+            return;
+        }
+
+        bool success = SkillTreeGraphBuilder1.Instance.TryUnlock(_current);
+        Debug.Log($"<color=cyan>[TOOLTIP BUTTON]</color> TryUnlock sonucu: <b>{success}</b>");
+
+        if (success)
+        {
+            _current.TriggerPunchEffect();
+            UpdateContent();
+        }
+    }
+
+    public void OnNodePointerExit(SkillTreeGeneratedNode1 node)
+    {
+        if (_current != node) return;
+        if (_hideDelayCoroutine != null) StopCoroutine(_hideDelayCoroutine);
+        _hideDelayCoroutine = StartCoroutine(DelayedHideRoutine());
+    }
+
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        _isPointerOverTooltip = true;
+        if (_hideDelayCoroutine != null)
+        {
+            StopCoroutine(_hideDelayCoroutine);
+            _hideDelayCoroutine = null;
+        }
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        _isPointerOverTooltip = false;
+        if (_hideDelayCoroutine != null) StopCoroutine(_hideDelayCoroutine);
+        _hideDelayCoroutine = StartCoroutine(DelayedHideRoutine());
+    }
+
+    private System.Collections.IEnumerator DelayedHideRoutine()
+    {
+        yield return new WaitForSecondsRealtime(0.25f);
+        if (!_isPointerOverTooltip)
+        {
+            Hide();
+        }
+        _hideDelayCoroutine = null;
     }
 
     public void Hide(SkillTreeGeneratedNode1 requester = null)
     {
         if (requester != null && _current != requester) return;
         _current = null;
+        _isPointerOverTooltip = false;
         if (container != null) container.SetActive(false);
     }
 
@@ -94,7 +223,6 @@ public sealed class SkillTreeGraphTooltip1 : MonoBehaviour
         _canvasRect = _canvas != null ? _canvas.transform as RectTransform : null;
 
         _rect.SetAsLastSibling();
-
         _rect.pivot = new Vector2(1f, 1f);
 
         Canvas.ForceUpdateCanvases();

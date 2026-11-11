@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 2856676811781714857}
   - component: {fileID: 8350269368761112354}
   - component: {fileID: 7779210687563018119}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: ShortPrefab
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76,7 +76,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1468921179
-  m_SortingLayer: 3
+  m_SortingLayer: 5
   m_SortingOrder: 15
   m_Sprite: {fileID: -6864995654287424438, guid: 206f471b17020c848b2a538a66bef579, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -87,7 +87,7 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
-  m_MaskInteraction: 0
+  m_MaskInteraction: 2
   m_SpriteSortPoint: 0
 --- !u!114 &8350269368761112354
 MonoBehaviour:
@@ -101,7 +101,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a1aef2dcbeab711449aacf6ea9e78e2f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  currentState: 0
+  dirtySprite: {fileID: 0}
+  wetSprite: {fileID: 2966216960494838103, guid: 38a54502939f7bd42b9c581c63e1bb37, type: 3}
+  drySprite: {fileID: 6507605097086929932, guid: 9c241253d60c1554bb6f339083c3d9c6, type: 3}
+  maxWetness: 100
+  ironQualityScore: 0
   floatingPopupPrefab: {fileID: 8494641188961038118, guid: 2f3ef3c93c7f0e341a4241c3334dd730, type: 3}
+  flyToTargetSpeed: 10
   BASE_GROUND_WAIT_DURATION: 1
 --- !u!61 &7779210687563018119
 BoxCollider2D:
@@ -141,7 +148,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.425, y: 1.015}
+    oldSize: {x: 1.2954545, y: 0.9227273}
     newSize: {x: 2.85, y: 2.03}
     adaptiveTilingThreshold: 0.5
     drawMode: 0

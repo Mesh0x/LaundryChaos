@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4418113351091959471}
   - component: {fileID: 2856676811781714857}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: ooooooooo 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -74,7 +74,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1468921179
-  m_SortingLayer: 1
+  m_SortingLayer: 5
   m_SortingOrder: 1
   m_Sprite: {fileID: 5006726847697000107, guid: 86892a2c2e7922e4cab57ed64c9a459b, type: 3}
   m_Color: {r: 0.9811321, g: 0.41189036, b: 0.7445062, a: 1}
@@ -85,5 +85,5 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
-  m_MaskInteraction: 0
+  m_MaskInteraction: 2
   m_SpriteSortPoint: 0

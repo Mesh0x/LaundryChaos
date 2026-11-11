@@ -35,12 +35,15 @@ public class CatTipJar : MonoBehaviour
         StartCoroutine(SyncRealTimeAndCalculateRoutine());
     }
 
-    private IEnumerator SyncRealTimeAndCalculateRoutine()
+  private IEnumerator SyncRealTimeAndCalculateRoutine()
     {
+        // Oyun açılır açılmaz değil, sahne oturduktan 2 saniye sonra saati kontrol et
+        yield return new WaitForSeconds(2.0f);
+
         string serverUrl = "https://worldtimeapi.org/api/ip";
         using (UnityWebRequest req = UnityWebRequest.Get(serverUrl))
         {
-            req.timeout = 4;
+            req.timeout = 3;
             yield return req.SendWebRequest();
 
             DateTime nowUtc;

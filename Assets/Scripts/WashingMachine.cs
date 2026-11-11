@@ -51,7 +51,6 @@ public class WashingMachine : MonoBehaviour
     private Coroutine _iconBobbingCoroutine;
     private Coroutine _juiceBounceCoroutine;
 
-    // Makinenin içinde yıkanmakta olan gerçek çamaşır verileri ve fiziksel objeler
     private readonly List<LaundryItemData> _containedItems = new List<LaundryItemData>();
 
     public int MaxLaundryCapacity
@@ -220,7 +219,6 @@ public class WashingMachine : MonoBehaviour
         if (_reservedLaundryCount > 0) _reservedLaundryCount--;
     }
 
-    // Eski çağrılar için fallback overload
     public bool TryAddLaundry(int cashValue, float dirtinessValue = 2f)
     {
         return TryAddLaundry(null, cashValue, dirtinessValue, null);
@@ -231,7 +229,6 @@ public class WashingMachine : MonoBehaviour
         return TryAddLaundry(data, cashValue, dirtinessValue, null);
     }
 
-    // Gerçek toplanan objeyi (physicalInstance) saklayan ana metot
     public bool TryAddLaundry(LaundryData data, int cashValue, float dirtinessValue, GameObject physicalInstance)
     {
         if (_reservedLaundryCount > 0) _reservedLaundryCount--;
@@ -244,16 +241,13 @@ public class WashingMachine : MonoBehaviour
         _currentLaundryCount++;
         _totalAccumulatedDirtiness += dirtinessValue;
 
-        // FRENZY KONTROLÜ
         bool isGoldenFrenzy = GoldenLaundryManager.Instance != null && GoldenLaundryManager.Instance.IsFrenzyActive;
 
-        // Fiziksel obje geldiyse sahneden gizle (yıkama sırasında görünmesin)
         if (physicalInstance != null)
         {
             physicalInstance.SetActive(false);
         }
 
-        // Veri listesine toplanan gerçek objesiyle beraber ekle
         _containedItems.Add(new LaundryItemData(data, cashValue, dirtinessValue, isGoldenFrenzy, physicalInstance));
 
         UpdateDisplay();
@@ -455,7 +449,7 @@ public class WashingMachine : MonoBehaviour
         if (doorRenderer != null) doorRenderer.enabled = true;
         if (machineRenderer != null && idleSprite != null) machineRenderer.sprite = idleSprite;
 
-        // Deterjan hesabı
+        // 1. Deterjan ödülü (Kirlilik seviyesine göre her zaman verilir)
         float extractMultiplier = SkillTreeManager.Instance != null 
             ? SkillTreeManager.Instance.GetTotalEffectValue(SkillData.SkillEffectType.DetergentPerDirtiness) 
             : 0f;
@@ -479,18 +473,76 @@ public class WashingMachine : MonoBehaviour
 
         ShowDetergentPopup(earnedDetergent);
 
-        // --- BORU EFEKTİ & TEK TEK AKTARMA DÖNGÜSÜ ---
+        // 2. ODA KİLİDİ VE TRANSFER KONTROLÜ
+        bool isDryerRoomUnlocked = false;
+        if (FanManager.Instance != null && FanManager.Instance.IsDryerRoomUnlocked)
+        {
+            isDryerRoomUnlocked = true;
+        }
+        else if (CatapultManager.Instance != null && CatapultManager.Instance.IsRoomUnlocked)
+        {
+            isDryerRoomUnlocked = true;
+        }
+
         if (_containedItems.Count > 0)
         {
-            if (TryGetComponent<ModularPipeBulge>(out var localPipe))
+            // DURUM A: Kurutma odası henüz kilitli -> Çamaşırları transfer borusuna gönderme, doğrudan nakit parayı ver.
+            if (!isDryerRoomUnlocked)
             {
-                localPipe.TriggerBulge();
-            }
+                int totalCashFromWash = 0;
+                float cashMultiplier = SkillTreeManager.Instance != null 
+                    ? SkillTreeManager.Instance.GetTotalEffectValue(SkillData.SkillEffectType.IncomeMultiplier) 
+                    : 0f;
 
-            if (WallTransferMachine.Instance != null)
+                for (int i = 0; i < _containedItems.Count; i++)
+                {
+                    totalCashFromWash += _containedItems[i].baseCashValue;
+                    if (_containedItems[i].physicalObject != null)
+                    {
+                        if (LaundryPool.Instance != null) LaundryPool.Instance.Despawn(_containedItems[i].physicalObject);
+                        else Destroy(_containedItems[i].physicalObject);
+                    }
+                }
+
+                int finalCashReward = Mathf.RoundToInt(totalCashFromWash * (1f + cashMultiplier) * frenzyMultiplier);
+
+                if (GameManager.Instance != null)
+                {
+                    GameManager.Instance.AddCashOnly(finalCashReward);
+                }
+
+                ShowCashPopup(finalCashReward);
+            }
+            // DURUM B: 2. Oda açık -> Çamaşırları kurutulmak üzere transfer makinesine aktar.
+            else
             {
-                // Toplanan gerçek objeleri içeren listeyi transfer makinesine teslim et
-                WallTransferMachine.Instance.ReceiveFromWashers(new List<LaundryItemData>(_containedItems));
+                if (TryGetComponent<ModularPipeBulge>(out var localPipe))
+                {
+                    localPipe.TriggerBulge();
+                }
+
+                List<LaundryItemData> itemsToSend = new List<LaundryItemData>(_containedItems);
+
+                // CS1061 Çözümü: DistributeToMachines yerine DistributeFromWasher kullanıldı
+                if (TransferMachineManager.Instance != null)
+                {
+                    TransferMachineManager.Instance.DistributeFromWasher(transform.position, itemsToSend);
+                }
+                else
+                {
+                    WallTransferMachine singleMachine = FindFirstObjectByType<WallTransferMachine>();
+                    if (singleMachine != null)
+                    {
+                        singleMachine.ReceiveFromWashers(itemsToSend);
+                    }
+                    else if (CatapultManager.Instance != null)
+                    {
+                        for (int i = 0; i < itemsToSend.Count; i++)
+                        {
+                            CatapultManager.Instance.EnqueueLaundryForLaunch(itemsToSend[i]);
+                        }
+                    }
+                }
             }
         }
 
@@ -500,6 +552,21 @@ public class WashingMachine : MonoBehaviour
         _washCoroutine = null;
 
         UpdateDisplay();
+    }
+
+    private void ShowCashPopup(int cashAmount)
+    {
+        if (floatingPopupPrefab != null)
+        {
+            Vector3 spawnPos = transform.position + new Vector3(0f, 1.1f, 0f);
+            GameObject textObj = Instantiate(floatingPopupPrefab, spawnPos, Quaternion.identity);
+
+            if (textObj.TryGetComponent<FloatingText>(out FloatingText ft))
+            {
+                Color cashColor = new Color(0.2f, 1f, 0.2f, 1f);
+                ft.Setup($"+${cashAmount}", cashColor);
+            }
+        }
     }
 
     private void ShowDetergentPopup(int detergentAmount)

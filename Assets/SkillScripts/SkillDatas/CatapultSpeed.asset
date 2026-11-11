@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d76c53aeba9c1d74db867bb150b67c70, type: 3}
+  m_Name: CatapultSpeed
+  m_EditorClassIdentifier: 
+  freeUnlockInEditor: 0
+  skillID: CatapultThrowSpeed
+  skillName: Hydraulic Catapult Overclock
+  description: Upgrades catapult hydraulic winches, reducing launch delays and speeding
+    up projectile flight times.
+  icon: {fileID: -352550690878968586, guid: 0dec466bc7c343a47ae955a8858430d6, type: 3}
+  maxLevel: 10
+  baseCost: 1500
+  costs: dc0500004d080000d10b0000cc100000d4170000fc2100000c3000005c440000e060000080890000
+  effectType: 92
+  prerequisiteSkill: {fileID: 0}
+  prerequisiteSkills: []
+  targetLaundry: {fileID: 0}
+  levelsValue:
+  - 1.25
+  - 1.5
+  - 1.75
+  - 2
+  - 2.25
+  - 2.5
+  - 2.75
+  - 3
+  - 3.25
+  - 3.5

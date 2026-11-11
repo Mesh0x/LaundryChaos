@@ -1,4 +1,4 @@
-using UnityEngine;
+ using UnityEngine;
 using UnityEngine.EventSystems; // UI kontrolü için eklendi
 
 [RequireComponent(typeof(Camera))]

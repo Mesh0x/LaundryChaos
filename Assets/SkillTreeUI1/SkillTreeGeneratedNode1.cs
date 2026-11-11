@@ -123,7 +123,8 @@ public sealed class SkillTreeGeneratedNode1 : MonoBehaviour, IPointerEnterHandle
 
         if (!manager.CanUnlock(this)) _hovered = false;
     }
-public void TriggerPunchEffect()
+
+    public void TriggerPunchEffect()
     {
         if (_punchCoroutine != null) StopCoroutine(_punchCoroutine);
         _punchCoroutine = StartCoroutine(ColorFlashRoutine(new Color(1.4f, 1.4f, 1.4f, 1f), 0.18f));
@@ -143,7 +144,6 @@ public void TriggerPunchEffect()
         float half = duration * 0.5f;
         float elapsed = 0f;
 
-        // 1. Parlama
         while (elapsed < half)
         {
             elapsed += Time.unscaledDeltaTime;
@@ -152,7 +152,6 @@ public void TriggerPunchEffect()
         }
 
         elapsed = 0f;
-        // 2. Orijinal renge dönüş
         while (elapsed < half)
         {
             elapsed += Time.unscaledDeltaTime;
@@ -163,13 +162,13 @@ public void TriggerPunchEffect()
         frame.color = originalColor;
         _punchCoroutine = null;
     }
+
     public void OnPointerEnter(PointerEventData eventData)
     {
         if (SkillTreeGraphBuilder1.Instance == null) return;
 
         bool parentUnlocked = SkillTreeGraphBuilder1.Instance.IsParentUnlocked(this);
 
-        // Parent'ı açılmışsa (kıyafet dükkanda henüz kilitli olsa dahi) üzerine gelince tooltip göster
         if (parentUnlocked)
         {
             _hovered = true;
@@ -183,56 +182,24 @@ public void TriggerPunchEffect()
     public void OnPointerExit(PointerEventData eventData)
     {
         _hovered = false;
-        if (SkillTreeGraphTooltip1.Instance != null) SkillTreeGraphTooltip1.Instance.Hide(this);
+        // Tooltip üzerindeki butona tıklanabilmesi için anında kapatmıyoruz.
+        // Tooltip kendi dışına tıklandığında veya başka node'a geçildiğinde kapanır/güncellenir.
+        if (SkillTreeGraphTooltip1.Instance != null)
+        {
+            SkillTreeGraphTooltip1.Instance.OnNodePointerExit(this);
+        }
     }
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        if (eventData.button == PointerEventData.InputButton.Left && Data != null && SkillTreeGraphBuilder1.Instance != null)
+        if (eventData.button == PointerEventData.InputButton.Left && Data != null)
         {
-            bool success = SkillTreeGraphBuilder1.Instance.TryUnlock(this);
-            if (success)
+            // Tıklayınca doğrudan satın almaz; tooltip'i açar ve kilitler/odaklar
+            if (SkillTreeGraphTooltip1.Instance != null)
             {
-                TriggerPunchEffect();
+                SkillTreeGraphTooltip1.Instance.Show(this);
             }
         }
-    }
-
-   
-
-    private IEnumerator SafePunchRoutine(float squeezeMultiplier, float popMultiplier, float duration)
-    {
-        float elapsed = 0f;
-        float half = duration * 0.4f;
-
-        Vector3 squeezeScale = _baseScale * squeezeMultiplier;
-        Vector3 popScale = _baseScale * popMultiplier;
-
-        while (elapsed < half)
-        {
-            elapsed += Time.unscaledDeltaTime;
-            transform.localScale = Vector3.Lerp(_baseScale, squeezeScale, elapsed / half);
-            yield return null;
-        }
-
-        elapsed = 0f;
-        float remain = duration - half;
-
-        while (elapsed < remain)
-        {
-            elapsed += Time.unscaledDeltaTime;
-            float t = elapsed / remain;
-
-            if (t < 0.5f)
-                transform.localScale = Vector3.Lerp(squeezeScale, popScale, t * 2f);
-            else
-                transform.localScale = Vector3.Lerp(popScale, _baseScale, (t - 0.5f) * 2f);
-
-            yield return null;
-        }
-
-        transform.localScale = _hovered ? _baseScale * hoverScale : _baseScale;
-        _punchCoroutine = null;
     }
 
     public Vector2 CenterInContent() => _rect != null ? _rect.anchoredPosition : ((RectTransform)transform).anchoredPosition;

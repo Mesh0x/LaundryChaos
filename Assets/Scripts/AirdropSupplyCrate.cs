@@ -42,9 +42,16 @@ public class AirdropSupplyCrate : MonoBehaviour
     [SerializeField] private SpriteRenderer crateRenderer;
     [SerializeField] private GameObject openVfxPrefab;
 
+    [Header("6. Otomatik Yok Olma")]
+    [Tooltip("Yere düştükten sonra toplanmazsa kaç saniye sonra yok olsun")]
+    [SerializeField] private float autoDisappearDelay = 10f;
+    [Tooltip("Yok olurken fade süresi (saniye)")]
+    [SerializeField] private float fadeOutDuration = 0.5f;
+
     private bool _isLanded = false;
     private bool _isOpened = false;
     private Coroutine _descentCoroutine;
+    private Coroutine _autoDisappearCoroutine;
 
     private void Awake()
     {
@@ -130,6 +137,10 @@ public class AirdropSupplyCrate : MonoBehaviour
         }
 
         StartCoroutine(LandSquashRoutine());
+
+        // Otomatik yok olma sayacını başlat
+        if (_autoDisappearCoroutine != null) StopCoroutine(_autoDisappearCoroutine);
+        _autoDisappearCoroutine = StartCoroutine(AutoDisappearRoutine());
     }
 
     private IEnumerator LandSquashRoutine()
@@ -138,6 +149,43 @@ public class AirdropSupplyCrate : MonoBehaviour
         transform.localScale = new Vector3(orig.x * 1.25f, orig.y * 0.75f, orig.z);
         yield return new WaitForSeconds(0.08f);
         transform.localScale = orig;
+    }
+
+    private IEnumerator AutoDisappearRoutine()
+    {
+        yield return new WaitForSeconds(autoDisappearDelay);
+
+        // Bu süre içinde açıldıysa hiçbir şey yapma
+        if (_isOpened) yield break;
+
+        // Fade sırasında tıklanamaz olsun
+        _isOpened = true;
+
+        // Tüm child sprite'ları fade et (varsa)
+        SpriteRenderer[] renderers = GetComponentsInChildren<SpriteRenderer>();
+        Color[] startColors = new Color[renderers.Length];
+        for (int i = 0; i < renderers.Length; i++)
+            startColors[i] = renderers[i].color;
+
+        float elapsed = 0f;
+        while (elapsed < fadeOutDuration)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / fadeOutDuration);
+
+            for (int i = 0; i < renderers.Length; i++)
+            {
+                if (renderers[i] == null) continue;
+                Color c = startColors[i];
+                c.a = Mathf.Lerp(startColors[i].a, 0f, t);
+                renderers[i].color = c;
+            }
+
+            yield return null;
+        }
+
+        _autoDisappearCoroutine = null;
+        Destroy(gameObject);
     }
 
     private void OnMouseDown()
@@ -155,6 +203,12 @@ public class AirdropSupplyCrate : MonoBehaviour
         {
             StopCoroutine(_descentCoroutine);
             _descentCoroutine = null;
+        }
+
+        if (_autoDisappearCoroutine != null)
+        {
+            StopCoroutine(_autoDisappearCoroutine);
+            _autoDisappearCoroutine = null;
         }
 
         if (openVfxPrefab != null)

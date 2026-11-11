@@ -49,6 +49,52 @@ public class CharacterManager : MonoBehaviour
 
     public static event Action<string, int> OnAnyCharacterCostChanged;
 
+    // --- Cache'ler (her çağrıda string/lambda/dizi üretmemek için) ---
+    private Dictionary<string, CharacterTypeData> _typeLookup;
+    private int _typeLookupCount = -1;
+    private readonly Dictionary<CharacterTypeData, string> _countKeys = new Dictionary<CharacterTypeData, string>();
+    private ThrowLaundry[] _throwerCache;
+    private int _throwerCacheFrame = -1;
+
+    private void EnsureTypeLookup()
+    {
+        int count = characterTypes != null ? characterTypes.Count : 0;
+        if (_typeLookup != null && _typeLookupCount == count) return;
+
+        _typeLookup = new Dictionary<string, CharacterTypeData>(StringComparer.OrdinalIgnoreCase);
+        _typeLookupCount = count;
+        if (characterTypes == null) return;
+
+        for (int i = 0; i < characterTypes.Count; i++)
+        {
+            CharacterTypeData d = characterTypes[i];
+            if (d == null || d.typeId == null) continue;
+
+            string key = d.typeId.Trim();
+            if (!_typeLookup.ContainsKey(key)) _typeLookup.Add(key, d); // ilk eşleşme kazanır (eski davranış)
+        }
+    }
+
+    private string GetCountKey(CharacterTypeData data)
+    {
+        if (!_countKeys.TryGetValue(data, out string key))
+        {
+            key = "Count_" + data.typeId;
+            _countKeys[data] = key;
+        }
+        return key;
+    }
+
+    private ThrowLaundry[] GetAllThrowers()
+    {
+        if (_throwerCache == null || _throwerCacheFrame != Time.frameCount)
+        {
+            _throwerCache = FindObjectsByType<ThrowLaundry>(FindObjectsSortMode.None);
+            _throwerCacheFrame = Time.frameCount;
+        }
+        return _throwerCache;
+    }
+
     public float AircraftFlightY => aircraftFlightY;
     public float AircraftStartX => aircraftStartX;
     public float AircraftEndX => aircraftEndX;
@@ -96,8 +142,9 @@ public class CharacterManager : MonoBehaviour
     {
         if (characterTypes == null || string.IsNullOrWhiteSpace(typeId)) return null;
 
-        return characterTypes.Find(t => t != null &&
-            string.Equals(t.typeId?.Trim(), typeId.Trim(), StringComparison.OrdinalIgnoreCase));
+        EnsureTypeLookup();
+        _typeLookup.TryGetValue(typeId.Trim(), out CharacterTypeData found);
+        return found;
     }
 
     public int GetCurrentCost(string typeId)
@@ -105,7 +152,7 @@ public class CharacterManager : MonoBehaviour
         CharacterTypeData data = FindTypeData(typeId);
         if (data == null) return 150;
 
-        int count = PlayerPrefs.GetInt($"Count_{data.typeId}", 0);
+        int count = PlayerPrefs.GetInt(GetCountKey(data), 0);
         float multiplier = data.costMultiplier > 1f ? data.costMultiplier : 1.35f;
         int baseC = data.baseCost > 0 ? data.baseCost : 150;
 
@@ -123,7 +170,7 @@ public class CharacterManager : MonoBehaviour
     {
         CharacterTypeData data = FindTypeData(typeId);
         if (data == null) return 0;
-        return PlayerPrefs.GetInt($"Count_{data.typeId}", 0);
+        return PlayerPrefs.GetInt(GetCountKey(data), 0);
     }
 
     public bool CanBuyCharacter(string typeId)
@@ -145,11 +192,11 @@ public class CharacterManager : MonoBehaviour
         if (string.IsNullOrWhiteSpace(typeId)) return 0;
 
         int count = 0;
-        ThrowLaundry[] allThrowers = FindObjectsByType<ThrowLaundry>(FindObjectsSortMode.None);
+        ThrowLaundry[] allThrowers = GetAllThrowers();
 
         for (int i = 0; i < allThrowers.Length; i++)
         {
-            if (allThrowers[i].typeData != null && 
+            if (allThrowers[i] != null && allThrowers[i].typeData != null && 
                 string.Equals(allThrowers[i].typeData.typeId?.Trim(), typeId.Trim(), StringComparison.OrdinalIgnoreCase))
             {
                 count++;
@@ -162,11 +209,11 @@ public class CharacterManager : MonoBehaviour
     public Dictionary<string, int> GetAllCharacterCounts()
     {
         Dictionary<string, int> counts = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
-        ThrowLaundry[] allThrowers = FindObjectsByType<ThrowLaundry>(FindObjectsSortMode.None);
+        ThrowLaundry[] allThrowers = GetAllThrowers();
 
         for (int i = 0; i < allThrowers.Length; i++)
         {
-            if (allThrowers[i].typeData != null && !string.IsNullOrEmpty(allThrowers[i].typeData.typeId))
+            if (allThrowers[i] != null && allThrowers[i].typeData != null && !string.IsNullOrEmpty(allThrowers[i].typeData.typeId))
             {
                 string id = allThrowers[i].typeData.typeId.Trim();
                 if (counts.ContainsKey(id))
@@ -188,8 +235,10 @@ public class CharacterManager : MonoBehaviour
         foreach (Transform t in all)
         {
             if (t == characterObj.transform) continue;
-            string n = t.name.ToLowerInvariant();
-            if (n.Contains("parachute") || n.Contains("parasut") || n.Contains("paraşüt"))
+            string n = t.name;
+            if (n.IndexOf("parachute", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                n.IndexOf("parasut", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                n.IndexOf("paraşüt", StringComparison.OrdinalIgnoreCase) >= 0)
                 return t;
         }
 
@@ -265,7 +314,7 @@ public class CharacterManager : MonoBehaviour
         if (data == null || data.prefab == null) return;
 
         bool isAirCraft = !string.IsNullOrEmpty(data.typeId) && 
-                          data.typeId.Trim().ToLowerInvariant().Contains("aircraft");
+                          data.typeId.IndexOf("aircraft", StringComparison.OrdinalIgnoreCase) >= 0;
 
         if (isAirCraft)
         {
@@ -278,6 +327,7 @@ public class CharacterManager : MonoBehaviour
 
             Vector3 airCraftPos = new Vector3(finalStartX, finalFlightY, 0f);
             GameObject airCraftObj = Instantiate(data.prefab, airCraftPos, Quaternion.identity);
+            _throwerCacheFrame = -1; // yeni karakter eklendi, cache geçersiz
             airCraftObj.name = $"{data.typeId}_{Time.time}";
 
             SpriteRenderer[] airRenderers = airCraftObj.GetComponentsInChildren<SpriteRenderer>(true);
@@ -314,6 +364,7 @@ public class CharacterManager : MonoBehaviour
             : groundTargetPos;
 
         GameObject obj = Instantiate(data.prefab, spawnPos, Quaternion.identity);
+        _throwerCacheFrame = -1;
         obj.name = $"{data.typeId}_{Time.time}";
 
         int dynamicOrder = Mathf.RoundToInt(-targetGroundY * 100);
@@ -462,8 +513,8 @@ public class CharacterManager : MonoBehaviour
 
         if (GameManager.Instance.SpendCash(cost))
         {
-            int count = PlayerPrefs.GetInt($"Count_{data.typeId}", 0);
-            PlayerPrefs.SetInt($"Count_{data.typeId}", count + 1);
+            int count = PlayerPrefs.GetInt(GetCountKey(data), 0);
+            PlayerPrefs.SetInt(GetCountKey(data), count + 1);
             PlayerPrefs.Save();
 
             UnlockCharacterLaundriesIfSpecial(data);
@@ -473,9 +524,10 @@ public class CharacterManager : MonoBehaviour
         }
     }
 
-    private void UnlockCharacterLaundriesIfSpecial(CharacterTypeData data)
+    // refreshUI=false ise UI yenilemesi çağıran tarafa bırakılır (açılışta tek seferde yapılır)
+    private bool UnlockCharacterLaundriesIfSpecial(CharacterTypeData data, bool refreshUI = true)
     {
-        if (data == null || data.laundryPool == null) return;
+        if (data == null || data.laundryPool == null) return false;
 
         string id = (data.typeId ?? "").Trim().ToLowerInvariant();
         bool isSpecial = id.Contains("girl") || id.Contains("baby") || id.Contains("tiger") || id.Contains("oldman");
@@ -493,45 +545,59 @@ public class CharacterManager : MonoBehaviour
                 }
             }
 
-            if (anyUnlocked && SkillTreeGraphBuilder1.Instance != null)
+            if (anyUnlocked && refreshUI && SkillTreeGraphBuilder1.Instance != null)
             {
                 SkillTreeGraphBuilder1.Instance.RefreshAll();
             }
+
+            return anyUnlocked;
         }
+
+        return false;
     }
 
-    private IEnumerator LoadAndSpawnSavedCharactersRoutine()
+   private IEnumerator LoadAndSpawnSavedCharactersRoutine()
+{
+    // Sahne oturana kadar ilk açılış fırtınasının geçmesini bekle
+    yield return new WaitForSeconds(0.5f);
+    if (characterTypes == null) yield break;
+
+    HashSet<string> processedTypeIds = new HashSet<string>();
+    bool needsUIRefresh = false;
+
+    // Karakterler tek tek ritmik insin diye önbelleğe alınmış bekleme
+    WaitForSeconds singleDropWait = new WaitForSeconds(0.4f);
+
+    foreach (var data in characterTypes)
     {
-        yield return new WaitForSeconds(0.1f);
-        if (characterTypes == null) yield break;
+        if (data == null) continue;
 
-        HashSet<string> processedTypeIds = new HashSet<string>();
+        string key = (data.typeId ?? "").Trim().ToLowerInvariant();
+        if (!processedTypeIds.Add(key)) continue;
 
-        foreach (var data in characterTypes)
+        int count = PlayerPrefs.GetInt(GetCountKey(data), 0);
+
+        if (count > 0)
         {
-            if (data == null) continue;
-
-            string key = (data.typeId ?? "").Trim().ToLowerInvariant();
-            if (!processedTypeIds.Add(key)) continue;
-
-            int count = PlayerPrefs.GetInt($"Count_{data.typeId}", 0);
-
-            if (count > 0)
-            {
-                UnlockCharacterLaundriesIfSpecial(data);
-            }
-
-            for (int i = 0; i < count; i++)
-            {
-                SpawnCharacterInstance(data, shouldDropFromSky: true);
-                yield return new WaitForSeconds(0.15f);
-            }
-
-            OnAnyCharacterCostChanged?.Invoke(data.typeId, GetCurrentCost(data.typeId));
+            if (UnlockCharacterLaundriesIfSpecial(data, false)) needsUIRefresh = true;
         }
+
+        for (int i = 0; i < count; i++)
+        {
+            SpawnCharacterInstance(data, shouldDropFromSky: true);
+            // HEPSİ AYNI ANDA DÜŞMESİN: Her karakter arasında 0.4 saniye bekle
+            yield return singleDropWait;
+        }
+
+        OnAnyCharacterCostChanged?.Invoke(data.typeId, GetCurrentCost(data.typeId));
+        yield return new WaitForSeconds(0.2f);
     }
 
-    private void OnDrawGizmosSelected()
+    if (needsUIRefresh && SkillTreeGraphBuilder1.Instance != null)
+    {
+        SkillTreeGraphBuilder1.Instance.RefreshAll();
+    }
+}    private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.cyan;
         Vector3 groundCenter = new Vector3((minSpawnX + maxSpawnX) * 0.5f, (minSpawnY + maxSpawnY) * 0.5f, 0f);

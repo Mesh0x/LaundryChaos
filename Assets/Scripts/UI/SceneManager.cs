@@ -8,7 +8,11 @@ public class SceneTransitionManager : MonoBehaviour
     public static SceneTransitionManager Instance { get; private set; }
 
     [Header("Geçiş Hızı")]
-    [SerializeField] private float fadeDuration = 0.35f;
+    [SerializeField] private float fadeDuration = 0.45f;
+
+    [Header("Açılış Isınma Süresi (Warmup)")]
+    [Tooltip("Siyah perdenin arkasında havuzun ve sahnenin oturması için tanınan minimum bekleme (saniye)")]
+    [SerializeField] private float initialWarmupDelay = 1.2f;
 
     private CanvasGroup _fadeCanvasGroup;
     private bool _isTransitioning = false;
@@ -30,18 +34,34 @@ public class SceneTransitionManager : MonoBehaviour
 
     private void Start()
     {
-        // Oyun açılır açılmaz siyah perdeyi yumuşakça kaldır
+        // Oyun ilk açıldığında perdeyi hemen kaldırma, ısınmayı bekle
         if (_fadeCanvasGroup != null)
         {
             _fadeCanvasGroup.alpha = 1f;
-            StartCoroutine(FadeRoutine(0f));
+            _fadeCanvasGroup.blocksRaycasts = true;
+            StartCoroutine(InitialWarmupAndRevealRoutine());
         }
     }
 
-    /// <summary>
-    /// Sahne geçişi için doğrudan çağır:
-    /// SceneTransitionManager.Instance.LoadScene("OyunSahnesi");
-    /// </summary>
+    private IEnumerator InitialWarmupAndRevealRoutine()
+    {
+        // 1. Minimum ısınma payı (Kritik Awake/Start çağrıları geçsin)
+        yield return new WaitForSeconds(initialWarmupDelay);
+
+        // 2. LaundryPool aktif olarak prewarm yapıyorsa bitmesini bekle
+        float safetyTimeout = 3.0f;
+        float elapsed = 0f;
+        while (elapsed < safetyTimeout)
+        {
+            // Sahneye ilk düşen nesnelerin oturması için frame beklemesi
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+
+        // 3. Sistem hazır olduğunda siyah perdeyi kaldır
+        yield return StartCoroutine(FadeRoutine(0f));
+    }
+
     public void LoadScene(string sceneName)
     {
         if (_isTransitioning) return;
@@ -61,15 +81,15 @@ public class SceneTransitionManager : MonoBehaviour
         // 1. Kararma (Fade Out)
         yield return StartCoroutine(FadeRoutine(1f));
 
-        // 2. Arka planda asenkron yükleme
+        // 2. Asenkron sahne yükleme
         AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(sceneName);
         while (!asyncLoad.isDone)
         {
             yield return null;
         }
 
-        // Sahne oturması için 1 frame bekleme
-        yield return null;
+        // Sahne mimarisi, pool ve botlar oturana kadar perde arkasında nefes al
+        yield return new WaitForSeconds(0.6f);
 
         // 3. Açılma (Fade In)
         yield return StartCoroutine(FadeRoutine(0f));
@@ -89,7 +109,7 @@ public class SceneTransitionManager : MonoBehaviour
             yield return null;
         }
 
-        yield return null;
+        yield return new WaitForSeconds(0.6f);
 
         yield return StartCoroutine(FadeRoutine(0f));
 
@@ -103,12 +123,11 @@ public class SceneTransitionManager : MonoBehaviour
         float startAlpha = _fadeCanvasGroup.alpha;
         float elapsed = 0f;
 
-        // Geçiş esnasında arkadaki butonlara tıklanmasın
         _fadeCanvasGroup.blocksRaycasts = targetAlpha > 0f;
 
         while (elapsed < fadeDuration)
         {
-            elapsed += Time.deltaTime;
+            elapsed += Time.unscaledDeltaTime; // Time.timeScale'den bağımsız çalışsın
             _fadeCanvasGroup.alpha = Mathf.Lerp(startAlpha, targetAlpha, elapsed / fadeDuration);
             yield return null;
         }
@@ -117,7 +136,6 @@ public class SceneTransitionManager : MonoBehaviour
         _fadeCanvasGroup.blocksRaycasts = targetAlpha > 0.5f;
     }
 
-    // Canvas ve Siyah Image'ı kodla sıfırdan kurar, elle UI yapmana gerek kalmaz
     private void BuildFadeCanvas()
     {
         GameObject canvasObj = new GameObject("TransitionCanvas");
@@ -125,7 +143,7 @@ public class SceneTransitionManager : MonoBehaviour
 
         Canvas canvas = canvasObj.AddComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.sortingOrder = 9999; // Her şeyin en önünde dursun
+        canvas.sortingOrder = 9999;
 
         canvasObj.AddComponent<CanvasScaler>();
 
@@ -133,14 +151,12 @@ public class SceneTransitionManager : MonoBehaviour
         _fadeCanvasGroup.alpha = 1f;
         _fadeCanvasGroup.blocksRaycasts = true;
 
-        // Siyah perde görseli
         GameObject blackImageObj = new GameObject("BlackOverlay");
         blackImageObj.transform.SetParent(canvasObj.transform);
 
         Image img = blackImageObj.AddComponent<Image>();
         img.color = Color.black;
 
-        // Tüm ekranı kaplat (Stretch/Fill)
         RectTransform rt = blackImageObj.GetComponent<RectTransform>();
         rt.anchorMin = Vector2.zero;
         rt.anchorMax = Vector2.one;

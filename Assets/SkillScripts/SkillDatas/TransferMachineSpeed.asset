@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d76c53aeba9c1d74db867bb150b67c70, type: 3}
+  m_Name: TransferMachineSpeed
+  m_EditorClassIdentifier: 
+  freeUnlockInEditor: 0
+  skillID: TransferMachineSpeed
+  skillName: High-Speed Pneumatic Tubes
+  description: Overclocks pneumatic transfer tubes, drastically increasing item throughput
+    to match end-game catapult speeds.
+  icon: {fileID: 0}
+  maxLevel: 10
+  baseCost: 1200
+  costs: b00400008b0600002e090000e40c0000f811000064190000282300003831000024450000e0600000
+  effectType: 90
+  prerequisiteSkill: {fileID: 0}
+  prerequisiteSkills: []
+  targetLaundry: {fileID: 0}
+  levelsValue:
+  - 0.129
+  - 0.118
+  - 0.107
+  - 0.096
+  - 0.085
+  - 0.074
+  - 0.063
+  - 0.052
+  - 0.041
+  - 0.03

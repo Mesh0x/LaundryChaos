@@ -21,10 +21,21 @@ public class DirtyLaundryFabricator : MonoBehaviour
     [SerializeField] private Vector2 targetGroundMin = new Vector2(-4f, -4f);
     [SerializeField] private Vector2 targetGroundMax = new Vector2(4f, -1f);
 
+    [Header("Optimizasyon")]
+    [Tooltip("Açıksa çamaşırlar LaundryPool'dan alınır. Sorun çıkarsa kapat (eski Instantiate davranışı).")]
+    [SerializeField] private bool usePool = true;
+
+    private const float SKILL_REFRESH_INTERVAL = 0.25f;
+
     private float _timer = 0f;
     private bool _isOperating = false;
     private Vector3 _origScale;
     private Vector3 _origThrowPos;
+
+    // Skill değerleri cache
+    private float _speedBonus = 0f;
+    private float _extraDirt = 0f;
+    private float _skillTimer = 0f;
 
     private ParticleSystem _burstSmokePS;
     private ParticleSystem _idleSteamPS;
@@ -42,6 +53,14 @@ public class DirtyLaundryFabricator : MonoBehaviour
         SetupProceduralVFX();
     }
 
+    private void OnDisable()
+    {
+        // Juice coroutine ortada kesilirse scale/pozisyon bozuk kalmasın
+        Transform targetTr = visualTransform != null ? visualTransform : transform;
+        targetTr.localScale = _origScale;
+        if (throwPoint != null) throwPoint.localPosition = _origThrowPos;
+    }
+
     public void SetOperating(bool state)
     {
         _isOperating = state;
@@ -51,6 +70,39 @@ public class DirtyLaundryFabricator : MonoBehaviour
         {
             if (state) _idleSteamPS.Play();
             else _idleSteamPS.Stop();
+        }
+    }
+
+    private void RefreshSkillCache(bool force)
+    {
+        if (!force)
+        {
+            _skillTimer -= Time.deltaTime;
+            if (_skillTimer > 0f) return;
+        }
+        _skillTimer = SKILL_REFRESH_INTERVAL;
+
+        _speedBonus = 0f;
+        if (characterData != null && characterData.affectedBySkillTree)
+        {
+            if (SkillTreeManager.Instance != null)
+            {
+                _speedBonus = SkillTreeManager.Instance.GetTotalEffectValue(characterData.speedEffectType);
+            }
+            else if (SkillTreeGraphBuilder1.Instance != null)
+            {
+                _speedBonus = SkillTreeGraphBuilder1.Instance.GetTotalCalculatedEffectValue(characterData.speedEffectType);
+            }
+        }
+
+        _extraDirt = 0f;
+        if (SkillTreeManager.Instance != null)
+        {
+            _extraDirt = SkillTreeManager.Instance.GetTotalEffectValue(SkillData.SkillEffectType.FabricatorDirtiness);
+        }
+        else if (SkillTreeGraphBuilder1.Instance != null)
+        {
+            _extraDirt = SkillTreeGraphBuilder1.Instance.GetTotalCalculatedEffectValue(SkillData.SkillEffectType.FabricatorDirtiness);
         }
     }
 
@@ -65,19 +117,9 @@ public class DirtyLaundryFabricator : MonoBehaviour
             return;
         }
 
-        float speedMultiplier = 1f;
-        if (characterData != null && characterData.affectedBySkillTree)
-        {
-            if (SkillTreeManager.Instance != null)
-            {
-                speedMultiplier += SkillTreeManager.Instance.GetTotalEffectValue(characterData.speedEffectType);
-            }
-            else if (SkillTreeGraphBuilder1.Instance != null)
-            {
-                speedMultiplier += SkillTreeGraphBuilder1.Instance.GetTotalCalculatedEffectValue(characterData.speedEffectType);
-            }
-        }
+        RefreshSkillCache(false);
 
+        float speedMultiplier = 1f + _speedBonus;
         float finalInterval = Mathf.Max(0.2f, BaseInterval / speedMultiplier);
 
         _timer += Time.deltaTime;
@@ -109,21 +151,22 @@ public class DirtyLaundryFabricator : MonoBehaviour
             0f
         );
 
-        float extraDirt = 0f;
-        if (SkillTreeManager.Instance != null)
-        {
-            extraDirt = SkillTreeManager.Instance.GetTotalEffectValue(SkillData.SkillEffectType.FabricatorDirtiness);
-        }
-        else if (SkillTreeGraphBuilder1.Instance != null)
-        {
-            extraDirt = SkillTreeGraphBuilder1.Instance.GetTotalCalculatedEffectValue(SkillData.SkillEffectType.FabricatorDirtiness);
-        }
-
-        float totalDirt = fallbackDirtiness + extraDirt;
+        // Fırlatma anında güncel değer kullanılsın
+        RefreshSkillCache(true);
+        float totalDirt = fallbackDirtiness + _extraDirt;
 
         // Çamaşırı fırlat
-        GameObject laundryObj = Instantiate(selectedData.prefab, throwPoint.position, Quaternion.identity);
-        if (laundryObj.TryGetComponent<LaundryBomb>(out var bomb))
+        GameObject laundryObj;
+        if (usePool && LaundryPool.Instance != null)
+        {
+            laundryObj = LaundryPool.Instance.Spawn(selectedData.prefab, throwPoint.position);
+        }
+        else
+        {
+            laundryObj = Instantiate(selectedData.prefab, throwPoint.position, Quaternion.identity);
+        }
+
+        if (laundryObj != null && laundryObj.TryGetComponent<LaundryBomb>(out var bomb))
         {
             bomb.InitializeThrow(throwPoint.position, randomTarget, null, selectedData);
             bomb.ApplyExternalDirtiness(totalDirt);
@@ -183,7 +226,7 @@ public class DirtyLaundryFabricator : MonoBehaviour
 
     private void SetupProceduralVFX()
     {
-        Material smoothParticleMat = CreateSmoothParticleMaterial();
+        Material smoothParticleMat = SharedParticleMaterial.Get();
 
         GameObject burstObj = new GameObject("VFX_BurstSmoke");
         burstObj.transform.SetParent(throwPoint != null ? throwPoint : transform, false);
@@ -194,7 +237,7 @@ public class DirtyLaundryFabricator : MonoBehaviour
         _burstSmokePS.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
 
         ParticleSystemRenderer burstRend = burstObj.GetComponent<ParticleSystemRenderer>();
-        burstRend.material = smoothParticleMat;
+        burstRend.sharedMaterial = smoothParticleMat;
         burstRend.sortingOrder = 50;
 
         var bMain = _burstSmokePS.main;
@@ -243,7 +286,7 @@ public class DirtyLaundryFabricator : MonoBehaviour
         _idleSteamPS.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
 
         ParticleSystemRenderer idleRend = idleObj.GetComponent<ParticleSystemRenderer>();
-        idleRend.material = smoothParticleMat;
+        idleRend.sharedMaterial = smoothParticleMat;
         idleRend.sortingOrder = 49;
 
         var iMain = _idleSteamPS.main;
@@ -279,33 +322,5 @@ public class DirtyLaundryFabricator : MonoBehaviour
             new GradientAlphaKey[] { new GradientAlphaKey(0.25f, 0f), new GradientAlphaKey(0f, 1f) }
         );
         iColorLife.color = iGrad;
-    }
-
-    private Material CreateSmoothParticleMaterial()
-    {
-        int res = 32;
-        Texture2D tex = new Texture2D(res, res, TextureFormat.RGBA32, false);
-        tex.filterMode = FilterMode.Bilinear;
-        tex.wrapMode = TextureWrapMode.Clamp;
-
-        Vector2 center = new Vector2((res - 1) * 0.5f, (res - 1) * 0.5f);
-        float maxDist = (res - 1) * 0.5f;
-
-        for (int y = 0; y < res; y++)
-        {
-            for (int x = 0; x < res; x++)
-            {
-                float dist = Vector2.Distance(new Vector2(x, y), center);
-                float t = Mathf.Clamp01(dist / maxDist);
-                float alpha = Mathf.SmoothStep(1f, 0f, t);
-                tex.SetPixel(x, y, new Color(1f, 1f, 1f, alpha));
-            }
-        }
-        tex.Apply();
-
-        Shader shader = Shader.Find("Sprites/Default");
-        Material mat = new Material(shader);
-        mat.mainTexture = tex;
-        return mat;
     }
 }

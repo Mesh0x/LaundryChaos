@@ -4,6 +4,9 @@ using UnityEngine;
 
 public class LaundryBot : MonoBehaviour
 {
+    public static readonly List<LaundryBomb> AllDirtyLaundries = new();
+    public static readonly List<FloorPuddle> AllPuddles = new();
+
     private static readonly List<LaundryBot> ActiveBots = new();
     private static readonly HashSet<LaundryBomb> ClaimedTargets = new();
     private static readonly HashSet<FloorPuddle> ClaimedPuddles = new();
@@ -13,9 +16,7 @@ public class LaundryBot : MonoBehaviour
     [SerializeField] private Transform idlePoint;
 
     [Header("Bot Ayrışma (Separation) Ayarları")]
-    [Tooltip("Botların birbirine yaklaşabileceği minimum mesafe")]
     [SerializeField] private float separationRadius = 0.55f;
-    [Tooltip("Birbirlerini itme gücü")]
     [SerializeField] private float separationWeight = 1.5f;
 
     [Header("Görsel ve Yön")]
@@ -26,15 +27,50 @@ public class LaundryBot : MonoBehaviour
     [SerializeField] private Sprite[] blinkSprites;
     [SerializeField] private float animationFps = 4f;
 
+    // Hedef bulunamazsa tekrar aramadan önce beklenecek süre
+    private const float SEARCH_INTERVAL = 0.2f;
+    private const float SEARCH_JITTER = 0.1f;
+
+    // Frame başına BİR KERE hesaplanan ortak veriler (bot başına değil)
+    private static int _stateFrame = -1;
+    private static float _frameSpeed = 3.5f;
+    private static bool _frameMopUnlocked;
+    private static bool _frameMachinesHaveRoom = true;
+    private static int _frameMaxCleaners = 1;
+
     private LaundryBomb _currentTarget;
     private FloorPuddle _targetPuddle;
     private Vector3 _startPosition;
     private Vector3 _idleOffset;
     private Coroutine _animationRoutine;
+    private WaitForSeconds _blinkWait;
+
+    private int _index;
+    private float _nextLaundrySearchTime;
+    private float _nextPuddleSearchTime;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        AllDirtyLaundries.Clear();
+        AllPuddles.Clear();
+        ActiveBots.Clear();
+        ClaimedTargets.Clear();
+        ClaimedPuddles.Clear();
+        _stateFrame = -1;
+    }
+
+    private void Awake()
+    {
+        if (botRenderer == null)
+            botRenderer = GetComponent<SpriteRenderer>();
+    }
 
     private void OnEnable()
     {
         if (!ActiveBots.Contains(this)) ActiveBots.Add(this);
+        _stateFrame = -1; // index'ler yeniden hesaplansın
+        StartAnimationLoop();
     }
 
     private void OnDisable()
@@ -42,6 +78,8 @@ public class LaundryBot : MonoBehaviour
         ReleaseCurrentTarget();
         ReleasePuddleTarget();
         ActiveBots.Remove(this);
+        _stateFrame = -1;
+        _animationRoutine = null;
     }
 
     private void Start()
@@ -49,68 +87,68 @@ public class LaundryBot : MonoBehaviour
         _startPosition = transform.position;
         _idleOffset = new Vector3(Random.Range(-0.3f, 0.3f), Random.Range(-0.15f, 0.15f), 0f);
 
-        if (botRenderer == null)
-            botRenderer = GetComponent<SpriteRenderer>();
+        // Botlar aynı frame'de arama yapmasın diye başlangıçta dağıt
+        _nextLaundrySearchTime = Time.time + Random.Range(0f, SEARCH_INTERVAL);
+        _nextPuddleSearchTime = Time.time + Random.Range(0f, SEARCH_INTERVAL);
+    }
 
-        StartAnimationLoop();
+    // Frame başına tek sefer: manager sorguları + bot index'leri
+    private static void EnsureFrameState()
+    {
+        int frame = Time.frameCount;
+        if (_stateFrame == frame) return;
+        _stateFrame = frame;
+
+        _frameSpeed = BotManager.Instance != null ? BotManager.Instance.CurrentMoveSpeed : 3.5f;
+
+        _frameMopUnlocked = SkillTreeManager.Instance != null &&
+            SkillTreeManager.Instance.GetLevelByEffectType(SkillData.SkillEffectType.BotMopCleaning) > 0;
+
+        _frameMachinesHaveRoom = WashingMachineManager.Instance == null ||
+            WashingMachineManager.Instance.HasAvailableSlot();
+
+        int total = ActiveBots.Count;
+        _frameMaxCleaners = Mathf.Clamp(Mathf.CeilToInt(total * 0.4f), 1, 2);
+
+        for (int i = 0; i < total; i++)
+        {
+            ActiveBots[i]._index = i;
+        }
     }
 
     private void Update()
     {
-        float currentSpeed = BotManager.Instance != null ? BotManager.Instance.CurrentMoveSpeed : 3.5f;
-        bool isMopUnlocked = IsBotMopUnlocked();
-        bool machinesHaveRoom = CanMachinesAcceptLaundry();
+        EnsureFrameState();
 
-        // --- GÖREV DAĞILIMI (ROLE QUOTA) MANTIĞI ---
-        // Sahadaki bot index'ine göre dinamik temizlikçi belirleme:
-        // Bot sayısı 1 ise: Çamur varsa temizler, çamaşır varsa taşır.
-        // Bot sayısı 2-3 ise: 1 tanesi sabit temizlikçi olur.
-        // Bot sayısı 4-5 ise: En fazla 2 tanesi temizlikçi olur, hepsi çamura hücum etmez!
-        int myIndex = ActiveBots.IndexOf(this);
-        int totalBots = ActiveBots.Count;
-        int maxCleaners = Mathf.Clamp(Mathf.CeilToInt(totalBots * 0.4f), 1, 2);
+        float currentSpeed = _frameSpeed;
+        bool isMopUnlocked = _frameMopUnlocked;
+        bool machinesHaveRoom = _frameMachinesHaveRoom;
+        float now = Time.time;
 
-        // Bu bot atanmış bir temizlikçi mi?
-        bool isDesignatedCleaner = isMopUnlocked && (myIndex < maxCleaners);
-
-        // Eğer makineler tamamen doluysa BÜTÜN botlar çamura yardıma koşar
+        bool isDesignatedCleaner = isMopUnlocked && (_index < _frameMaxCleaners);
         bool forceAllClean = !machinesHaveRoom && isMopUnlocked;
 
-        // 1. KONTROL: ÇAMUR TEMİZLİĞİ
-        // Bot özel temizlikçiyse VEYA makineler tıkalıysa, yerdeki çamaşır sayısına bakılmaksızın çamur arar
+        // 1. Temizlik
         if (forceAllClean || isDesignatedCleaner)
         {
-            if (_targetPuddle == null || _targetPuddle.CurrentHealth <= 0f)
-            {
-                ReleasePuddleTarget();
-                _targetPuddle = FindBestAvailablePuddle();
-            }
-
-            if (_targetPuddle != null)
-            {
-                // Çamaşır hedefini iptal et
-                ReleaseCurrentTarget();
-
-                MoveTowardsTarget(_targetPuddle.transform.position, currentSpeed * 0.95f, true);
-
-                if (Vector3.Distance(transform.position, _targetPuddle.transform.position) <= reachDistance * 1.3f)
-                {
-                    // Tek dokunuşta anında sil
-                    _targetPuddle.CleanTick(999f);
-                    ReleasePuddleTarget();
-                }
-                return;
-            }
+            if (TryCleanPuddle(currentSpeed, now, true)) return;
         }
 
-        // 2. KONTROL: ÇAMAŞIR TAŞIMA (Makinelerde yer varsa)
-        // Temizlikçi bot bile olsa sahnede temizlenecek çamur kalmadıysa boş durmaz, çamaşır taşır
+        // 2. Çamaşır Taşıma
         if (machinesHaveRoom)
         {
             if (_currentTarget == null || !_currentTarget.IsAvailableForBot)
             {
                 ReleaseCurrentTarget();
-                _currentTarget = FindBestAvailableLaundry();
+
+                if (now >= _nextLaundrySearchTime)
+                {
+                    _currentTarget = FindBestAvailableLaundry();
+                    if (_currentTarget == null)
+                    {
+                        _nextLaundrySearchTime = now + SEARCH_INTERVAL + Random.Range(0f, SEARCH_JITTER);
+                    }
+                }
             }
 
             if (_currentTarget != null)
@@ -118,7 +156,7 @@ public class LaundryBot : MonoBehaviour
                 ReleasePuddleTarget();
                 MoveTowardsTarget(_currentTarget.transform.position, currentSpeed, true);
 
-                if (Vector3.Distance(transform.position, _currentTarget.transform.position) <= reachDistance)
+                if ((transform.position - _currentTarget.transform.position).sqrMagnitude <= reachDistance * reachDistance)
                 {
                     if (_currentTarget.CollectByBot())
                     {
@@ -133,65 +171,59 @@ public class LaundryBot : MonoBehaviour
             ReleaseCurrentTarget();
         }
 
-        // 3. KONTROL: YEDEK ÇAMUR TARAMASI
-        // Çamaşır taşımakla görevli botlar taşınacak çamaşır bulamazsa yine çamur silmeye yardım eder
+        // 3. Yedek Çamur
         if (isMopUnlocked)
         {
-            if (_targetPuddle == null || _targetPuddle.CurrentHealth <= 0f)
-            {
-                ReleasePuddleTarget();
-                _targetPuddle = FindBestAvailablePuddle();
-            }
-
-            if (_targetPuddle != null)
-            {
-                MoveTowardsTarget(_targetPuddle.transform.position, currentSpeed * 0.95f, true);
-
-                if (Vector3.Distance(transform.position, _targetPuddle.transform.position) <= reachDistance * 1.3f)
-                {
-                    _targetPuddle.CleanTick(999f);
-                    ReleasePuddleTarget();
-                }
-                return;
-            }
+            if (TryCleanPuddle(currentSpeed, now, false)) return;
         }
 
-        // 4. KONTROL: HİÇBİR İŞ YOKSA DİNLENME NOKTASI (Titremesiz)
+        // 4. Dinlenme
         ReleasePuddleTarget();
         ReleaseCurrentTarget();
 
         Vector3 restPos = (idlePoint != null ? idlePoint.position : _startPosition) + _idleOffset;
-        if (Vector3.Distance(transform.position, restPos) > 0.25f)
+        if ((transform.position - restPos).sqrMagnitude > 0.25f * 0.25f)
         {
             MoveTowardsTarget(restPos, currentSpeed * 0.75f, false);
         }
     }
 
-    private bool CanMachinesAcceptLaundry()
+    // Çamur hedefi varsa/bulunursa ona gider. Hareket ettiyse true döner.
+    private bool TryCleanPuddle(float currentSpeed, float now, bool releaseLaundryTarget)
     {
-        if (WashingMachineManager.Instance != null)
+        if (_targetPuddle == null || _targetPuddle.CurrentHealth <= 0f)
         {
-            return WashingMachineManager.Instance.HasAvailableSlot();
+            ReleasePuddleTarget();
+
+            if (now >= _nextPuddleSearchTime)
+            {
+                _targetPuddle = FindBestAvailablePuddle();
+                if (_targetPuddle == null)
+                {
+                    _nextPuddleSearchTime = now + SEARCH_INTERVAL + Random.Range(0f, SEARCH_JITTER);
+                }
+            }
+        }
+
+        if (_targetPuddle == null) return false;
+
+        if (releaseLaundryTarget) ReleaseCurrentTarget();
+
+        MoveTowardsTarget(_targetPuddle.transform.position, currentSpeed * 0.95f, true);
+
+        float reach = reachDistance * 1.3f;
+        if ((transform.position - _targetPuddle.transform.position).sqrMagnitude <= reach * reach)
+        {
+            _targetPuddle.CleanTick(999f);
+            ReleasePuddleTarget();
         }
         return true;
     }
 
-    private bool IsBotMopUnlocked()
-    {
-        if (SkillTreeManager.Instance != null)
-        {
-            return SkillTreeManager.Instance.GetLevelByEffectType(SkillData.SkillEffectType.BotMopCleaning) > 0;
-        }
-        else if (SkillTreeGraphBuilder1.Instance != null)
-        {
-            return SkillTreeGraphBuilder1.Instance.GetTotalCalculatedEffectValue(SkillData.SkillEffectType.BotMopCleaning) > 0f;
-        }
-        return false;
-    }
-
     private void ReleaseCurrentTarget()
     {
-        if (_currentTarget != null)
+        // Obje yok edilmiş olsa bile claim listesinden düşsün (Unity null kontrolü kullanılmıyor)
+        if (!ReferenceEquals(_currentTarget, null))
         {
             ClaimedTargets.Remove(_currentTarget);
             _currentTarget = null;
@@ -200,7 +232,7 @@ public class LaundryBot : MonoBehaviour
 
     private void ReleasePuddleTarget()
     {
-        if (_targetPuddle != null)
+        if (!ReferenceEquals(_targetPuddle, null))
         {
             ClaimedPuddles.Remove(_targetPuddle);
             _targetPuddle = null;
@@ -219,7 +251,7 @@ public class LaundryBot : MonoBehaviour
             finalDirection = (moveDir + separationForce * separationWeight).normalized;
         }
 
-        transform.position += finalDirection * speed * Time.deltaTime;
+        transform.position += finalDirection * (speed * Time.deltaTime);
 
         if (flipSpriteWithDirection && botRenderer != null)
         {
@@ -235,17 +267,22 @@ public class LaundryBot : MonoBehaviour
     {
         Vector3 push = Vector3.zero;
         int neighborCount = 0;
+        Vector3 myPos = transform.position;
+        float radiusSqr = separationRadius * separationRadius;
 
         for (int i = 0; i < ActiveBots.Count; i++)
         {
             LaundryBot other = ActiveBots[i];
             if (other == null || other == this) continue;
 
-            float dist = Vector3.Distance(transform.position, other.transform.position);
-            if (dist > 0.001f && dist < separationRadius)
+            Vector3 diff = myPos - other.transform.position;
+            float sqr = diff.sqrMagnitude;
+
+            // sqrt sadece komşu olan botlar için alınır
+            if (sqr > 0.000001f && sqr < radiusSqr)
             {
-                Vector3 away = (transform.position - other.transform.position).normalized;
-                push += away * (1f - (dist / separationRadius));
+                float dist = Mathf.Sqrt(sqr);
+                push += (diff / dist) * (1f - (dist / separationRadius));
                 neighborCount++;
             }
         }
@@ -255,36 +292,26 @@ public class LaundryBot : MonoBehaviour
 
     private LaundryBomb FindBestAvailableLaundry()
     {
-        LaundryBomb[] allBombs = FindObjectsByType<LaundryBomb>(FindObjectsSortMode.None);
         LaundryBomb bestTarget = null;
         float minDistance = float.MaxValue;
+        Vector3 pos = transform.position;
 
-        for (int i = 0; i < allBombs.Length; i++)
+        for (int i = AllDirtyLaundries.Count - 1; i >= 0; i--)
         {
-            LaundryBomb bomb = allBombs[i];
-            if (bomb == null || !bomb.IsAvailableForBot || ClaimedTargets.Contains(bomb)) continue;
+            LaundryBomb bomb = AllDirtyLaundries[i];
+            if (bomb == null)
+            {
+                AllDirtyLaundries.RemoveAt(i);
+                continue;
+            }
 
-            float dist = Vector3.Distance(transform.position, bomb.transform.position);
+            if (!bomb.IsAvailableForBot || ClaimedTargets.Contains(bomb)) continue;
+
+            float dist = Vector3.SqrMagnitude(pos - bomb.transform.position);
             if (dist < minDistance)
             {
                 minDistance = dist;
                 bestTarget = bomb;
-            }
-        }
-
-        if (bestTarget == null)
-        {
-            for (int i = 0; i < allBombs.Length; i++)
-            {
-                LaundryBomb bomb = allBombs[i];
-                if (bomb == null || !bomb.IsAvailableForBot) continue;
-
-                float dist = Vector3.Distance(transform.position, bomb.transform.position);
-                if (dist < minDistance)
-                {
-                    minDistance = dist;
-                    bestTarget = bomb;
-                }
             }
         }
 
@@ -298,36 +325,26 @@ public class LaundryBot : MonoBehaviour
 
     private FloorPuddle FindBestAvailablePuddle()
     {
-        FloorPuddle[] allPuddles = FindObjectsByType<FloorPuddle>(FindObjectsSortMode.None);
         FloorPuddle bestPuddle = null;
         float minDistance = float.MaxValue;
+        Vector3 pos = transform.position;
 
-        for (int i = 0; i < allPuddles.Length; i++)
+        for (int i = AllPuddles.Count - 1; i >= 0; i--)
         {
-            FloorPuddle p = allPuddles[i];
-            if (p == null || p.CurrentHealth <= 0f || ClaimedPuddles.Contains(p)) continue;
+            FloorPuddle p = AllPuddles[i];
+            if (p == null)
+            {
+                AllPuddles.RemoveAt(i);
+                continue;
+            }
 
-            float dist = Vector3.Distance(transform.position, p.transform.position);
+            if (p.CurrentHealth <= 0f || ClaimedPuddles.Contains(p)) continue;
+
+            float dist = Vector3.SqrMagnitude(pos - p.transform.position);
             if (dist < minDistance)
             {
                 minDistance = dist;
                 bestPuddle = p;
-            }
-        }
-
-        if (bestPuddle == null)
-        {
-            for (int i = 0; i < allPuddles.Length; i++)
-            {
-                FloorPuddle p = allPuddles[i];
-                if (p == null || p.CurrentHealth <= 0f) continue;
-
-                float dist = Vector3.Distance(transform.position, p.transform.position);
-                if (dist < minDistance)
-                {
-                    minDistance = dist;
-                    bestPuddle = p;
-                }
             }
         }
 
@@ -339,8 +356,7 @@ public class LaundryBot : MonoBehaviour
         return bestPuddle;
     }
 
-    #region Animasyon Döngüsü
-
+    #region Animasyon
     private void StartAnimationLoop()
     {
         if (_animationRoutine != null) StopCoroutine(_animationRoutine);
@@ -353,6 +369,7 @@ public class LaundryBot : MonoBehaviour
 
         int frameIndex = 0;
         float frameDuration = animationFps > 0f ? (1f / animationFps) : 0.25f;
+        _blinkWait = new WaitForSeconds(frameDuration); // bir kere üret, döngüde tekrar kullan
 
         while (true)
         {
@@ -362,10 +379,9 @@ public class LaundryBot : MonoBehaviour
             }
 
             frameIndex = (frameIndex + 1) % blinkSprites.Length;
-            yield return new WaitForSeconds(frameDuration);
+            yield return _blinkWait;
         }
     }
-
     #endregion
 
     public void SetIdlePoint(Transform point)

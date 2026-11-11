@@ -28,12 +28,17 @@ public class SoundManager : MonoBehaviour
     private AudioClip _generatedLandClip;
     private AudioClip _generatedMachineLoadClip;
     private AudioClip _generatedFabricatorLaunchClip; // YENİ: Fabrikatör fırlatma sesi
+    private AudioClip _generatedFanMotorClip;
 
     private float _currentPitch;
     private float _lastCollectTime;
+
+    // Ses ayarı her slider hareketinde diske yazılmasın (mobilde takılma yapar)
+    private bool _volumeDirty;
+    private float _volumeSaveTime;
     private const int SampleRate = 44100;
 
-    private void Awake()
+  private void Awake()
     {
         if (Instance == null)
         {
@@ -46,22 +51,42 @@ public class SoundManager : MonoBehaviour
             return;
         }
 
-        if (sfxSource == null)
-            sfxSource = gameObject.AddComponent<AudioSource>();
-
-        if (pitchSfxSource == null)
-            pitchSfxSource = gameObject.AddComponent<AudioSource>();
+        if (sfxSource == null) sfxSource = gameObject.AddComponent<AudioSource>();
+        if (pitchSfxSource == null) pitchSfxSource = gameObject.AddComponent<AudioSource>();
 
         _sfxVolume = PlayerPrefs.GetFloat(SfxVolumeKey, 0.8f);
         ApplyVolume();
-
         _currentPitch = basePitch;
 
-        GenerateProceduralAudioClips();
+        // Senkron çalıştırmak yerine Coroutine ile karelere bölerek üret
+        StartCoroutine(GenerateProceduralAudioClipsRoutine());
+    }
+
+    private System.Collections.IEnumerator GenerateProceduralAudioClipsRoutine()
+    {
+        _generatedCollectClip = CreateCollectBubbleSound();
+        yield return null; // 1 frame bekle, CPU nefes alsın
+
+        _generatedDumpClip = CreateBasketDumpSound();
+        _generatedCashClip = CreateCashCoinSound();
+        yield return null;
+
+        _generatedUpgradeClip = CreateUpgradeFanfareSound();
+        _generatedClickClip = CreateButtonClickSound();
+        yield return null;
+
+        _generatedLandClip = CreateLandThudSound();
+        _generatedMachineLoadClip = CreateMachineLoadSound();
+        yield return null;
+
+        _generatedFabricatorLaunchClip = CreateFabricatorLaunchSound();
+        _generatedFanMotorClip = CreateFanMotorSound();
     }
 
     private void Update()
     {
+        if (_volumeDirty && Time.unscaledTime >= _volumeSaveTime) FlushVolume();
+
         if (Time.time - _lastCollectTime > pitchResetTime && _currentPitch > basePitch)
         {
             _currentPitch = Mathf.MoveTowards(_currentPitch, basePitch, Time.deltaTime * 3f);
@@ -74,7 +99,25 @@ public class SoundManager : MonoBehaviour
         ApplyVolume();
 
         PlayerPrefs.SetFloat(SfxVolumeKey, _sfxVolume);
+        _volumeDirty = true;
+        _volumeSaveTime = Time.unscaledTime + 0.5f;
+    }
+
+    private void FlushVolume()
+    {
+        if (!_volumeDirty) return;
+        _volumeDirty = false;
         PlayerPrefs.Save();
+    }
+
+    private void OnApplicationPause(bool paused)
+    {
+        if (paused) FlushVolume();
+    }
+
+    private void OnApplicationQuit()
+    {
+        FlushVolume();
     }
 
     private void ApplyVolume()
@@ -84,18 +127,6 @@ public class SoundManager : MonoBehaviour
     }
 
     #region Prosedürel Ses Sentezleyiciler
-
-    private void GenerateProceduralAudioClips()
-    {
-        _generatedCollectClip = CreateCollectBubbleSound();
-        _generatedDumpClip = CreateBasketDumpSound();
-        _generatedCashClip = CreateCashCoinSound();
-        _generatedUpgradeClip = CreateUpgradeFanfareSound();
-        _generatedClickClip = CreateButtonClickSound();
-        _generatedLandClip = CreateLandThudSound();
-        _generatedMachineLoadClip = CreateMachineLoadSound();
-        _generatedFabricatorLaunchClip = CreateFabricatorLaunchSound();
-    }
 
     // 1. Çamaşır Alma: Tokluğu azaltılmış, daha hafif, berrak ve çıtır baloncuk "Pop"
     private AudioClip CreateCollectBubbleSound()
@@ -403,6 +434,54 @@ public class SoundManager : MonoBehaviour
         sfxSource.PlayOneShot(_generatedFabricatorLaunchClip);
         sfxSource.pitch = prevPitch;
     }
+// RAM'de sentezlenecek ses klipleri listene ekle:
+    
 
+    // GenerateProceduralAudioClips() metodu içine ekle:
+    
+
+    // Yeni Prosedürel Fan Sesi Metodu
+    private AudioClip CreateFanMotorSound()
+    {
+        // 1 saniyelik, sürekli tekrar edebilen (loop) bir motor uğultusu yaratır
+        float duration = 1.0f;
+        int sampleCount = Mathf.RoundToInt(SampleRate * duration);
+        float[] samples = new float[sampleCount];
+
+        System.Random rnd = new System.Random();
+
+        float subFreq = 45f;   // Kalın uğultu (Motor gövdesi)
+        float bladeFreq = 120f; // Pervane dönüş sesi (Rüzgar)
+
+        for (int i = 0; i < sampleCount; i++)
+        {
+            float t = (float)i / sampleCount;
+
+            // 1. Motorun Sub-Bass Uğultusu
+            float subBass = Mathf.Sin(2f * Mathf.PI * subFreq * (i / (float)SampleRate));
+
+            // 2. Pervanenin Havayı Kesme Sesi (Testere dişi ve hafif dalgalanmalı)
+            float bladeCut = Mathf.Sin(2f * Mathf.PI * bladeFreq * (i / (float)SampleRate));
+            float bladeWobble = Mathf.Sin(2f * Mathf.PI * 4f * t); // Saniyede 4 kez hafif dalgalanma
+
+            // 3. Rüzgar Fısıltısı (Filtrelenmiş Beyaz Gürültü)
+            float windNoise = ((float)rnd.NextDouble() * 2f - 1f) * 0.15f;
+
+            // Hepsini Harmanla
+            float sample = (subBass * 0.4f) + (bladeCut * (0.3f + (bladeWobble * 0.1f))) + windNoise;
+
+            samples[i] = Mathf.Clamp(sample * 0.35f, -1f, 1f);
+        }
+
+        AudioClip clip = AudioClip.Create("Synth_FanMotor", sampleCount, 1, SampleRate, false);
+        clip.SetData(samples, 0);
+        return clip;
+    }
+
+    // Fan.cs'nin sesi alabilmesi için Public Getter
+    public AudioClip GetFanMotorClip()
+    {
+        return _generatedFanMotorClip;
+    }
     #endregion
 }

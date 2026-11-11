@@ -8,14 +8,14 @@ using UnityEngine.UI;
 
 public class GameManagerUI : MonoBehaviour
 {
-    
     [Header("UI Text References")]
     [SerializeField] private TextMeshProUGUI cashText;
     [SerializeField] private TextMeshProUGUI detergentText; 
-[Header("Character Purchase UI")]
+
+    [Header("Character Purchase UI")]
     [SerializeField] private Button characterPurchaseButton;
     [SerializeField] private TextMeshProUGUI characterCostText; 
-    [SerializeField] private TextMeshProUGUI characterCountText; // YENİ: Sayac Text'i (Örn: 2/5)
+    [SerializeField] private TextMeshProUGUI characterCountText; 
     private int _currentCharacterCost = 0;
     private Vector3 _charButtonOriginalPos;
     private Color _charButtonOriginalTextColor = Color.white;
@@ -24,7 +24,7 @@ public class GameManagerUI : MonoBehaviour
     [Header("Baby Purchase UI")]
     [SerializeField] private Button babyPurchaseButton;
     [SerializeField] private TextMeshProUGUI babyCostText;
-    [SerializeField] private TextMeshProUGUI babyCountText; // YENİ
+    [SerializeField] private TextMeshProUGUI babyCountText; 
     private int _currentBabyCost = 0;
     private Vector3 _babyButtonOriginalPos;
     private Color _babyButtonOriginalTextColor = Color.white;
@@ -33,7 +33,7 @@ public class GameManagerUI : MonoBehaviour
     [Header("Girl Purchase UI")]
     [SerializeField] private Button girlPurchaseButton;
     [SerializeField] private TextMeshProUGUI girlCostText;
-    [SerializeField] private TextMeshProUGUI girlCountText; // YENİ
+    [SerializeField] private TextMeshProUGUI girlCountText; 
     private int _currentGirlCost = 0;
     private Vector3 _girlButtonOriginalPos;
     private Color _girlButtonOriginalTextColor = Color.white;
@@ -42,7 +42,7 @@ public class GameManagerUI : MonoBehaviour
     [Header("Tiger Purchase UI")]
     [SerializeField] private Button tigerPurchaseButton;
     [SerializeField] private TextMeshProUGUI tigerCostText;
-    [SerializeField] private TextMeshProUGUI tigerCountText; // YENİ
+    [SerializeField] private TextMeshProUGUI tigerCountText; 
     private int _currentTigerCost = 0;
     private Vector3 _tigerButtonOriginalPos;
     private Color _tigerButtonOriginalTextColor = Color.white;
@@ -51,7 +51,7 @@ public class GameManagerUI : MonoBehaviour
     [Header("AirCraft Purchase UI")]
     [SerializeField] private Button airCraftPurchaseButton;
     [SerializeField] private TextMeshProUGUI airCraftCostText;
-    [SerializeField] private TextMeshProUGUI airCraftCountText; // YENİ
+    [SerializeField] private TextMeshProUGUI airCraftCountText; 
     private int _currentAirCraftCost = 0;
     private Vector3 _airCraftButtonOriginalPos;
     private Color _airCraftButtonOriginalTextColor = Color.white;
@@ -102,6 +102,51 @@ public class GameManagerUI : MonoBehaviour
     private Vector3 _fabricatorButtonOriginalPos;
     private Color _fabricatorButtonOriginalTextColor = Color.white;
 
+    [Header("Dryer Fan Purchase UI")]
+    [SerializeField] private Button buyFanButton;
+    [SerializeField] private TextMeshProUGUI buyFanCostText;
+    [SerializeField] private GameObject fanLockOverlay; 
+    private int _currentFanCost = 0;
+    private Coroutine _fanFeedbackCoroutine;
+    private Vector3 _fanButtonOriginalPos;
+    private Color _fanButtonOriginalTextColor = Color.white;
+
+    [Header("Catapult Purchase UI")]
+    [SerializeField] private Button buyCatapultButton;
+    [SerializeField] private TextMeshProUGUI buyCatapultCostText;
+    [SerializeField] private GameObject catapultLockOverlay; 
+    private int _currentCatapultCost = 0;
+    private Coroutine _catapultFeedbackCoroutine;
+    private Vector3 _catapultButtonOriginalPos;
+    private Color _catapultButtonOriginalTextColor = Color.white;
+
+    [Header("Transfer Machine Purchase UI")]
+    [SerializeField] private Button buyTransferMachineButton;
+    [SerializeField] private TextMeshProUGUI buyTransferMachineCostText;
+    [SerializeField] private GameObject transferMachineLockOverlay;
+    private int _currentTransferMachineCost = 0;
+    private Coroutine _transferMachineFeedbackCoroutine;
+    private Vector3 _transferMachineButtonOriginalPos;
+    private Color _transferMachineButtonOriginalTextColor = Color.white;
+
+    [Header("Iron Purchase UI")]
+    [SerializeField] private Button buyIronButton;
+    [SerializeField] private TextMeshProUGUI buyIronCostText;
+    [SerializeField] private GameObject ironLockOverlay;
+    private int _currentIronCost = 0;
+    private Coroutine _ironFeedbackCoroutine;
+    private Vector3 _ironButtonOriginalPos;
+    private Color _ironButtonOriginalTextColor = Color.white;
+
+    [Header("Packaging Machine Purchase UI")]
+    [SerializeField] private Button buyPackagingButton;
+    [SerializeField] private TextMeshProUGUI buyPackagingCostText;
+    [SerializeField] private GameObject packagingLockOverlay;
+    private int _currentPackagingCost = 0;
+    private Coroutine _packagingFeedbackCoroutine;
+    private Vector3 _packagingButtonOriginalPos;
+    private Color _packagingButtonOriginalTextColor = Color.white;
+
     public GameObject SkillBack;
 
     [Header("Skill Tree Toggle & Close Buttons")]
@@ -112,7 +157,7 @@ public class GameManagerUI : MonoBehaviour
     [SerializeField] private string skillTreeCloseText = "Close (S)";
 
     [Header("Stats UI References")]
-    [SerializeField] private TextMeshProUGUI playTimeText;           
+    [SerializeField] private TextMeshProUGUI playTimeText;              
     [SerializeField] private TextMeshProUGUI totalCollectedText;     
 
     [Header("Level & XP UI References (Optional)")]
@@ -164,6 +209,11 @@ public class GameManagerUI : MonoBehaviour
         DisableButtonNavigation(airCraftPurchaseButton);
         DisableButtonNavigation(buyMachineButton);
         DisableButtonNavigation(buyFabricatorButton);
+        DisableButtonNavigation(buyFanButton);
+        DisableButtonNavigation(buyCatapultButton);
+        DisableButtonNavigation(buyTransferMachineButton);
+        DisableButtonNavigation(buyIronButton);
+        DisableButtonNavigation(buyPackagingButton);
         DisableButtonNavigation(skillTreeToggleButton);
         DisableButtonNavigation(skillTreeCloseButton);
     }
@@ -265,6 +315,46 @@ public class GameManagerUI : MonoBehaviour
         }
         if (buyFabricatorCostText != null) _fabricatorButtonOriginalTextColor = buyFabricatorCostText.color;
 
+        if (buyFanButton != null)
+        {
+            _fanButtonOriginalPos = buyFanButton.transform.localPosition;
+            buyFanButton.onClick.RemoveListener(OnBuyFanButtonClick);
+            buyFanButton.onClick.AddListener(OnBuyFanButtonClick);
+        }
+        if (buyFanCostText != null) _fanButtonOriginalTextColor = buyFanCostText.color;
+
+        if (buyCatapultButton != null)
+        {
+            _catapultButtonOriginalPos = buyCatapultButton.transform.localPosition;
+            buyCatapultButton.onClick.RemoveListener(OnBuyCatapultButtonClick);
+            buyCatapultButton.onClick.AddListener(OnBuyCatapultButtonClick);
+        }
+        if (buyCatapultCostText != null) _catapultButtonOriginalTextColor = buyCatapultCostText.color;
+
+        if (buyTransferMachineButton != null)
+        {
+            _transferMachineButtonOriginalPos = buyTransferMachineButton.transform.localPosition;
+            buyTransferMachineButton.onClick.RemoveListener(OnBuyTransferMachineButtonClick);
+            buyTransferMachineButton.onClick.AddListener(OnBuyTransferMachineButtonClick);
+        }
+        if (buyTransferMachineCostText != null) _transferMachineButtonOriginalTextColor = buyTransferMachineCostText.color;
+
+        if (buyIronButton != null)
+        {
+            _ironButtonOriginalPos = buyIronButton.transform.localPosition;
+            buyIronButton.onClick.RemoveListener(OnBuyIronButtonClick);
+            buyIronButton.onClick.AddListener(OnBuyIronButtonClick);
+        }
+        if (buyIronCostText != null) _ironButtonOriginalTextColor = buyIronCostText.color;
+
+        if (buyPackagingButton != null)
+        {
+            _packagingButtonOriginalPos = buyPackagingButton.transform.localPosition;
+            buyPackagingButton.onClick.RemoveListener(OnBuyPackagingButtonClick);
+            buyPackagingButton.onClick.AddListener(OnBuyPackagingButtonClick);
+        }
+        if (buyPackagingCostText != null) _packagingButtonOriginalTextColor = buyPackagingCostText.color;
+
         if (drawLaundryButton != null)
         {
             _drawButtonOriginalPos = drawLaundryButton.transform.localPosition;
@@ -339,6 +429,11 @@ public class GameManagerUI : MonoBehaviour
         UpdateDrawLaundryUI();
         UpdateMachineShopUI();
         UpdateFabricatorShopUI();
+        UpdateFanShopUI();
+        UpdateCatapultShopUI();
+        UpdateTransferMachineShopUI();
+        UpdateIronShopUI();
+        UpdatePackagingShopUI();
     }
 
     private IEnumerator RefreshAllCostsNextFrameRoutine()
@@ -377,6 +472,11 @@ public class GameManagerUI : MonoBehaviour
         CharacterManager.OnAnyCharacterCostChanged += HandleCharacterCostChanged;
         SkillTreeManager.OnSkillDataReady += HandleSkillDataReady;
         FabricatorManager.OnFabricatorPurchased += UpdateFabricatorShopUI;
+        FanManager.OnFanPurchased += UpdateFanShopUI;
+        CatapultManager.OnCatapultPurchased += UpdateCatapultShopUI;
+        TransferMachineManager.OnTransferMachinePurchased += UpdateTransferMachineShopUI;
+        IronManager.OnIronPurchased += UpdateIronShopUI;
+        PackagingManager.OnPackagingPurchased += UpdatePackagingShopUI;
     }
 
     void OnDisable()
@@ -391,12 +491,22 @@ public class GameManagerUI : MonoBehaviour
         CharacterManager.OnAnyCharacterCostChanged -= HandleCharacterCostChanged;
         SkillTreeManager.OnSkillDataReady -= HandleSkillDataReady;
         FabricatorManager.OnFabricatorPurchased -= UpdateFabricatorShopUI;
+        FanManager.OnFanPurchased -= UpdateFanShopUI;
+        CatapultManager.OnCatapultPurchased -= UpdateCatapultShopUI;
+        TransferMachineManager.OnTransferMachinePurchased -= UpdateTransferMachineShopUI;
+        IronManager.OnIronPurchased -= UpdateIronShopUI;
+        PackagingManager.OnPackagingPurchased -= UpdatePackagingShopUI;
     }
 
     private void HandleSkillDataReady()
     {
         UpdateMachineShopUI();
         UpdateFabricatorShopUI();
+        UpdateFanShopUI();
+        UpdateCatapultShopUI();
+        UpdateTransferMachineShopUI();
+        UpdateIronShopUI();
+        UpdatePackagingShopUI();
     }
 
     private void HandleCharacterCostChanged(string typeId, int newCost)
@@ -422,9 +532,6 @@ public class GameManagerUI : MonoBehaviour
     {
         if (totalCollectedText != null) totalCollectedText.text = $"Collected: {totalCount}";
     }
-
-    // --- AKTİF/MAX FORMATLI KARAKTER UI GÜNCELLEMELERİ ---
-    
 
     private void UpdateCharacterCostUI(int newCost)
     {
@@ -473,17 +580,14 @@ public class GameManagerUI : MonoBehaviour
         bool hasLimit = maxLimit > 0;
         bool isMaxed = hasLimit && currentCount >= maxLimit;
 
-        // 1. Buton tıklanabilirlik kontrolü
         if (btn != null) btn.interactable = !isMaxed;
 
-        // 2. Sayaç UI Metni (Ayrı kutu)
         if (countText != null)
         {
             countText.text = hasLimit ? $"{currentCount}/{maxLimit}" : $"{currentCount}";
             countText.color = isMaxed ? Color.red : Color.white;
         }
 
-        // 3. Fiyat UI Metni (Geri bildirim animasyonu oynamıyorsa güncelle)
         if (costText != null && feedbackCoroutine == null)
         {
             costText.color = origColor;
@@ -647,6 +751,272 @@ public class GameManagerUI : MonoBehaviour
         }
     }
 
+    public void UpdateFanShopUI()
+    {
+        if (buyFanButton == null || FanManager.Instance == null) return;
+
+        int purchased = FanManager.Instance.PurchasedFanCount;
+        int max = FanManager.Instance.MaxFanCount;
+        bool isRoomUnlocked = FanManager.Instance.IsDryerRoomUnlocked;
+
+        if (!isRoomUnlocked)
+        {
+            if (fanLockOverlay != null) fanLockOverlay.SetActive(true);
+            if (buyFanCostText != null) buyFanCostText.text = "ROOM LOCKED";
+            buyFanButton.interactable = false;
+        }
+        else if (purchased >= max)
+        {
+            if (fanLockOverlay != null) fanLockOverlay.SetActive(false);
+            if (buyFanCostText != null) buyFanCostText.text = "MAXED";
+            buyFanButton.interactable = false;
+        }
+        else
+        {
+            if (fanLockOverlay != null) fanLockOverlay.SetActive(false);
+            _currentFanCost = FanManager.Instance.GetNextCost();
+            if (buyFanCostText != null) buyFanCostText.text = $"${_currentFanCost}";
+            buyFanButton.interactable = true;
+        }
+    }
+
+    public void UpdateCatapultShopUI()
+    {
+        if (buyCatapultButton == null || CatapultManager.Instance == null) return;
+
+        int purchased = CatapultManager.Instance.PurchasedCatapultCount;
+        int max = CatapultManager.Instance.MaxCatapultCount;
+        bool isRoomUnlocked = CatapultManager.Instance.IsRoomUnlocked;
+
+        if (!isRoomUnlocked)
+        {
+            if (catapultLockOverlay != null) catapultLockOverlay.SetActive(true);
+            if (buyCatapultCostText != null) buyCatapultCostText.text = "ROOM LOCKED";
+            buyCatapultButton.interactable = false;
+        }
+        else if (purchased >= max)
+        {
+            if (catapultLockOverlay != null) catapultLockOverlay.SetActive(false);
+            if (buyCatapultCostText != null) buyCatapultCostText.text = "MAXED";
+            buyCatapultButton.interactable = false;
+        }
+        else
+        {
+            if (catapultLockOverlay != null) catapultLockOverlay.SetActive(false);
+            _currentCatapultCost = CatapultManager.Instance.GetNextCost();
+            if (buyCatapultCostText != null) buyCatapultCostText.text = $"${_currentCatapultCost}";
+            buyCatapultButton.interactable = true;
+        }
+    }
+
+    public void UpdateTransferMachineShopUI()
+    {
+        if (buyTransferMachineButton == null || TransferMachineManager.Instance == null) return;
+
+        int purchased = TransferMachineManager.Instance.PurchasedCount;
+        int max = TransferMachineManager.Instance.MaxMachineCount;
+        bool isRoomUnlocked = TransferMachineManager.Instance.IsDryerRoomUnlocked;
+
+        if (!isRoomUnlocked)
+        {
+            if (transferMachineLockOverlay != null) transferMachineLockOverlay.SetActive(true);
+            if (buyTransferMachineCostText != null) buyTransferMachineCostText.text = "ROOM LOCKED";
+            buyTransferMachineButton.interactable = false;
+        }
+        else if (purchased >= max)
+        {
+            if (transferMachineLockOverlay != null) transferMachineLockOverlay.SetActive(false);
+            if (buyTransferMachineCostText != null) buyTransferMachineCostText.text = "MAXED";
+            buyTransferMachineButton.interactable = false;
+        }
+        else
+        {
+            if (transferMachineLockOverlay != null) transferMachineLockOverlay.SetActive(false);
+            _currentTransferMachineCost = TransferMachineManager.Instance.GetNextCost();
+            if (buyTransferMachineCostText != null) buyTransferMachineCostText.text = $"${_currentTransferMachineCost}";
+            buyTransferMachineButton.interactable = true;
+        }
+    }
+
+    public void UpdateIronShopUI()
+    {
+        if (buyIronButton == null || IronManager.Instance == null) return;
+
+        int purchased = IronManager.Instance.PurchasedCount;
+        int max = IronManager.Instance.MaxIronLimit;
+
+        if (purchased >= max)
+        {
+            if (ironLockOverlay != null) ironLockOverlay.SetActive(false);
+            if (buyIronCostText != null) buyIronCostText.text = "MAXED";
+            buyIronButton.interactable = false;
+        }
+        else
+        {
+            if (ironLockOverlay != null) ironLockOverlay.SetActive(false);
+            _currentIronCost = IronManager.Instance.GetNextCost();
+            if (buyIronCostText != null) buyIronCostText.text = $"${_currentIronCost}";
+            buyIronButton.interactable = true;
+        }
+    }
+
+    public void UpdatePackagingShopUI()
+    {
+        if (buyPackagingButton == null || PackagingManager.Instance == null) return;
+
+        bool isUnlocked = PackagingManager.Instance.IsUnlocked;
+
+        if (isUnlocked)
+        {
+            if (packagingLockOverlay != null) packagingLockOverlay.SetActive(false);
+            if (buyPackagingCostText != null) buyPackagingCostText.text = "UNLOCKED";
+            buyPackagingButton.interactable = false;
+        }
+        else
+        {
+            if (packagingLockOverlay != null) packagingLockOverlay.SetActive(false);
+            _currentPackagingCost = PackagingManager.Instance.GetCost();
+            if (buyPackagingCostText != null) buyPackagingCostText.text = $"${_currentPackagingCost}";
+            buyPackagingButton.interactable = true;
+        }
+    }
+
+    public void OnBuyPackagingButtonClick()
+    {
+        DeselectClickedButton();
+        if (GameManager.Instance == null || PackagingManager.Instance == null) return;
+
+        if (PackagingManager.Instance.CanBuy())
+        {
+            bool success = PackagingManager.Instance.TryBuyPackagingRoom();
+            if (success)
+            {
+                if (_packagingFeedbackCoroutine != null) StopCoroutine(_packagingFeedbackCoroutine);
+                _packagingFeedbackCoroutine = StartCoroutine(ShowSuccessRoutine(buyPackagingCostText, _packagingButtonOriginalTextColor, "OPENED!", () => {
+                    _packagingFeedbackCoroutine = null;
+                    UpdatePackagingShopUI();
+                }));
+            }
+        }
+        else
+        {
+            if (_packagingFeedbackCoroutine != null) StopCoroutine(_packagingFeedbackCoroutine);
+            _packagingFeedbackCoroutine = StartCoroutine(ShakeAndFailRoutine(buyPackagingButton, buyPackagingCostText, _packagingButtonOriginalTextColor, PackagingManager.Instance.GetCost(), () => {
+                _packagingFeedbackCoroutine = null;
+                UpdatePackagingShopUI();
+            }));
+        }
+    }
+
+    public void OnBuyIronButtonClick()
+    {
+        DeselectClickedButton();
+        if (GameManager.Instance == null || IronManager.Instance == null) return;
+
+        if (IronManager.Instance.CanBuyNext)
+        {
+            int cost = IronManager.Instance.GetNextCost();
+            bool success = IronManager.Instance.TryBuyNextIron();
+            if (success)
+            {
+                if (_ironFeedbackCoroutine != null) StopCoroutine(_ironFeedbackCoroutine);
+                _ironFeedbackCoroutine = StartCoroutine(ShowSuccessRoutine(buyIronCostText, _ironButtonOriginalTextColor, "ACQUIRED!", () => {
+                    _ironFeedbackCoroutine = null;
+                    UpdateIronShopUI();
+                }));
+            }
+            else
+            {
+                if (_ironFeedbackCoroutine != null) StopCoroutine(_ironFeedbackCoroutine);
+                _ironFeedbackCoroutine = StartCoroutine(ShakeAndFailRoutine(buyIronButton, buyIronCostText, _ironButtonOriginalTextColor, cost, () => {
+                    _ironFeedbackCoroutine = null;
+                    UpdateIronShopUI();
+                }));
+            }
+        }
+    }
+
+    public void OnBuyTransferMachineButtonClick()
+    {
+        DeselectClickedButton();
+        if (GameManager.Instance == null || TransferMachineManager.Instance == null) return;
+
+        if (TransferMachineManager.Instance.CanBuyNext())
+        {
+            bool success = TransferMachineManager.Instance.TryBuyNextTransferMachine();
+            if (success)
+            {
+                if (_transferMachineFeedbackCoroutine != null) StopCoroutine(_transferMachineFeedbackCoroutine);
+                _transferMachineFeedbackCoroutine = StartCoroutine(ShowSuccessRoutine(buyTransferMachineCostText, _transferMachineButtonOriginalTextColor, "INSTALLED!", () => {
+                    _transferMachineFeedbackCoroutine = null;
+                    UpdateTransferMachineShopUI();
+                }));
+            }
+        }
+        else
+        {
+            if (_transferMachineFeedbackCoroutine != null) StopCoroutine(_transferMachineFeedbackCoroutine);
+            _transferMachineFeedbackCoroutine = StartCoroutine(ShakeAndFailRoutine(buyTransferMachineButton, buyTransferMachineCostText, _transferMachineButtonOriginalTextColor, TransferMachineManager.Instance.GetNextCost(), () => {
+                _transferMachineFeedbackCoroutine = null;
+                UpdateTransferMachineShopUI();
+            }));
+        }
+    }
+
+    public void OnBuyCatapultButtonClick()
+    {
+        DeselectClickedButton();
+        if (GameManager.Instance == null || CatapultManager.Instance == null) return;
+
+        if (CatapultManager.Instance.CanBuyNext())
+        {
+            bool success = CatapultManager.Instance.TryBuyNextCatapult();
+            if (success)
+            {
+                if (_catapultFeedbackCoroutine != null) StopCoroutine(_catapultFeedbackCoroutine);
+                _catapultFeedbackCoroutine = StartCoroutine(ShowSuccessRoutine(buyCatapultCostText, _catapultButtonOriginalTextColor, "BUILT!", () => {
+                    _catapultFeedbackCoroutine = null;
+                    UpdateCatapultShopUI();
+                }));
+            }
+        }
+        else
+        {
+            if (_catapultFeedbackCoroutine != null) StopCoroutine(_catapultFeedbackCoroutine);
+            _catapultFeedbackCoroutine = StartCoroutine(ShakeAndFailRoutine(buyCatapultButton, buyCatapultCostText, _catapultButtonOriginalTextColor, CatapultManager.Instance.GetNextCost(), () => {
+                _catapultFeedbackCoroutine = null;
+                UpdateCatapultShopUI();
+            }));
+        }
+    }
+
+    public void OnBuyFanButtonClick()
+    {
+        DeselectClickedButton();
+        if (GameManager.Instance == null || FanManager.Instance == null) return;
+
+        if (FanManager.Instance.CanBuyNext())
+        {
+            bool success = FanManager.Instance.TryBuyNextFan();
+            if (success)
+            {
+                if (_fanFeedbackCoroutine != null) StopCoroutine(_fanFeedbackCoroutine);
+                _fanFeedbackCoroutine = StartCoroutine(ShowSuccessRoutine(buyFanCostText, _fanButtonOriginalTextColor, "INSTALLED!", () => {
+                    _fanFeedbackCoroutine = null;
+                    UpdateFanShopUI();
+                }));
+            }
+        }
+        else
+        {
+            if (_fanFeedbackCoroutine != null) StopCoroutine(_fanFeedbackCoroutine);
+            _fanFeedbackCoroutine = StartCoroutine(ShakeAndFailRoutine(buyFanButton, buyFanCostText, _fanButtonOriginalTextColor, FanManager.Instance.GetNextCost(), () => {
+                _fanFeedbackCoroutine = null;
+                UpdateFanShopUI();
+            }));
+        }
+    }
+
     public void OnBuyFabricatorButtonClick()
     {
         DeselectClickedButton();
@@ -758,6 +1128,11 @@ public class GameManagerUI : MonoBehaviour
         {
             UpdateMachineShopUI();
             UpdateFabricatorShopUI();
+            UpdateFanShopUI();
+            UpdateCatapultShopUI();
+            UpdateTransferMachineShopUI();
+            UpdateIronShopUI();
+            UpdatePackagingShopUI();
         }
     }
 
@@ -807,6 +1182,11 @@ public class GameManagerUI : MonoBehaviour
             }
             UpdateMachineShopUI();
             UpdateFabricatorShopUI();
+            UpdateFanShopUI();
+            UpdateCatapultShopUI();
+            UpdateTransferMachineShopUI();
+            UpdateIronShopUI();
+            UpdatePackagingShopUI();
         }
 
         if (EnvironmentVisibilityController.Instance != null)
@@ -884,7 +1264,6 @@ public class GameManagerUI : MonoBehaviour
         }
     }
 
-    
     public void OnCharacterPurchaseButtonClick()
     {
         TryBuyCharacterGeneric("Worker", characterPurchaseButton, characterCostText, _charButtonOriginalTextColor, 

@@ -256,7 +256,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -822907743
-  m_SortingLayer: 6
+  m_SortingLayer: 8
   m_SortingOrder: 1
   m_Sprite: {fileID: -394591486901757920, guid: 8da467b14a9fb5d4cbd974ce0b630f35, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -304,7 +304,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   minX: -23.82
-  maxX: 24.7
+  maxX: 30.8
   moveSpeed: 5
   spriteRenderer: {fileID: 1902988638444369715}
   walkFrames:
@@ -332,10 +332,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   typeData: {fileID: 11400000, guid: 715af8a3f7623af41a712871a65c7703, type: 2}
   minDropX: -22.7
-  maxDropX: 19.8
+  maxDropX: 30.8
   minDropY: -10
   maxDropY: -1.04
   autoThrow: 1
+  goldenLaundryPrefab: {fileID: 0}
+  baseGoldenChance: 0.005
+  airdropSupplyCratePrefab: {fileID: 0}
+  airdropCooldown: 30
+  baseCrateChance: 0.015
+  oilDropPrefab: {fileID: 0}
+  baseOilDropChance: 0.03
   visualTransform: {fileID: 8648891187101193698}
   squashAmount: 0.22
   baseSquashDuration: 0.22

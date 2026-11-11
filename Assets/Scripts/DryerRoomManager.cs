@@ -29,23 +29,17 @@ public class DryerRoomManager : MonoBehaviour
 
         LoadData();
         UpdateDisplay();
-        Debug.Log("<color=yellow>[DRYER ROOM]</color> Sistem uyandı. Depoda: " + storedWetLaundries.Count + " çamaşır var.");
     }
 
     public void ReceiveSingleLaundry(LaundryItemData item)
     {
         if (item == null) return;
-        Debug.Log($"<color=yellow>[DRYER ROOM]</color> {item.assetName} Depoya ULAŞTI VE EKLENDİ!");
 
         item.cachedData = FindLaundryDataByName(item.assetName);
         storedWetLaundries.Add(item);
 
         UpdateDisplay();
-        
-        // FPS ÇÖZÜMÜ: Sürekli diske kaydetme işlemini (PlayerPrefs.Save) buradan sildik. 
-        // Sadece belleğe (RAM'e) yazıyoruz.
-        SaveWrapper wrapper = new SaveWrapper { items = storedWetLaundries };
-        PlayerPrefs.SetString(SAVE_KEY, JsonUtility.ToJson(wrapper));
+        // CPU Katili Olan JsonUtility.ToJson & PlayerPrefs.SetString BURADAN KALDIRILDI.
     }
 
     public LaundryItemData PullNextLaundry()
@@ -56,11 +50,6 @@ public class DryerRoomManager : MonoBehaviour
             storedWetLaundries.RemoveAt(0);
 
             UpdateDisplay();
-            
-            SaveWrapper wrapper = new SaveWrapper { items = storedWetLaundries };
-            PlayerPrefs.SetString(SAVE_KEY, JsonUtility.ToJson(wrapper));
-            
-            Debug.Log($"<color=yellow>[DRYER ROOM]</color> {item.assetName} depodan çekildi! Kalan: {storedWetLaundries.Count}");
             return item;
         }
         return null;
@@ -79,10 +68,9 @@ public class DryerRoomManager : MonoBehaviour
 
     public void SaveDataToDisk()
     {
-        Debug.Log("<color=yellow>[DRYER ROOM]</color> Çamaşır deposu diske kaydedildi.");
         SaveWrapper wrapper = new SaveWrapper { items = storedWetLaundries };
         PlayerPrefs.SetString(SAVE_KEY, JsonUtility.ToJson(wrapper));
-        PlayerPrefs.Save(); // Asıl ağırlık yapan fonksiyon bu, sadece oyun kapanırken çalışacak.
+        PlayerPrefs.Save();
     }
 
     public void LoadData()

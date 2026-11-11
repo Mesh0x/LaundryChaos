@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 1589997513261140883}
   - component: {fileID: -3856751371816430504}
   - component: {fileID: 8777317104885164420}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Socks
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76,7 +76,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1468921179
-  m_SortingLayer: 3
+  m_SortingLayer: 5
   m_SortingOrder: 15
   m_Sprite: {fileID: -195823411638349009, guid: 206f471b17020c848b2a538a66bef579, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -87,7 +87,7 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
-  m_MaskInteraction: 0
+  m_MaskInteraction: 2
   m_SpriteSortPoint: 0
 --- !u!114 &-3856751371816430504
 MonoBehaviour:
@@ -101,7 +101,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a1aef2dcbeab711449aacf6ea9e78e2f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  currentState: 0
+  dirtySprite: {fileID: 0}
+  wetSprite: {fileID: -1188881482395258971, guid: 38a54502939f7bd42b9c581c63e1bb37, type: 3}
+  drySprite: {fileID: 3934724449056812575, guid: 9c241253d60c1554bb6f339083c3d9c6, type: 3}
+  maxWetness: 100
+  ironQualityScore: 0
   floatingPopupPrefab: {fileID: 8494641188961038118, guid: 2f3ef3c93c7f0e341a4241c3334dd730, type: 3}
+  flyToTargetSpeed: 10
   BASE_GROUND_WAIT_DURATION: 1
 --- !u!61 &8777317104885164420
 BoxCollider2D:
@@ -141,7 +148,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.85, y: 0.945}
+    oldSize: {x: 0.77272725, y: 0.8590909}
     newSize: {x: 1.7, y: 1.89}
     adaptiveTilingThreshold: 0.5
     drawMode: 0

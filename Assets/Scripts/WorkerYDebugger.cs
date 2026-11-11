@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class WorkerYDebugger : MonoBehaviour
 {
-    private float _lockedY;
+  /*  private float _lockedY;
     private bool _initialized = false;
     private Vector3 _lastPos;
 
@@ -33,5 +33,5 @@ public class WorkerYDebugger : MonoBehaviour
         }
 
         _lastPos = transform.position;
-    }
+    }*/
 }

@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 7931932802447000245}
   - component: {fileID: 3789101599057302347}
   - component: {fileID: 8150735419657326457}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Parachute
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76,7 +76,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1468921179
-  m_SortingLayer: 3
+  m_SortingLayer: 5
   m_SortingOrder: 0
   m_Sprite: {fileID: -5441085814036155816, guid: b8194a8818690144bafbf0ea04f14135, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -87,7 +87,7 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
-  m_MaskInteraction: 0
+  m_MaskInteraction: 2
   m_SpriteSortPoint: 0
 --- !u!114 &3789101599057302347
 MonoBehaviour:
@@ -101,7 +101,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a1aef2dcbeab711449aacf6ea9e78e2f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  currentState: 0
+  dirtySprite: {fileID: 0}
+  wetSprite: {fileID: 0}
+  drySprite: {fileID: 0}
+  maxWetness: 100
+  ironQualityScore: 0
   floatingPopupPrefab: {fileID: 8494641188961038118, guid: 2f3ef3c93c7f0e341a4241c3334dd730, type: 3}
+  flyToTargetSpeed: 10
   BASE_GROUND_WAIT_DURATION: 5
 --- !u!61 &8150735419657326457
 BoxCollider2D:
