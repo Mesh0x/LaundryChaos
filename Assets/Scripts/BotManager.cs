@@ -30,7 +30,7 @@ public class BotManager : MonoBehaviour
     [SerializeField] private float newBotCostMultiplier = 1.55f;
 
     private const int MaxSpeedLevel = 5;
-    private const int MaxBotCount = 5;
+    private const int MaxBotCount = 10;
 
     private string SpeedLevelKey => $"Bot_Room_{roomId}_Speed_Level";
     private string BotCountKey => $"Bot_Room_{roomId}_Active_Count";

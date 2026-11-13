@@ -105,7 +105,12 @@ public class SkillData : ScriptableObject
 
         // --- 4. ODA: BANT & PAKETLEME SİSTEMİ ---
         ConveyorBeltSpeed           = 110,
-        PackagingSpeed              = 111
+        PackagingSpeed              = 111,
+        
+        // --- 5. ODA: KARGO ARACI SİSTEMİ ---
+        TruckDeliverySpeed          = 112,
+        TruckPayoutQuality          = 113,
+        AutoGarageDoor              = 114
     }
 
     [Header("Effect Settings")]
@@ -133,6 +138,12 @@ public class SkillData : ScriptableObject
         if (effectType == SkillEffectType.PackagingSpeed)
         {
             if (PackagingManager.Instance != null && !PackagingManager.Instance.IsUnlocked)
+                return false;
+        }
+        
+        if (effectType == SkillEffectType.TruckDeliverySpeed || effectType == SkillEffectType.TruckPayoutQuality || effectType == SkillEffectType.AutoGarageDoor)
+        {
+            if (CargoTruckManager.Instance != null && !CargoTruckManager.Instance.IsPurchased)
                 return false;
         }
 
@@ -178,7 +189,8 @@ public class SkillData : ScriptableObject
                effectType == SkillEffectType.MagnetCursor         ||
                effectType == SkillEffectType.BotMopCleaning       ||
                effectType == SkillEffectType.AutoIroning          ||
-               effectType == SkillEffectType.VentilatorAutoBlow;
+               effectType == SkillEffectType.VentilatorAutoBlow   ||
+               effectType == SkillEffectType.AutoGarageDoor;
     }
 
     public float CalculateTotalValue(int currentLevel)
@@ -221,6 +233,13 @@ public class SkillData : ScriptableObject
                 recommendedBaseCost = 1800; costGrowthMultiplier = 1.38f; break;
             case SkillEffectType.PackagingSpeed:
                 recommendedBaseCost = 2500; costGrowthMultiplier = 1.42f; break;
+                
+            case SkillEffectType.TruckDeliverySpeed:
+                recommendedBaseCost = 3000; costGrowthMultiplier = 1.45f; break;
+            case SkillEffectType.TruckPayoutQuality:
+                recommendedBaseCost = 3500; costGrowthMultiplier = 1.50f; break;
+            case SkillEffectType.AutoGarageDoor:
+                recommendedBaseCost = 2500; costGrowthMultiplier = 1.0f; break;
 
             case SkillEffectType.GoldenLaundryChance:
                 recommendedBaseCost = 300; costGrowthMultiplier = 1.45f; break;
@@ -369,6 +388,17 @@ public class SkillData : ScriptableObject
             float prog = (float)level / maxLvl;
             return (float)Math.Round(Mathf.Lerp(0.25f, 3.00f, prog), 2);
         }
+        
+        if (effectType == SkillEffectType.TruckDeliverySpeed)
+        {
+            return level; // 1 ile 5 arası
+        }
+        
+        if (effectType == SkillEffectType.TruckPayoutQuality)
+        {
+            float[] payouts = new float[] { 0.60f, 0.70f, 0.80f, 0.90f, 1.00f };
+            return payouts[Mathf.Clamp(level - 1, 0, payouts.Length - 1)];
+        }
 
         if (effectType == SkillEffectType.DirtyLaundryFabricator)
         {
@@ -508,6 +538,9 @@ public class SkillData : ScriptableObject
             SkillEffectType.IronDuration                => "Rapid Steam Press",
             SkillEffectType.ConveyorBeltSpeed           => "Overclocked Conveyor Belt",
             SkillEffectType.PackagingSpeed              => "Hydraulic Packaging Turbo",
+            SkillEffectType.TruckDeliverySpeed          => "Express Courier Logistics",
+            SkillEffectType.TruckPayoutQuality          => "Premium Shipping Contracts",
+            SkillEffectType.AutoGarageDoor              => "Automatic Garage Door Sensor",
             SkillEffectType.BotMopCleaning              => "Bot Sanitation Module",
             SkillEffectType.DirtyLaundryFabricator      => "Industrial Laundry Fabricator",
             SkillEffectType.FabricatorInterval          => "Conveyor Overclock",
@@ -577,6 +610,9 @@ public class SkillData : ScriptableObject
             SkillEffectType.IronDuration                => "Reduces active ironing scrub duration across 5 levels. At Level 1, irons rub briefly; at Level 5, pressing is instantaneous!",
             SkillEffectType.ConveyorBeltSpeed           => "Increases laundry transit velocity across the vertical wall conveyor belt by up to 250%.",
             SkillEffectType.PackagingSpeed              => "Accelerates garment intake, shortens hydraulic press duration, and speeds up packaged crate sliding.",
+            SkillEffectType.TruckDeliverySpeed          => "Improves truck logistics! Levels 1-5 increase truck movement speed by up to 80% and heavily reduce waiting delays.",
+            SkillEffectType.TruckPayoutQuality          => "Renegotiate your shipping contracts! Levels 1-5 gradually remove the shipping penalties, maximizing your final payload cash!",
+            SkillEffectType.AutoGarageDoor              => "Installs an automated scanner on your exterior garage door so the truck never has to wait for you to open it!",
             SkillEffectType.BotMopCleaning              => "Equips worker bots with mini scrubbing pads. When no laundry is available or machines are full, bots immediately wipe away dirty floor puddles!",
             SkillEffectType.DirtyLaundryFabricator      => "Constructs up to 3 giant industrial machines that synthesize and shoot endless dirty laundry onto the floor automatically!",
             SkillEffectType.FabricatorInterval          => "Overclocks the fabricator's exhaust pipes across 10 levels, drastically increasing laundry production speed.",
@@ -642,7 +678,9 @@ public class SkillData : ScriptableObject
         if (effectType == SkillEffectType.IronQuality || 
             effectType == SkillEffectType.IronDuration || 
             effectType == SkillEffectType.MachineDurability || 
-            effectType == SkillEffectType.GoldenLaundryDuration)
+            effectType == SkillEffectType.GoldenLaundryDuration ||
+            effectType == SkillEffectType.TruckDeliverySpeed ||
+            effectType == SkillEffectType.TruckPayoutQuality)
         {
             maxLevel = 5;
         }

@@ -147,6 +147,15 @@ public class GameManagerUI : MonoBehaviour
     private Vector3 _packagingButtonOriginalPos;
     private Color _packagingButtonOriginalTextColor = Color.white;
 
+    [Header("Cargo Truck Purchase UI")]
+    [SerializeField] private Button buyTruckButton;
+    [SerializeField] private TextMeshProUGUI buyTruckCostText;
+    [SerializeField] private GameObject truckLockOverlay;
+    private int _currentTruckCost = 0;
+    private Coroutine _truckFeedbackCoroutine;
+    private Vector3 _truckButtonOriginalPos;
+    private Color _truckButtonOriginalTextColor = Color.white;
+
     public GameObject SkillBack;
 
     [Header("Skill Tree Toggle & Close Buttons")]
@@ -214,6 +223,7 @@ public class GameManagerUI : MonoBehaviour
         DisableButtonNavigation(buyTransferMachineButton);
         DisableButtonNavigation(buyIronButton);
         DisableButtonNavigation(buyPackagingButton);
+        DisableButtonNavigation(buyTruckButton);
         DisableButtonNavigation(skillTreeToggleButton);
         DisableButtonNavigation(skillTreeCloseButton);
     }
@@ -355,6 +365,14 @@ public class GameManagerUI : MonoBehaviour
         }
         if (buyPackagingCostText != null) _packagingButtonOriginalTextColor = buyPackagingCostText.color;
 
+        if (buyTruckButton != null)
+        {
+            _truckButtonOriginalPos = buyTruckButton.transform.localPosition;
+            buyTruckButton.onClick.RemoveListener(OnBuyTruckButtonClick);
+            buyTruckButton.onClick.AddListener(OnBuyTruckButtonClick);
+        }
+        if (buyTruckCostText != null) _truckButtonOriginalTextColor = buyTruckCostText.color;
+
         if (drawLaundryButton != null)
         {
             _drawButtonOriginalPos = drawLaundryButton.transform.localPosition;
@@ -434,6 +452,7 @@ public class GameManagerUI : MonoBehaviour
         UpdateTransferMachineShopUI();
         UpdateIronShopUI();
         UpdatePackagingShopUI();
+        UpdateTruckShopUI();
     }
 
     private IEnumerator RefreshAllCostsNextFrameRoutine()
@@ -477,6 +496,7 @@ public class GameManagerUI : MonoBehaviour
         TransferMachineManager.OnTransferMachinePurchased += UpdateTransferMachineShopUI;
         IronManager.OnIronPurchased += UpdateIronShopUI;
         PackagingManager.OnPackagingPurchased += UpdatePackagingShopUI;
+        CargoTruckManager.OnTruckPurchased += UpdateTruckShopUI;
     }
 
     void OnDisable()
@@ -496,6 +516,7 @@ public class GameManagerUI : MonoBehaviour
         TransferMachineManager.OnTransferMachinePurchased -= UpdateTransferMachineShopUI;
         IronManager.OnIronPurchased -= UpdateIronShopUI;
         PackagingManager.OnPackagingPurchased -= UpdatePackagingShopUI;
+        CargoTruckManager.OnTruckPurchased -= UpdateTruckShopUI;
     }
 
     private void HandleSkillDataReady()
@@ -507,6 +528,7 @@ public class GameManagerUI : MonoBehaviour
         UpdateTransferMachineShopUI();
         UpdateIronShopUI();
         UpdatePackagingShopUI();
+        UpdateTruckShopUI();
     }
 
     private void HandleCharacterCostChanged(string typeId, int newCost)
@@ -860,16 +882,16 @@ public class GameManagerUI : MonoBehaviour
         }
     }
 
-    public void UpdatePackagingShopUI()
+   public void UpdatePackagingShopUI()
     {
         if (buyPackagingButton == null || PackagingManager.Instance == null) return;
 
-        bool isUnlocked = PackagingManager.Instance.IsUnlocked;
+        bool isMaxed = PackagingManager.Instance.IsMaxed;
 
-        if (isUnlocked)
+        if (isMaxed)
         {
             if (packagingLockOverlay != null) packagingLockOverlay.SetActive(false);
-            if (buyPackagingCostText != null) buyPackagingCostText.text = "UNLOCKED";
+            if (buyPackagingCostText != null) buyPackagingCostText.text = "MAXED";
             buyPackagingButton.interactable = false;
         }
         else
@@ -878,6 +900,61 @@ public class GameManagerUI : MonoBehaviour
             _currentPackagingCost = PackagingManager.Instance.GetCost();
             if (buyPackagingCostText != null) buyPackagingCostText.text = $"${_currentPackagingCost}";
             buyPackagingButton.interactable = true;
+        }
+    }
+
+    public void UpdateTruckShopUI()
+    {
+        if (buyTruckButton == null || CargoTruckManager.Instance == null) return;
+
+        bool packagingUnlocked = PackagingManager.Instance != null && PackagingManager.Instance.IsUnlocked;
+        bool isPurchased = CargoTruckManager.Instance.IsPurchased;
+
+        if (!packagingUnlocked)
+        {
+            if (truckLockOverlay != null) truckLockOverlay.SetActive(true);
+            if (buyTruckCostText != null) buyTruckCostText.text = "ROOM LOCKED";
+            buyTruckButton.interactable = false;
+        }
+        else if (isPurchased)
+        {
+            if (truckLockOverlay != null) truckLockOverlay.SetActive(false);
+            if (buyTruckCostText != null) buyTruckCostText.text = "ACQUIRED";
+            buyTruckButton.interactable = false;
+        }
+        else
+        {
+            if (truckLockOverlay != null) truckLockOverlay.SetActive(false);
+            _currentTruckCost = CargoTruckManager.Instance.GetCost();
+            if (buyTruckCostText != null) buyTruckCostText.text = $"${_currentTruckCost}";
+            buyTruckButton.interactable = true;
+        }
+    }
+
+    public void OnBuyTruckButtonClick()
+    {
+        DeselectClickedButton();
+        if (GameManager.Instance == null || CargoTruckManager.Instance == null) return;
+
+        if (CargoTruckManager.Instance.CanBuy())
+        {
+            bool success = CargoTruckManager.Instance.TryBuyTruck();
+            if (success)
+            {
+                if (_truckFeedbackCoroutine != null) StopCoroutine(_truckFeedbackCoroutine);
+                _truckFeedbackCoroutine = StartCoroutine(ShowSuccessRoutine(buyTruckCostText, _truckButtonOriginalTextColor, "ACQUIRED!", () => {
+                    _truckFeedbackCoroutine = null;
+                    UpdateTruckShopUI();
+                }));
+            }
+        }
+        else
+        {
+            if (_truckFeedbackCoroutine != null) StopCoroutine(_truckFeedbackCoroutine);
+            _truckFeedbackCoroutine = StartCoroutine(ShakeAndFailRoutine(buyTruckButton, buyTruckCostText, _truckButtonOriginalTextColor, CargoTruckManager.Instance.GetCost(), () => {
+                _truckFeedbackCoroutine = null;
+                UpdateTruckShopUI();
+            }));
         }
     }
 
@@ -1133,6 +1210,7 @@ public class GameManagerUI : MonoBehaviour
             UpdateTransferMachineShopUI();
             UpdateIronShopUI();
             UpdatePackagingShopUI();
+            UpdateTruckShopUI();
         }
     }
 
@@ -1187,6 +1265,7 @@ public class GameManagerUI : MonoBehaviour
             UpdateTransferMachineShopUI();
             UpdateIronShopUI();
             UpdatePackagingShopUI();
+            UpdateTruckShopUI();
         }
 
         if (EnvironmentVisibilityController.Instance != null)

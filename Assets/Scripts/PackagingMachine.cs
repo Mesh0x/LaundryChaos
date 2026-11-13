@@ -1,18 +1,27 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 
 public class PackagingMachine : MonoBehaviour
 {
     public static PackagingMachine Instance { get; private set; }
+    public static readonly List<PackagingMachine> AllMachines = new List<PackagingMachine>();
 
     [Header("Kilit / Oda Durumu")]
     [SerializeField] private bool isUnlockedByDefault = false;
     private bool _isRoomUnlocked = false;
     public bool IsRoomUnlocked => _isRoomUnlocked;
 
-    [Header("Paketleme Kapasitesi")]
+    [Header("Bağlı Konveyör Bandı")]
+    [Tooltip("Bu makine açıldığında birlikte aktif olacak konveyör bandı")]
+    [SerializeField] private ConveyorBeltMachine linkedBelt;
+    public ConveyorBeltMachine LinkedBelt => linkedBelt;
+
+    [Header("Paketleme & Tampon Kapasitesi")]
     [SerializeField] private int requiredClothesPerBox = 25;
+    [Tooltip("İçeride maksimum kaç çamaşır birikebilir? Doluysa yeni çamaşır kabul etmez.")]
+    [SerializeField] private int maxBufferCapacity = 50;
 
     [Header("Sürekli Çalışma Animasyonu (Kareler)")]
     [SerializeField] private SpriteRenderer machineRenderer;
@@ -43,6 +52,7 @@ public class PackagingMachine : MonoBehaviour
     [SerializeField] private AudioSource dropSfx;
 
     private int _currentBatchCount = 0;
+    private int _incomingInFlightCount = 0; // Yolda uçmakta/inmekte olan çamaşır sayısı
     private int _accumulatedCash = 0;
     private int _totalIronScore = 0;
     private bool _isDispensing = false;
@@ -52,32 +62,93 @@ public class PackagingMachine : MonoBehaviour
 
     public Transform EntryPoint => entryPoint != null ? entryPoint : transform;
 
+    /// <summary>
+    /// Makinenin kilidi açıksa ve maksimum kapasitesi dolmadıysa yeni çamaşır kabul edebilir.
+    /// </summary>
+    public bool CanAcceptLaundry
+    {
+        get
+        {
+            if (!_isRoomUnlocked) return false;
+            if (PalletZone.Instance != null && PalletZone.Instance.IsFull && (_currentBatchCount + _incomingInFlightCount) >= requiredClothesPerBox)
+                return false;
+
+            return (_currentBatchCount + _incomingInFlightCount) < maxBufferCapacity;
+        }
+    }
+
     private void Awake()
     {
         if (Instance == null) Instance = this;
-        else { Destroy(gameObject); return; }
+        if (!AllMachines.Contains(this)) AllMachines.Add(this);
 
         if (machineRenderer == null) machineRenderer = GetComponent<SpriteRenderer>();
+        if (linkedBelt == null) linkedBelt = GetComponentInChildren<ConveyorBeltMachine>(true);
+    }
+
+    private void OnDestroy()
+    {
+        AllMachines.Remove(this);
+        if (Instance == this)
+            Instance = AllMachines.Count > 0 ? AllMachines[0] : null;
     }
 
     private void Start()
     {
-        _isRoomUnlocked = PlayerPrefs.GetInt("PackagingRoom_Unlocked", isUnlockedByDefault ? 1 : 0) == 1;
+        if (isUnlockedByDefault && !_isRoomUnlocked)
+        {
+            SetRoomUnlocked(true);
+        }
         UpdateCounterUI();
     }
 
     public void SetRoomUnlocked(bool unlocked)
     {
         _isRoomUnlocked = unlocked;
-        PlayerPrefs.SetInt("PackagingRoom_Unlocked", unlocked ? 1 : 0);
-        PlayerPrefs.Save();
+        gameObject.SetActive(unlocked);
+
+        if (linkedBelt != null)
+        {
+            linkedBelt.gameObject.SetActive(unlocked);
+            linkedBelt.SetUnlocked(unlocked);
+        }
+
         UpdateCounterUI();
 
-        // Kilit açıldığında içeride 25 veya daha fazla birikmişse hemen paketle
         if (_isRoomUnlocked && _currentBatchCount >= requiredClothesPerBox && !_isDispensing)
         {
             StartCoroutine(DispenseBoxRoutine());
         }
+    }
+
+    /// <summary>
+    /// Ütülenen çamaşırlar için açık ve kapasitesi müsait olan en uygun makineyi bulur.
+    /// </summary>
+    public static PackagingMachine GetAvailableMachine()
+    {
+        for (int i = 0; i < AllMachines.Count; i++)
+        {
+            PackagingMachine m = AllMachines[i];
+            if (m != null && m.gameObject.activeInHierarchy && m.CanAcceptLaundry)
+            {
+                return m;
+            }
+        }
+        return null;
+    }
+
+    /// <summary>
+    /// Ütü masasından otomatik uçacak çamaşırın hedef bandını veya makine girişini verir.
+    /// </summary>
+    public static Transform GetAutoFlyTarget(out PackagingMachine targetMachine)
+    {
+        targetMachine = GetAvailableMachine();
+        if (targetMachine == null) return null;
+
+        if (targetMachine.linkedBelt != null && targetMachine.linkedBelt.IsUnlocked)
+            return targetMachine.linkedBelt.EntryPoint;
+
+        return targetMachine.EntryPoint;
     }
 
     private float GetSpeedMultiplier()
@@ -92,6 +163,8 @@ public class PackagingMachine : MonoBehaviour
 
     private void Update()
     {
+        if (!_isRoomUnlocked) return;
+
         if (workingFrames != null && workingFrames.Length > 0 && machineRenderer != null)
         {
             _frameTimer += Time.deltaTime;
@@ -107,9 +180,17 @@ public class PackagingMachine : MonoBehaviour
         }
     }
 
+    public bool TryReceiveLaundry(LaundryBomb laundry)
+    {
+        if (laundry == null || !CanAcceptLaundry) return false;
+        ReceiveLaundryFromBelt(laundry);
+        return true;
+    }
+
     public void ReceiveLaundryFromBelt(LaundryBomb laundry)
     {
         if (laundry == null) return;
+        _incomingInFlightCount++;
         StartCoroutine(ProcessIncomingLaundry(laundry));
     }
 
@@ -126,7 +207,11 @@ public class PackagingMachine : MonoBehaviour
         float dropDuration = 0.25f / speedMult;
         while (elapsed < dropDuration)
         {
-            if (laundry == null) yield break;
+            if (laundry == null)
+            {
+                _incomingInFlightCount = Mathf.Max(0, _incomingInFlightCount - 1);
+                yield break;
+            }
             elapsed += Time.deltaTime;
             float t = elapsed / dropDuration;
             Vector3 linear = Vector3.Lerp(startPos, inPos, t);
@@ -135,9 +220,15 @@ public class PackagingMachine : MonoBehaviour
             yield return null;
         }
 
+        if (laundry == null)
+        {
+            _incomingInFlightCount = Mathf.Max(0, _incomingInFlightCount - 1);
+            yield break;
+        }
+
         tr.position = inPos;
 
-        // 2. Giriş noktasında bekleme (Uzun tutuldu, skill ile kısalır)
+        // 2. Giriş noktasında bekleme
         float waitDur = baseEntryWaitDuration / speedMult;
         if (waitDur > 0.001f)
         {
@@ -149,7 +240,11 @@ public class PackagingMachine : MonoBehaviour
         float suckDur = baseSuckDuration / speedMult;
         while (elapsed < suckDur)
         {
-            if (laundry == null) yield break;
+            if (laundry == null)
+            {
+                _incomingInFlightCount = Mathf.Max(0, _incomingInFlightCount - 1);
+                yield break;
+            }
             elapsed += Time.deltaTime;
             float t = elapsed / suckDur;
             tr.position = Vector3.Lerp(inPos, chamberPos, t);
@@ -157,32 +252,34 @@ public class PackagingMachine : MonoBehaviour
             yield return null;
         }
 
-        int cash = laundry.ItemData != null ? laundry.ItemData.cashValue : 12;
-        _accumulatedCash += cash;
-        _totalIronScore += laundry.IronQualityScore;
-        _currentBatchCount++;
-        UpdateCounterUI();
+        _incomingInFlightCount = Mathf.Max(0, _incomingInFlightCount - 1);
 
-        if (dropSfx != null) dropSfx.Play();
+        if (laundry != null)
+        {
+            int cash = laundry.ItemData != null ? laundry.ItemData.cashValue : 12;
+            _accumulatedCash += cash;
+            _totalIronScore += laundry.IronQualityScore;
+            _currentBatchCount++;
+            UpdateCounterUI();
 
-        if (LaundryPool.Instance != null)
-            LaundryPool.Instance.Despawn(laundry.gameObject);
-        else
-            Destroy(laundry.gameObject);
+            if (dropSfx != null) dropSfx.Play();
 
-        // 4. KONTROL: Eğer oda açıksa ve 25'e ulaştıysa paketlemeyi başlat
-        // Oda kilitliyse çamaşırlar haznede beklemeye devam eder.
+            if (LaundryPool.Instance != null)
+                LaundryPool.Instance.Despawn(laundry.gameObject);
+            else
+                Destroy(laundry.gameObject);
+        }
+
         if (_isRoomUnlocked && _currentBatchCount >= requiredClothesPerBox && !_isDispensing)
         {
             StartCoroutine(DispenseBoxRoutine());
         }
     }
 
-  private IEnumerator DispenseBoxRoutine()
+    private IEnumerator DispenseBoxRoutine()
     {
         _isDispensing = true;
 
-        // 1. KONTROL: Prefab atanmış mı?
         if (boxPrefab == null)
         {
             Debug.LogError("<color=red>[PackagingMachine]</color> Box Prefab slotu Inspector'da BOŞ! Kutu spawn edilemiyor.");
@@ -190,12 +287,11 @@ public class PackagingMachine : MonoBehaviour
             yield break;
         }
 
-        // 2. PALET KONTROLÜ: Palet varsa ve doluysa bekle
         float waitTimeout = 0f;
         while (PalletZone.Instance != null && PalletZone.Instance.IsFull)
         {
             waitTimeout += 0.2f;
-            if (waitTimeout > 30f) break; // Sonsuz kilitlenmeyi önler
+            if (waitTimeout > 30f) break;
             yield return new WaitForSeconds(0.2f);
         }
 
@@ -203,20 +299,14 @@ public class PackagingMachine : MonoBehaviour
         Vector3 chamberPos = packingChamberPoint != null ? packingChamberPoint.position : transform.position;
         Vector3 dropPos = beltDropPoint != null ? beltDropPoint.position : chamberPos + Vector3.down * 0.8f;
         Vector3 exitPos = conveyorExitPoint != null ? conveyorExitPoint.position : dropPos + Vector3.right * 2.2f;
-        Vector3 slotTargetPos = exitPos + Vector3.right * 0.8f; // Fallback hedefi
+        Vector3 slotTargetPos = exitPos + Vector3.right * 0.8f;
 
-        // Palet varsa slot al, yoksa doğrudan çıkışa bırak
         if (PalletZone.Instance != null)
         {
             if (!PalletZone.Instance.TryGetNextAvailableSlot(out targetSlot, out var foundPos))
-            {
-                // Slot bulunamazsa bile akışı tıkama, yedek konuma at
                 slotTargetPos = exitPos;
-            }
             else
-            {
                 slotTargetPos = foundPos;
-            }
         }
 
         float speedMult = GetSpeedMultiplier();
@@ -226,26 +316,31 @@ public class PackagingMachine : MonoBehaviour
         if (packSteamPS != null) packSteamPS.Play();
         if (packAudio != null) packAudio.Play();
 
-        // Kutu Üretimi
+        int clothesUsed = Mathf.Min(_currentBatchCount, requiredClothesPerBox);
+        float batchRatio = (float)clothesUsed / Mathf.Max(1, _currentBatchCount);
+        int boxCash = Mathf.RoundToInt(_accumulatedCash * batchRatio);
+        int boxScore = Mathf.RoundToInt(_totalIronScore * batchRatio);
+
         GameObject boxObj = Instantiate(boxPrefab, chamberPos, Quaternion.identity);
         if (boxObj.TryGetComponent<PackedBox>(out var box))
         {
-            int avgQuality = Mathf.RoundToInt((float)_totalIronScore / Mathf.Max(1, requiredClothesPerBox));
-            box.LaunchToPallet(_accumulatedCash, avgQuality, dropPos, exitPos, targetSlot, slotTargetPos);
-        }
-        else
-        {
-            Debug.LogError("<color=red>[PackagingMachine]</color> Box Prefab üzerinde PackedBox.cs scripti bulunamadı!");
+            int avgQuality = Mathf.RoundToInt((float)boxScore / Mathf.Max(1, clothesUsed));
+            box.LaunchToPallet(boxCash, avgQuality, dropPos, exitPos, targetSlot, slotTargetPos);
         }
 
-        // Sayaçları ve kilidi sıfırla
-        _currentBatchCount = 0;
-        _accumulatedCash = 0;
-        _totalIronScore = 0;
+        _currentBatchCount = Mathf.Max(0, _currentBatchCount - clothesUsed);
+        _accumulatedCash = Mathf.Max(0, _accumulatedCash - boxCash);
+        _totalIronScore = Mathf.Max(0, _totalIronScore - boxScore);
         UpdateCounterUI();
 
         yield return new WaitForSeconds(0.1f / speedMult);
-        _isDispensing = false; // Kilidi kesin olarak kaldır
+        _isDispensing = false;
+
+        // Kalan çamaşırlar hala 25 veya üzerindeyse sıradaki koliyi hemen bas
+        if (_isRoomUnlocked && _currentBatchCount >= requiredClothesPerBox)
+        {
+            StartCoroutine(DispenseBoxRoutine());
+        }
     }
 
     private void UpdateCounterUI()
@@ -253,13 +348,11 @@ public class PackagingMachine : MonoBehaviour
         if (counterText != null)
         {
             if (!_isRoomUnlocked)
-            {
                 counterText.text = $"{_currentBatchCount} (LOCKED)";
-            }
+            else if (!CanAcceptLaundry)
+                counterText.text = $"{_currentBatchCount}/{requiredClothesPerBox} (FULL)";
             else
-            {
                 counterText.text = $"{_currentBatchCount}/{requiredClothesPerBox}";
-            }
         }
     }
 

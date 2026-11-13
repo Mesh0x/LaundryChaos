@@ -3,16 +3,28 @@ using UnityEngine;
 
 public class ConveyorBeltMachine : MonoBehaviour
 {
-    public static ConveyorBeltMachine Instance { get; private set; }
+    public static readonly List<ConveyorBeltMachine> AllBelts = new List<ConveyorBeltMachine>();
+
+    // KASITLI HATA: 3 bant var, tek "Instance" olamaz. Bunu kullanan her yer hep ilk banta gidiyordu.
+    // Derleme hatası veren satırları bul ve IronedDeliveryZone.Instance.GetClosestAvailableBelt(konum) ile değiştir.
+    [System.Obsolete("Birden fazla bant var, Instance kullanma. IronedDeliveryZone.Instance.GetClosestAvailableBelt(pos) kullan.", true)]
+    public static ConveyorBeltMachine Instance => null;
 
     [Header("Kilit / Oda Durumu")]
     [SerializeField] private bool isUnlockedByDefault = false;
     private bool _isUnlocked = false;
     public bool IsUnlocked => _isUnlocked;
 
+    [Header("Bağlı Paketleme Makinesi")]
+    [SerializeField] private PackagingMachine targetPackagingMachine;
+
+    [Header("Bant Kapasitesi")]
+    [Tooltip("Aynı anda bant üstünde taşınabilecek maksimum çamaşır sayısı")]
+    [SerializeField] private int maxBeltItems = 15;
+
     [Header("Sprite Animasyonu (6 Frame)")]
     [SerializeField] private SpriteRenderer beltRenderer;
-    [SerializeField] private Sprite[] beltFrames; // 6 frame
+    [SerializeField] private Sprite[] beltFrames;
     [SerializeField] private float fps = 12f;
 
     [Header("Bant Yolu (Yol Noktaları)")]
@@ -42,26 +54,44 @@ public class ConveyorBeltMachine : MonoBehaviour
     public Transform EntryPoint => beltEntryNode != null ? beltEntryNode : transform;
     public Transform ExitPoint => beltExitNode != null ? beltExitNode : transform;
 
+    public bool CanAcceptLaundry
+    {
+        get
+        {
+            if (!_isUnlocked || !gameObject.activeInHierarchy) return false;
+            if (_activeItems.Count >= maxBeltItems) return false;
+            if (targetPackagingMachine != null && !targetPackagingMachine.CanAcceptLaundry) return false;
+            return true;
+        }
+    }
+
     private void Awake()
     {
-        if (Instance == null) Instance = this;
-        else { Destroy(gameObject); return; }
+        if (!AllBelts.Contains(this)) AllBelts.Add(this);
 
         if (beltRenderer == null) beltRenderer = GetComponent<SpriteRenderer>();
+        if (targetPackagingMachine == null) targetPackagingMachine = GetComponentInParent<PackagingMachine>();
 
         RecalculateTrackMetrics();
     }
 
+    private void OnDestroy()
+    {
+        AllBelts.Remove(this);
+    }
+
     private void Start()
     {
-        _isUnlocked = PlayerPrefs.GetInt("ConveyorBelt_Unlocked", isUnlockedByDefault ? 1 : 0) == 1;
+        if (isUnlockedByDefault && !_isUnlocked)
+        {
+            SetUnlocked(true);
+        }
     }
 
     public void SetUnlocked(bool unlocked)
     {
         _isUnlocked = unlocked;
-        PlayerPrefs.SetInt("ConveyorBelt_Unlocked", unlocked ? 1 : 0);
-        PlayerPrefs.Save();
+        gameObject.SetActive(unlocked);
     }
 
     private void OnValidate()
@@ -79,13 +109,42 @@ public class ConveyorBeltMachine : MonoBehaviour
     }
 
     /// <summary>
-    /// Çamaşır tünel girişine vardığında buraya girer ve bant üzerinde aşağı kayar.
+    /// ESKİSİ: listedeki İLK müsait bandı veriyordu, o yüzden hep 1. banta gidiyordu. Artık kullanılamaz.
     /// </summary>
+    [System.Obsolete("Konuma bakmıyordu, hep ilk bandı veriyordu. GetClosestAvailableBelt(Vector3) kullan.", true)]
+    public static ConveyorBeltMachine GetAvailableBelt() => null;
+
+    /// <summary>
+    /// Verilen konuma en yakın, açık ve kapasitesi müsait bandı bulur.
+    /// </summary>
+    public static ConveyorBeltMachine GetClosestAvailableBelt(Vector3 fromPosition)
+    {
+        ConveyorBeltMachine best = null;
+        float bestSqr = float.MaxValue;
+
+        for (int i = 0; i < AllBelts.Count; i++)
+        {
+            ConveyorBeltMachine belt = AllBelts[i];
+            if (belt == null || !belt.CanAcceptLaundry) continue;
+
+            Vector3 p = belt.EntryPoint.position;
+            float dx = p.x - fromPosition.x;
+            float dy = p.y - fromPosition.y;
+            float sqr = dx * dx + dy * dy;
+
+            if (sqr < bestSqr)
+            {
+                bestSqr = sqr;
+                best = belt;
+            }
+        }
+        return best;
+    }
+
     public void ReceiveLaundryFromIron(LaundryBomb laundry)
     {
         if (laundry == null) return;
 
-        // 1. ÇAMAŞIRIN TÜM İÇ MOTORUNU SUSTUR (Kopyalanma/Çakışma Önleyici)
         laundry.StopAllCoroutines();
         laundry.enabled = false;
 
@@ -102,11 +161,10 @@ public class ConveyorBeltMachine : MonoBehaviour
         }
 
         Transform entry = beltEntryNode != null ? beltEntryNode : transform;
-        
-        // Çamaşırın X ekseninde hafif saçılmasını sağla (doğal dursun)
+
         float scatterX = Random.Range(-0.12f, 0.12f);
         Vector3 startWorldPos = entry.position + new Vector3(scatterX, 0f, 0f);
-        
+
         laundry.transform.position = startWorldPos;
         laundry.transform.rotation = Quaternion.identity;
         laundry.gameObject.SetActive(true);
@@ -129,7 +187,6 @@ public class ConveyorBeltMachine : MonoBehaviour
     {
         int count = _activeItems.Count;
 
-        // 1. Bant boşsa motoru dinlendir
         if (count == 0)
         {
             if (motorSmokePS != null && motorSmokePS.isPlaying) motorSmokePS.Stop();
@@ -137,7 +194,6 @@ public class ConveyorBeltMachine : MonoBehaviour
             return;
         }
 
-        // 2. 6 Frame Sprite Döngüsü
         if (beltFrames != null && beltFrames.Length > 0 && beltRenderer != null)
         {
             _frameTimer += Time.deltaTime;
@@ -151,7 +207,6 @@ public class ConveyorBeltMachine : MonoBehaviour
             }
         }
 
-        // 3. Çamaşırları Dikey Olarak Bant Boyunca Kaydır
         Vector3 entryPos = beltEntryNode != null ? beltEntryNode.position : transform.position;
         Vector3 exitPos = beltExitNode != null ? beltExitNode.position : transform.position;
         float progressDelta = (beltSpeed * Time.deltaTime) / _trackDistance;
@@ -170,32 +225,36 @@ public class ConveyorBeltMachine : MonoBehaviour
 
             if (item.progress >= 1f)
             {
-                // Bandın sonuna ulaştı
+                // Bağlı makine şu an doluysa bant ucunda beklet
+                PackagingMachine machine = targetPackagingMachine != null ? targetPackagingMachine : PackagingMachine.GetAvailableMachine();
+                if (machine != null && !machine.CanAcceptLaundry)
+                {
+                    item.progress = 1f;
+                    item.laundryTransform.position = new Vector3(item.startX, exitPos.y, entryPos.z - 0.05f);
+                    continue;
+                }
+
                 item.laundryTransform.position = exitPos;
-                DeliverItemToNextStage(item.laundry);
+                DeliverItemToNextStage(item.laundry, machine);
                 _activeItems.RemoveAt(i);
             }
             else
             {
-                // Bant hattında yukarıdan aşağıya kayma
                 float currentY = Mathf.Lerp(entryPos.y, exitPos.y, item.progress);
-                item.laundryTransform.position = new Vector3(item.startX, currentY, entryPos.z - 0.05f); // Z offset ile bandın önüne bas
+                item.laundryTransform.position = new Vector3(item.startX, currentY, entryPos.z - 0.05f);
             }
         }
     }
 
-  private void DeliverItemToNextStage(LaundryBomb laundry)
+    private void DeliverItemToNextStage(LaundryBomb laundry, PackagingMachine machine)
     {
         if (laundry == null) return;
 
-        // 1. ÖNCELİK: Paketleme makinesi varsa üst hunisine aktar
-        if (PackagingMachine.Instance != null)
+        if (machine != null && machine.TryReceiveLaundry(laundry))
         {
-            PackagingMachine.Instance.ReceiveLaundryFromBelt(laundry);
             return;
         }
 
-        // 2. Fallback: Eski teslimat alanı
         if (IronedDeliveryZone.Instance != null)
         {
             IronedDeliveryZone.Instance.OnLaundryArrived(laundry.gameObject, laundry.ItemData);

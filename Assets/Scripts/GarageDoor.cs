@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
+[RequireComponent(typeof(Collider2D))] // Mouse ile tıklayabilmek için şart
 public class GarageDoor : MonoBehaviour
 {
     public static GarageDoor Instance { get; private set; }
@@ -18,6 +19,18 @@ public class GarageDoor : MonoBehaviour
     {
         if (Instance == null) Instance = this;
         else { Destroy(gameObject); return; }
+    }
+
+    /// <summary>
+    /// Oyuncu kapıya mouse ile tıkladığında manuel açılışı tetikler.
+    /// Otomatik kapı yeteneği yoksa araba bu açılışı bekler.
+    /// </summary>
+    private void OnMouseDown()
+    {
+        if (!_isOpen)
+        {
+            StartCoroutine(OpenDoorRoutine());
+        }
     }
 
     public IEnumerator OpenDoorRoutine()

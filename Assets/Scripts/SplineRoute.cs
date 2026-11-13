@@ -8,6 +8,7 @@ public class SplineRoute : MonoBehaviour
 
     [Range(5, 50)]
     [SerializeField] private int gizmoResolution = 20;
+    [SerializeField] private Color gizmoColor = Color.green;
 
     [Header("Mesafe Tablosu (Sabit hız için)")]
     [Range(10, 100)]
@@ -108,13 +109,27 @@ public class SplineRoute : MonoBehaviour
 
     public float GetClosestDistance(Vector3 worldPos)
     {
+        return GetClosestDistanceInRange(worldPos, 0f, float.MaxValue);
+    }
+
+    /// <summary>
+    /// Rota aynı yerden birden fazla geçiyorsa (girerken/çıkarken) sadece
+    /// [minDist, maxDist] metre aralığında en yakın noktayı arar.
+    /// </summary>
+    public float GetClosestDistanceInRange(Vector3 worldPos, float minDist, float maxDist)
+    {
         EnsureBuilt();
         if (_totalLength <= 0f) return 0f;
 
-        int best = 0;
+        minDist = Mathf.Clamp(minDist, 0f, _totalLength);
+        maxDist = Mathf.Clamp(maxDist, minDist, _totalLength);
+
+        int best = -1;
         float bestSqr = float.MaxValue;
         for (int i = 0; i < _ts.Length; i++)
         {
+            if (_cumLen[i] < minDist || _cumLen[i] > maxDist) continue;
+
             float sqr = (GetPoint(_ts[i]) - worldPos).sqrMagnitude;
             if (sqr < bestSqr)
             {
@@ -123,8 +138,10 @@ public class SplineRoute : MonoBehaviour
             }
         }
 
-        float lo = _cumLen[Mathf.Max(best - 1, 0)];
-        float hi = _cumLen[Mathf.Min(best + 1, _cumLen.Length - 1)];
+        if (best < 0) return minDist;
+
+        float lo = Mathf.Max(_cumLen[Mathf.Max(best - 1, 0)], minDist);
+        float hi = Mathf.Min(_cumLen[Mathf.Min(best + 1, _cumLen.Length - 1)], maxDist);
         for (int k = 0; k < 20; k++)
         {
             float m1 = lo + (hi - lo) / 3f;
@@ -235,7 +252,7 @@ public class SplineRoute : MonoBehaviour
         for (int i = 0; i < controlPoints.Count; i++)
             if (controlPoints[i] == null) return;
 
-        Gizmos.color = Color.green;
+        Gizmos.color = gizmoColor;
         Vector3 prev = controlPoints[0].position;
 
         int totalSteps = (controlPoints.Count - 1) * gizmoResolution;

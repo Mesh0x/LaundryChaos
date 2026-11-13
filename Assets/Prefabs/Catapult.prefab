@@ -131,8 +131,8 @@ MonoBehaviour:
   sourceRenderer: {fileID: 1335380615493412442}
   shadowRenderer: {fileID: 511016503767108171}
   shadowColor: {r: 0.04, g: 0.03, b: 0.03, a: 0.42}
-  shadowOffset: {x: 0.08, y: -0.2, z: 0}
-  shadowScale: {x: 1, y: 0.35, z: 1}
+  shadowOffset: {x: 0.08, y: -1.95, z: 0}
+  shadowScale: {x: 1, y: -0.71, z: 1}
 --- !u!1 &6113782097939687194
 GameObject:
   m_ObjectHideFlags: 0

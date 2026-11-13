@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -161,34 +160,29 @@ public class IroningZone : MonoBehaviour
 
         if (ironSizzleAudio != null) ironSizzleAudio.Play();
 
-        // 1. ÖNCELİK: Konveyör taşıma bandı varsa çamaşırı bandın tünel girişine fırlat
-        if (ConveyorBeltMachine.Instance != null)
+        Vector3 pos = laundry.transform.position;
+
+        // 1. Çamaşırın konumuna EN YAKIN müsait bant
+        ConveyorBeltMachine belt = IronedDeliveryZone.Instance != null
+            ? IronedDeliveryZone.Instance.GetClosestAvailableBelt(pos)
+            : ConveyorBeltMachine.GetClosestAvailableBelt(pos);
+
+        if (belt != null)
         {
-            Vector3 entryPos = ConveyorBeltMachine.Instance.EntryPoint.position;
-            laundry.FlyToDryerTarget(entryPos);
-            StartCoroutine(FeedConveyorWhenArrived(laundry, entryPos));
+            // Zaten banta uçuyorsa (ApplyIronQuality tetiklediyse) LaundryBomb ikinci kez başlatmaz
+            laundry.FlyToConveyorBelt(belt);
+            return;
         }
-        // 2. Fallback: Konveyör yoksa doğrudan eski teslimat noktasına
-        else if (IronedDeliveryZone.Instance != null)
+
+        // 2. Müsait bant yok: bekleme listesine al, bant boşalınca ütü masası konumuna göre dağıtılır
+        if (IronedDeliveryZone.Instance != null)
         {
-            laundry.FlyToDryerTarget(IronedDeliveryZone.Instance.GetDeliveryPosition());
+            IronedDeliveryZone.Instance.OnLaundryArrived(laundry.gameObject, laundry.ItemData, pos);
         }
+        // 3. Hiçbir şey yoksa eski teslimat noktası
         else if (ironedDeliverTarget != null)
         {
             laundry.FlyToDryerTarget(ironedDeliverTarget.position);
-        }
-    }
-
-    private IEnumerator FeedConveyorWhenArrived(LaundryBomb laundry, Vector3 target)
-    {
-        while (laundry != null && ((Vector2)laundry.transform.position - (Vector2)target).sqrMagnitude > 0.2f)
-        {
-            yield return null;
-        }
-
-        if (laundry != null && ConveyorBeltMachine.Instance != null)
-        {
-            ConveyorBeltMachine.Instance.ReceiveLaundryFromIron(laundry);
         }
     }
 

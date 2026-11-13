@@ -32,6 +32,10 @@ public class LaundryBomb : MonoBehaviour
     [Header("Hedefe Uçuş Hızı")]
     [SerializeField] private float flyToTargetSpeed = 10f;
 
+    [Header("Debug")]
+    [Tooltip("Açıksa bant seçerken Console'a her bandın durumunu yazar")]
+    [SerializeField] private bool debugBeltSelection = false;
+
     private Transform _machineTarget;
     private Vector3 _startPos;
     private Vector3 _targetPos;
@@ -44,6 +48,7 @@ public class LaundryBomb : MonoBehaviour
     private bool _isLanding = false;
     private bool _isCollected = false;
     private bool _isFlyingToDryerTarget = false;
+    private bool _isFlyingToBelt = false;
 
     private LaundryData _myInventoryData;
     private SpriteRenderer _spriteRenderer;
@@ -175,6 +180,7 @@ public class LaundryBomb : MonoBehaviour
         _isBasketDump = false;
         _isHeadingToMachine = false;
         _isFlyingToDryerTarget = false;
+        _isFlyingToBelt = false;
 
         _reservedMachine = null;
         _assignedTargetTransform = null;
@@ -204,7 +210,7 @@ public class LaundryBomb : MonoBehaviour
         currentState = LaundryState.Dirty;
         _currentDirtiness = 2f;
         _currentWetness = 0f;
-        ironQualityScore = 0; // Havuzdan çıkınca kalite puanını sıfırla
+        ironQualityScore = 0;
 
         UpdateSpriteByState();
     }
@@ -239,16 +245,131 @@ public class LaundryBomb : MonoBehaviour
     }
 
     /// <summary>
-    /// IronTool tarafından çağrılarak ütü kalite puanını atar.
+    /// IronTool tarafından çağrılarak ütü kalite puanını atar ve kendine en yakın müsait banta otomatik uçurur.
     /// </summary>
     public void ApplyIronQuality(int quality)
     {
         ironQualityScore = quality;
+        TryAutoFlyToAvailableBelt();
+    }
+
+    /// <summary>
+    /// Tek bant seçim noktası. Önce IronedDeliveryZone, yoksa statik en yakın bant.
+    /// </summary>
+    private ConveyorBeltMachine FindClosestBelt()
+    {
+        ConveyorBeltMachine belt = IronedDeliveryZone.Instance != null
+            ? IronedDeliveryZone.Instance.GetClosestAvailableBelt(transform.position)
+            : ConveyorBeltMachine.GetClosestAvailableBelt(transform.position);
+
+        if (debugBeltSelection)
+        {
+            var all = ConveyorBeltMachine.AllBelts;
+            Debug.Log($"[BeltDebug] Çamaşır konumu: {transform.position} | Sahnedeki kayıtlı bant sayısı: {all.Count} | Seçilen: {(belt != null ? belt.name : "YOK")}");
+            for (int i = 0; i < all.Count; i++)
+            {
+                ConveyorBeltMachine b = all[i];
+                if (b == null) continue;
+                float dist = Vector2.Distance(b.EntryPoint.position, transform.position);
+                Debug.Log($"[BeltDebug]   {b.name} | Unlocked={b.IsUnlocked} | CanAccept={b.CanAcceptLaundry} | Mesafe={dist:F2} | Entry={b.EntryPoint.position}");
+            }
+        }
+
+        return belt;
+    }
+
+    /// <summary>
+    /// Ütülenmiş kıyafeti kendine en yakın, açık ve kapasitesi müsait konveyör bandına uçurur.
+    /// </summary>
+    public bool TryAutoFlyToAvailableBelt()
+    {
+        if (_isFlyingToBelt || _isFlyingToDryerTarget || _isCollected || _isBasketDump) return false;
+
+        ConveyorBeltMachine availableBelt = FindClosestBelt();
+
+        if (availableBelt != null)
+        {
+            FlyToConveyorBelt(availableBelt);
+            return true;
+        }
+        return false;
+    }
+
+    public void FlyToConveyorBelt(ConveyorBeltMachine belt)
+    {
+        if (belt == null || _isFlyingToBelt) return;
+
+        if (!gameObject.activeInHierarchy) gameObject.SetActive(true);
+        enabled = true;
+
+        if (_decayCoroutine != null) { StopCoroutine(_decayCoroutine); _decayCoroutine = null; }
+        if (_myCollider != null) _myCollider.enabled = false;
+
+        _isFlyingToBelt = true;
+        if (_flightCoroutine != null) StopCoroutine(_flightCoroutine);
+        _flightCoroutine = StartCoroutine(FlyToBeltRoutine(belt));
+    }
+
+    private IEnumerator FlyToBeltRoutine(ConveyorBeltMachine targetBelt)
+    {
+        Vector3 start = transform.position;
+        Vector3 dest = targetBelt.EntryPoint.position;
+
+        float speedBonus = GetFlySpeedBonus();
+        float effectiveSpeed = Mathf.Max(8f, flyToTargetSpeed * (1f + speedBonus * 0.35f));
+        float duration = Mathf.Clamp(Vector3.Distance(start, dest) / effectiveSpeed, 0.25f, 0.75f);
+        float elapsed = 0f;
+
+        while (elapsed < duration)
+        {
+            if (targetBelt == null) break;
+            dest = targetBelt.EntryPoint.position;
+
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / duration);
+            float smoothT = Mathf.SmoothStep(0f, 1f, t);
+
+            Vector3 linear = Vector3.Lerp(start, dest, smoothT);
+            float arc = Mathf.Sin(t * Mathf.PI) * 0.65f;
+            transform.position = new Vector3(linear.x, linear.y + arc, linear.z);
+            transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Sin(t * Mathf.PI * 2f) * 18f);
+
+            yield return null;
+        }
+
+        transform.rotation = Quaternion.identity;
+        _isFlyingToBelt = false;
+        _flightCoroutine = null;
+
+        // Uçuş sırasında bant dolduysa kendine en yakın diğer boş bandı bul
+        if (targetBelt != null && targetBelt.CanAcceptLaundry)
+        {
+            targetBelt.ReceiveLaundryFromIron(this);
+        }
+        else
+        {
+            ConveyorBeltMachine fallbackBelt = FindClosestBelt();
+
+            if (fallbackBelt != null)
+            {
+                fallbackBelt.ReceiveLaundryFromIron(this);
+            }
+            else if (IronedDeliveryZone.Instance != null)
+            {
+                transform.position = IronedDeliveryZone.Instance.GetDeliveryPosition(transform.position);
+                if (_myCollider != null) _myCollider.enabled = true;
+                IronedDeliveryZone.Instance.OnLaundryArrived(gameObject, _myInventoryData);
+            }
+            else
+            {
+                if (_myCollider != null) _myCollider.enabled = true;
+            }
+        }
     }
 
     public void ApplyDrying(float dryAmount)
     {
-        if (currentState != LaundryState.Wet || _isCollected || _isBasketDump || _isFlyingToDryerTarget) return;
+        if (currentState != LaundryState.Wet || _isCollected || _isBasketDump || _isFlyingToDryerTarget || _isFlyingToBelt) return;
 
         float boilerMultiplier = BoilerController.Instance != null ? BoilerController.Instance.CurrentDryMultiplier : 1.0f;
         _currentWetness -= (dryAmount * boilerMultiplier);
@@ -324,6 +445,7 @@ public class LaundryBomb : MonoBehaviour
         _isBasketDump = false; 
         _isHeadingToMachine = false;
         _isFlyingToDryerTarget = false;
+        _isFlyingToBelt = false;
 
         if (_myRb != null) _myRb.bodyType = RigidbodyType2D.Kinematic; 
         if (_myCollider != null) _myCollider.enabled = false;
@@ -370,6 +492,7 @@ public class LaundryBomb : MonoBehaviour
         _isBasketDump = true; 
         _isHeadingToMachine = false;
         _isFlyingToDryerTarget = false;
+        _isFlyingToBelt = false;
 
         _currentDirtiness = carriedDirtiness;
         if (_myRb != null) _myRb.bodyType = RigidbodyType2D.Kinematic;
@@ -378,7 +501,7 @@ public class LaundryBomb : MonoBehaviour
 
     private void Update()
     {
-        if (_isFlyingToDryerTarget) return;
+        if (_isFlyingToDryerTarget || _isFlyingToBelt) return;
 
         if (!_isLanding && !_isCollected && !_isBasketDump) return;
 
@@ -497,12 +620,17 @@ public class LaundryBomb : MonoBehaviour
     private bool TryTriggerCollection()
     {
         if (!isActiveAndEnabled) return false;
-        if (_isBasketDump || _isLanding || _isCollected || _isFlyingToDryerTarget) return false;
+        if (_isBasketDump || _isLanding || _isCollected || _isFlyingToDryerTarget || _isFlyingToBelt) return false;
 
         if (currentState == LaundryState.Wet) return false;
 
         if (currentState == LaundryState.Clean)
         {
+            if (ironQualityScore > 0 && TryAutoFlyToAvailableBelt())
+            {
+                return true;
+            }
+
             if (DryerTargetZone.Instance != null)
             {
                 FlyToDryerTarget(DryerTargetZone.Instance.TargetPoint.position);
@@ -565,7 +693,6 @@ public class LaundryBomb : MonoBehaviour
     {
         if (_isFlyingToDryerTarget) return;
 
-        // EMNİYET: Obje kapalıysa Coroutine başlamaz, hemen açıyoruz
         if (!gameObject.activeInHierarchy)
         {
             gameObject.SetActive(true);
@@ -664,16 +791,14 @@ public class LaundryBomb : MonoBehaviour
         }
     }
 
-    public bool IsAvailableForBot => isActiveAndEnabled && !_isBasketDump && !_isLanding && !_isCollected && !_isFlyingToDryerTarget && currentState == LaundryState.Dirty;
-    /// <summary>
-    /// Çamaşır masada yere indi mi ve ütülenmeye uygun mu?
-    /// Havada uçarken veya sepet akışındayken false döner.
-    /// </summary>
+    public bool IsAvailableForBot => isActiveAndEnabled && !_isBasketDump && !_isLanding && !_isCollected && !_isFlyingToDryerTarget && !_isFlyingToBelt && currentState == LaundryState.Dirty;
+
     public bool IsAvailableForIroning => 
         isActiveAndEnabled && 
         !_isLanding && 
         !_isCollected && 
         !_isBasketDump && 
         !_isFlyingToDryerTarget && 
+        !_isFlyingToBelt &&
         ironQualityScore <= 0;
 }

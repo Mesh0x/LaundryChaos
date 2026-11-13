@@ -134,7 +134,7 @@ TextureImporter:
         width: 500
         height: 690
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -147,11 +147,33 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: TransferBandDoor_1
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 771
+        width: 541
+        height: 154
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7913f4edae8a87244b5810519a14f835
+      internalID: 1724936332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: fd2369b68c56d12449d663975c512fdf
     internalID: 0
     vertices: []
     indices: 
@@ -162,6 +184,7 @@ TextureImporter:
       entries: []
     nameFileIdTable:
       TransferBandDoor_0: -2143245766096073482
+      TransferBandDoor_1: 1724936332
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

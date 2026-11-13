@@ -331,8 +331,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   typeData: {fileID: 11400000, guid: 715af8a3f7623af41a712871a65c7703, type: 2}
-  minDropX: -22.7
-  maxDropX: 30.8
+  minDropX: -19.7
+  maxDropX: 26.3
   minDropY: -10
   maxDropY: -1.04
   autoThrow: 1

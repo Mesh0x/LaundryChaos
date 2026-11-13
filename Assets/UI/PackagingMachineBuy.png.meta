@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: c8d75caab467f4f4b8123791bb5a20bc
+guid: 3e21f58a89d5fef4a8a8e77d96c9bc75
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 180951475454956203
-    second: "Mor Kuma\u015Fta \xC7ama\u015F\u0131r Beceri A\u011Fac\u0131_0"
+      213: -4342258510367725404
+    second: PackagingMachineBuy_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -126,13 +126,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: "Mor Kuma\u015Fta \xC7ama\u015F\u0131r Beceri A\u011Fac\u0131_0"
+      name: PackagingMachineBuy_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 1672
-        height: 941
+        x: 568
+        y: 372
+        width: 785
+        height: 341
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ba25310886ed28200800000000000000
-      internalID: 180951475454956203
+      spriteID: 4a86d9e14e23db3c0800000000000000
+      internalID: -4342258510367725404
       vertices: []
       indices: 
       edges: []
@@ -161,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      "Mor Kuma\u015Fta \xC7ama\u015F\u0131r Beceri A\u011Fac\u0131_0": 180951475454956203
+      PackagingMachineBuy_0: -4342258510367725404
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
