@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 3075641933056683979}
   - component: {fileID: 7650889842640123537}
   - component: {fileID: -309865185441818038}
+  - component: {fileID: -8270288850531882932}
   m_Layer: 0
   m_Name: TransferMachine
   m_TagString: Untagged
@@ -133,6 +134,28 @@ MonoBehaviour:
   shadowColor: {r: 0.04, g: 0.03, b: 0.03, a: 0.42}
   shadowOffset: {x: 0.08, y: -0.2, z: 0}
   shadowScale: {x: 1, y: 0.35, z: 1}
+--- !u!114 &-8270288850531882932
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 228968457583180037}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddccafbe562c0304f89a466828938085, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  machineVisualRoot: {fileID: 1621877886581986422}
+  machineRenderers:
+  - {fileID: 3075641933056683979}
+  workerObjectOrPrefab: {fileID: 3907910612373514123, guid: 718ac397717b6dd4f89573be7a91c3a1, type: 3}
+  workerSpawnPoint: {fileID: 0}
+  hammerLoopCount: 2
+  popDuration: 0.32
+  popOvershootScale: 1.18
+  spawnDustCloudPS: {fileID: 0}
+  buildCompleteAudio: {fileID: 0}
 --- !u!1 &763548163241141469
 GameObject:
   m_ObjectHideFlags: 0

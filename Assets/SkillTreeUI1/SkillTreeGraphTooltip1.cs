@@ -81,7 +81,7 @@ public sealed class SkillTreeGraphTooltip1 : MonoBehaviour, IPointerEnterHandler
         Position(node);
     }
 
-    public void UpdateContent()
+   public void UpdateContent()
     {
         if (_current == null || _current.Data == null || SkillTreeGraphBuilder1.Instance == null) return;
 
@@ -107,9 +107,17 @@ public sealed class SkillTreeGraphTooltip1 : MonoBehaviour, IPointerEnterHandler
             }
         }
 
+        // --- DEĞİŞEN KISIM BURASI ---
         bool isMax = currentLevel >= maxLevel;
-        bool isLockedLaundry = data.IsLaundrySpecificSkill() && !data.IsPrerequisiteMet();
-        bool isPrereqMet = data.IsPrerequisiteMet();
+        
+        // Tooltip'in kilitli olup olmadığını "data.IsPrerequisiteMet()" yerine
+        // doğrudan Builder'ın "CanUnlock" metodu üzerinden soruyoruz.
+        // CanUnlock, hem parent oklarını, hem Inspector listesini hem de çamaşır kilitlerini zaten kontrol ediyor.
+        bool canUnlock = manager.CanUnlock(_current);
+        
+        // Eğer max level değilse ve açılamıyorsa kesin kilitlidir.
+        bool isLocked = !isMax && !canUnlock; 
+
         int price = manager.GetNextCost(_current);
         bool canAfford = GameManager.Instance != null && GameManager.Instance.CurrentDetergent >= price;
 
@@ -118,15 +126,17 @@ public sealed class SkillTreeGraphTooltip1 : MonoBehaviour, IPointerEnterHandler
             if (cost != null) cost.text = "<color=#00FF66>MAX LEVEL</color>";
             SetButton(false, "MAXED");
         }
-        else if (isLockedLaundry)
+        else if (isLocked)
         {
-            string laundryName = data.targetLaundry != null ? data.targetLaundry.laundryName : "Clothing";
-            if (cost != null) cost.text = $"<color=#FF3333>Locked: Unlock {laundryName} First!</color>";
-            SetButton(false, "LOCKED");
-        }
-        else if (!isPrereqMet)
-        {
-            if (cost != null) cost.text = "<color=#FF3333>Locked: Prerequisites Not Met!</color>";
+            // Eğer özel bir kıyafete bağlıysa onu yaz, değilse genel kilit uyarısı ver
+            if (data.IsLaundrySpecificSkill() && data.targetLaundry != null && !data.targetLaundry.isUnlocked)
+            {
+                if (cost != null) cost.text = $"<color=#FF3333>Locked: Unlock {data.targetLaundry.laundryName} First!</color>";
+            }
+            else
+            {
+                if (cost != null) cost.text = "<color=#FF3333>LOCKED: PREREQUISITES NOT MET!</color>";
+            }
             SetButton(false, "LOCKED");
         }
         else

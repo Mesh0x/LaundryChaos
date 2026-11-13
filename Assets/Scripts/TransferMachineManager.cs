@@ -58,6 +58,12 @@ public class TransferMachineManager : MonoBehaviour
             if (i < machineSlots.Count && !machineSlots[i].IsOccupied)
             {
                 machineSlots[i].SpawnMachine(transferMachinePrefab, dropWithParachute: false);
+
+                WallTransferMachine spawned = machineSlots[i].GetComponentInChildren<WallTransferMachine>(true);
+                if (spawned != null && spawned.TryGetComponent<MachineBuildSequence>(out var buildSeq))
+                {
+                    buildSeq.ShowInstant();
+                }
             }
         }
     }
@@ -80,7 +86,6 @@ public class TransferMachineManager : MonoBehaviour
     {
         if (items == null || items.Count == 0) return;
 
-        // Yıkama odası (targetRoomIndex = 0) için uygun makineleri filtrele
         UpdateOperationalBuffer(targetRoomIndex: 0);
 
         if (_operationalBuffer.Count == 0)
@@ -136,7 +141,6 @@ public class TransferMachineManager : MonoBehaviour
             WallTransferMachine m = activeMachines[i];
             if (m != null && m.gameObject.activeInHierarchy && m.IsOperational)
             {
-                // Profil yoksa varsayılan 0 kabul edilir; varsa oda indeksi eşleşmeli
                 int roomIdx = m.CurrentProfile != null ? m.CurrentProfile.targetRoomIndex : 0;
                 if (roomIdx == targetRoomIndex)
                 {
@@ -179,7 +183,19 @@ public class TransferMachineManager : MonoBehaviour
             int nextSlotIndex = nextCount - 1;
             if (nextSlotIndex < machineSlots.Count)
             {
-                machineSlots[nextSlotIndex].SpawnMachine(transferMachinePrefab, dropWithParachute: true);
+                TransferMachineSlot slot = machineSlots[nextSlotIndex];
+                bool hasBuildSeq = transferMachinePrefab != null && transferMachinePrefab.GetComponent<MachineBuildSequence>() != null;
+
+                slot.SpawnMachine(transferMachinePrefab, dropWithParachute: !hasBuildSeq);
+
+                if (hasBuildSeq)
+                {
+                    WallTransferMachine spawned = slot.GetComponentInChildren<WallTransferMachine>(true);
+                    if (spawned != null && spawned.TryGetComponent<MachineBuildSequence>(out var buildSeq))
+                    {
+                        buildSeq.PlayBuildAnimation();
+                    }
+                }
             }
 
             OnTransferMachinePurchased?.Invoke();

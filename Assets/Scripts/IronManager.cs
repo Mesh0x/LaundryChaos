@@ -38,7 +38,7 @@ public class IronManager : MonoBehaviour
     private void Start()
     {
         _purchasedCount = Mathf.Clamp(PlayerPrefs.GetInt(SAVE_KEY, 1), 1, maxIronLimit);
-        SyncActiveIrons();
+        SyncActiveIrons(newlyUnlockedIndex: -1);
     }
 
     public int GetNextCost()
@@ -54,11 +54,12 @@ public class IronManager : MonoBehaviour
         int cost = GetNextCost();
         if (GameManager.Instance.SpendCash(cost))
         {
+            int newIndex = _purchasedCount;
             _purchasedCount++;
             PlayerPrefs.SetInt(SAVE_KEY, _purchasedCount);
             PlayerPrefs.Save();
 
-            SyncActiveIrons();
+            SyncActiveIrons(newlyUnlockedIndex: newIndex);
             OnIronPurchased?.Invoke();
             return true;
         }
@@ -66,14 +67,21 @@ public class IronManager : MonoBehaviour
         return false;
     }
 
-    private void SyncActiveIrons()
+    private void SyncActiveIrons(int newlyUnlockedIndex)
     {
         // 1. Sahnedeki önceden yerleştirilmiş ütüleri aç/kapa
         for (int i = 0; i < prePlacedIrons.Count; i++)
         {
             if (prePlacedIrons[i] != null)
             {
-                prePlacedIrons[i].gameObject.SetActive(i < _purchasedCount);
+                bool active = i < _purchasedCount;
+                prePlacedIrons[i].gameObject.SetActive(active);
+
+                if (active && prePlacedIrons[i].TryGetComponent<MachineBuildSequence>(out var buildSeq))
+                {
+                    if (i == newlyUnlockedIndex) buildSeq.PlayBuildAnimation();
+                    else buildSeq.ShowInstant();
+                }
             }
         }
 
@@ -88,6 +96,13 @@ public class IronManager : MonoBehaviour
                 {
                     prePlacedIrons.Add(tool);
                 }
+
+                if (newIron.TryGetComponent<MachineBuildSequence>(out var buildSeq))
+                {
+                    if (currentActive == newlyUnlockedIndex) buildSeq.PlayBuildAnimation();
+                    else buildSeq.ShowInstant();
+                }
+
                 currentActive++;
             }
         }

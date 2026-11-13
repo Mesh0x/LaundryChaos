@@ -70,8 +70,7 @@ public class FanManager : MonoBehaviour
             PlayerPrefs.SetInt(SAVE_KEY, nextCount);
             PlayerPrefs.Save();
             
-            // Satın alındığında yeni fan paraşütle süzülür
-            SpawnSingleFan(nextCount - 1, dropWithParachute: true); 
+            SpawnSingleFan(nextCount - 1, isNewPurchase: true); 
             OnFanPurchased?.Invoke();
             return true;
         }
@@ -83,11 +82,11 @@ public class FanManager : MonoBehaviour
         int count = Mathf.Clamp(PurchasedFanCount, 1, MaxFanCount);
         for (int i = 0; i < count; i++)
         {
-            SpawnSingleFan(i, dropWithParachute: false);
+            SpawnSingleFan(i, isNewPurchase: false);
         }
     }
 
-    private void SpawnSingleFan(int index, bool dropWithParachute)
+    private void SpawnSingleFan(int index, bool isNewPurchase)
     {
         if (index < 0 || index >= fanSpawnPoints.Count || fanPrefab == null) return;
 
@@ -100,7 +99,12 @@ public class FanManager : MonoBehaviour
             existingFan.SetUnlocked(true);
             if (!_activeFans.Contains(existingFan)) _activeFans.Add(existingFan);
 
-            if (dropWithParachute)
+            if (existingFan.TryGetComponent<MachineBuildSequence>(out var existingSeq))
+            {
+                if (isNewPurchase) existingSeq.PlayBuildAnimation();
+                else existingSeq.ShowInstant();
+            }
+            else if (isNewPurchase)
             {
                 ParachuteDropHelper.DropFromSky(existingFan.gameObject, spawnPoint.position);
             }
@@ -113,7 +117,12 @@ public class FanManager : MonoBehaviour
             fanScript.SetUnlocked(true);
             _activeFans.Add(fanScript);
 
-            if (dropWithParachute)
+            if (newFanObj.TryGetComponent<MachineBuildSequence>(out var newSeq))
+            {
+                if (isNewPurchase) newSeq.PlayBuildAnimation();
+                else newSeq.ShowInstant();
+            }
+            else if (isNewPurchase)
             {
                 ParachuteDropHelper.DropFromSky(newFanObj, spawnPoint.position);
             }

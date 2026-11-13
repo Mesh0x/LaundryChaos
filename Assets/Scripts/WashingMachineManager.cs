@@ -79,24 +79,31 @@ public class WashingMachineManager : MonoBehaviour
 
     private void HandleSkillDataReady()
     {
-        ApplyMachineVisibility();
+        ApplyMachineVisibility(newlyUnlockedIndex: -1);
         RefreshAllMachineDisplays();
     }
 
     private void Start()
     {
-        ApplyMachineVisibility();
+        ApplyMachineVisibility(newlyUnlockedIndex: -1);
         RefreshAllMachineDisplays();
     }
 
-    public void ApplyMachineVisibility()
+    public void ApplyMachineVisibility(int newlyUnlockedIndex = -1)
     {
         int boughtCount = BoughtMachineCount;
         for (int i = 0; i < machines.Count; i++)
         {
             if (machines[i] != null)
             {
-                machines[i].gameObject.SetActive(i < boughtCount);
+                bool active = i < boughtCount;
+                machines[i].gameObject.SetActive(active);
+
+                if (active && machines[i].TryGetComponent<MachineBuildSequence>(out var buildSeq))
+                {
+                    if (i == newlyUnlockedIndex) buildSeq.PlayBuildAnimation();
+                    else buildSeq.ShowInstant();
+                }
             }
         }
     }
@@ -108,7 +115,7 @@ public class WashingMachineManager : MonoBehaviour
         {
             PlayerPrefs.SetInt("Bought_Machines", currentCount + 1);
             PlayerPrefs.Save();
-            ApplyMachineVisibility();
+            ApplyMachineVisibility(newlyUnlockedIndex: currentCount);
             RefreshAllMachineDisplays();
         }
     }
@@ -160,13 +167,11 @@ public class WashingMachineManager : MonoBehaviour
         return null;
     }
 
-    // Eski kodlar için fallback
     public bool TryAddLaundry(int cashValue = 5, float dirtinessValue = 2f)
     {
         return TryAddLaundry(null, cashValue, dirtinessValue, null);
     }
 
-    // Toplanan gerçek objeyi ve veriyi makineye ileten ana metot
     public bool TryAddLaundry(LaundryData data, int cashValue, float dirtinessValue, GameObject physicalInstance)
     {
         WashingMachine target = GetAvailableMachine();

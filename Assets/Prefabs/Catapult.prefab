@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1335380615493412442}
   - component: {fileID: 2653128876578781685}
   - component: {fileID: -5232042282104757438}
+  - component: {fileID: -8245203764651831228}
   m_Layer: 0
   m_Name: Catapult
   m_TagString: Untagged
@@ -133,6 +134,27 @@ MonoBehaviour:
   shadowColor: {r: 0.04, g: 0.03, b: 0.03, a: 0.42}
   shadowOffset: {x: 0.08, y: -1.95, z: 0}
   shadowScale: {x: 1, y: -0.71, z: 1}
+--- !u!114 &-8245203764651831228
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1192818582250948611}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddccafbe562c0304f89a466828938085, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  machineVisualRoot: {fileID: 0}
+  machineRenderers: []
+  workerObjectOrPrefab: {fileID: 0}
+  workerSpawnPoint: {fileID: 0}
+  hammerLoopCount: 2
+  popDuration: 0.32
+  popOvershootScale: 1.18
+  spawnDustCloudPS: {fileID: 0}
+  buildCompleteAudio: {fileID: 0}
 --- !u!1 &6113782097939687194
 GameObject:
   m_ObjectHideFlags: 0

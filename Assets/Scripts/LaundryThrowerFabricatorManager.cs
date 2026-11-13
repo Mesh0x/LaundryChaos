@@ -23,19 +23,16 @@ public class FabricatorManager : MonoBehaviour
 
     public int PurchasedCount => PlayerPrefs.GetInt(BoughtKey, 0);
 
-    // Skill Tree'de açılan seviyeyi garantiye alan kontrol
     public int MaxAllowedBySkill
     {
         get
         {
-            // 1. SkillTreeGraphBuilder1 üzerinden ara
             if (SkillTreeGraphBuilder1.Instance != null)
             {
                 int lvl = SkillTreeGraphBuilder1.Instance.GetLevelByEffectType(SkillData.SkillEffectType.DirtyLaundryFabricator);
                 if (lvl > 0) return lvl;
             }
 
-            // 2. Alternatif: SkillTreeManager üzerinden ara
             if (SkillTreeManager.Instance != null)
             {
                 return SkillTreeManager.Instance.GetLevelByEffectType(SkillData.SkillEffectType.DirtyLaundryFabricator);
@@ -71,6 +68,11 @@ public class FabricatorManager : MonoBehaviour
                 _spawnedFabricators.Add(fab);
                 bool isActive = i < purchased;
                 fab.SetOperating(isActive);
+
+                if (isActive && obj.TryGetComponent<MachineBuildSequence>(out var buildSeq))
+                {
+                    buildSeq.ShowInstant();
+                }
             }
         }
     }
@@ -97,7 +99,13 @@ public class FabricatorManager : MonoBehaviour
 
             if (current < _spawnedFabricators.Count && _spawnedFabricators[current] != null)
             {
-                _spawnedFabricators[current].SetOperating(true);
+                DirtyLaundryFabricator targetFab = _spawnedFabricators[current];
+                targetFab.SetOperating(true);
+
+                if (targetFab.TryGetComponent<MachineBuildSequence>(out var buildSeq))
+                {
+                    buildSeq.PlayBuildAnimation();
+                }
             }
 
             if (SoundManager.Instance != null)

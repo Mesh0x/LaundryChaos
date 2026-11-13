@@ -19,8 +19,8 @@ MonoBehaviour:
     endless dirty laundry onto the floor automatically!
   icon: {fileID: 5455682098882140646, guid: 5ff331d92d9528b478c216544214caab, type: 3}
   maxLevel: 3
-  baseCost: 25000
-  costs: a8610000409c000060ea0000
+  baseCost: 50000
+  costs: 50c3000048e80100b4c40400
   effectType: 15
   prerequisiteSkill: {fileID: 0}
   prerequisiteSkills:

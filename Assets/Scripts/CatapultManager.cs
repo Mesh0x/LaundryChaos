@@ -82,7 +82,7 @@ public class CatapultManager : MonoBehaviour
             _purchasedCount = Mathf.Clamp(PlayerPrefs.GetInt(SaveKey, 1), 1, MaxCatapultCount);
         }
 
-        SpawnAndSyncCatapults();
+        SpawnAndSyncCatapults(playAnimForNew: false);
     }
 
     public static CatapultManager GetByChannel(string channel)
@@ -92,9 +92,6 @@ public class CatapultManager : MonoBehaviour
         return manager != null ? manager : Instance;
     }
 
-    /// <summary>
-    /// Mancınıkların fırlatacağı rastgele hedef noktasını üretir.
-    /// </summary>
     public Vector3 GetRandomTargetPosition()
     {
         float halfW = targetAreaSize.x * 0.5f;
@@ -129,7 +126,7 @@ public class CatapultManager : MonoBehaviour
             PlayerPrefs.SetInt(SaveKey, _purchasedCount);
             PlayerPrefs.Save();
 
-            SpawnAndSyncCatapults();
+            SpawnAndSyncCatapults(playAnimForNew: true);
             OnCatapultPurchased?.Invoke();
             return true;
         }
@@ -137,7 +134,7 @@ public class CatapultManager : MonoBehaviour
         return false;
     }
 
-    private void SpawnAndSyncCatapults()
+    private void SpawnAndSyncCatapults(bool playAnimForNew)
     {
         if (catapultPrefab == null)
         {
@@ -162,10 +159,15 @@ public class CatapultManager : MonoBehaviour
 
             if (obj.TryGetComponent<LaundryCatapult>(out var catapult))
             {
-                // Mancınığa yöneticisini bildir
                 catapult.InitializeFromManager(this);
                 catapult.SetUnlocked(true);
                 _activeCatapults.Add(catapult);
+            }
+
+            if (obj.TryGetComponent<MachineBuildSequence>(out var buildSeq))
+            {
+                if (playAnimForNew) buildSeq.PlayBuildAnimation();
+                else buildSeq.ShowInstant();
             }
         }
     }
@@ -195,7 +197,6 @@ public class CatapultManager : MonoBehaviour
 
     private void OnDrawGizmosSelected()
     {
-        // Hedef alanı Scene ekranında açık sarı/turuncu çerçeve ile göster
         Gizmos.color = new Color(1f, 0.85f, 0.2f, 0.85f);
         Gizmos.DrawWireCube(targetAreaCenter, new Vector3(targetAreaSize.x, targetAreaSize.y, 0.1f));
 

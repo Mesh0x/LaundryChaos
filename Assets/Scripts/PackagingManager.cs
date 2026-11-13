@@ -45,7 +45,7 @@ public class PackagingManager : MonoBehaviour
 
     private void Start()
     {
-        SyncAllUnits();
+        SyncAllUnits(newlyUnlockedIndex: -1);
     }
 
     public int GetCost()
@@ -65,40 +65,62 @@ public class PackagingManager : MonoBehaviour
 
         int cost = GetCost();
         GameManager.Instance.SpendCash(cost);
+
+        int boughtIndex = _purchasedCount;
         _purchasedCount++;
         PlayerPrefs.SetInt(saveKey, _purchasedCount);
         PlayerPrefs.Save();
 
-        SyncAllUnits();
+        SyncAllUnits(newlyUnlockedIndex: boughtIndex);
         OnPackagingPurchased?.Invoke();
         return true;
     }
 
-    private void SyncAllUnits()
+    private void SyncAllUnits(int newlyUnlockedIndex)
     {
         if (packagingUnits == null) return;
 
         for (int i = 0; i < packagingUnits.Count; i++)
         {
             bool unlocked = i < _purchasedCount;
+            bool playAnim = unlocked && (i == newlyUnlockedIndex);
             PackagingUnitSlot unit = packagingUnits[i];
             if (unit == null) continue;
 
             if (unit.packagingMachine != null)
+            {
                 unit.packagingMachine.SetRoomUnlocked(unlocked);
+                if (unlocked && unit.packagingMachine.TryGetComponent<MachineBuildSequence>(out var machSeq))
+                {
+                    if (playAnim) machSeq.PlayBuildAnimation();
+                    else machSeq.ShowInstant();
+                }
+            }
 
             if (unit.conveyorBelt != null)
             {
                 unit.conveyorBelt.gameObject.SetActive(unlocked);
                 unit.conveyorBelt.SetUnlocked(unlocked);
+                if (unlocked && unit.conveyorBelt.TryGetComponent<MachineBuildSequence>(out var beltSeq))
+                {
+                    if (playAnim) beltSeq.PlayBuildAnimation();
+                    else beltSeq.ShowInstant();
+                }
             }
 
             if (unit.extraObjectsToEnable != null)
             {
                 for (int j = 0; j < unit.extraObjectsToEnable.Length; j++)
                 {
-                    if (unit.extraObjectsToEnable[j] != null)
-                        unit.extraObjectsToEnable[j].SetActive(unlocked);
+                    GameObject extra = unit.extraObjectsToEnable[j];
+                    if (extra == null) continue;
+
+                    extra.SetActive(unlocked);
+                    if (unlocked && extra.TryGetComponent<MachineBuildSequence>(out var extraSeq))
+                    {
+                        if (playAnim) extraSeq.PlayBuildAnimation();
+                        else extraSeq.ShowInstant();
+                    }
                 }
             }
         }
@@ -110,7 +132,7 @@ public class PackagingManager : MonoBehaviour
         _purchasedCount = 0;
         PlayerPrefs.DeleteKey(saveKey);
         PlayerPrefs.Save();
-        SyncAllUnits();
+        SyncAllUnits(newlyUnlockedIndex: -1);
         OnPackagingPurchased?.Invoke();
     }
 }

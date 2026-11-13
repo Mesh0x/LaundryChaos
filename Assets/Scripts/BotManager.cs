@@ -12,7 +12,7 @@ public class BotManager : MonoBehaviour
 
     [Header("Prefab ve Doğma Noktaları")]
     [SerializeField] private GameObject botPrefab;
-    [SerializeField] private Transform[] spawnPoints; // Bu odadaki 5 adet bot noktası
+    [SerializeField] private Transform[] spawnPoints;
 
     [Header("Kilit Koşulu (Collected Şartı)")]
     [Tooltip("Bu odadaki botların açılması için toplanması gereken toplam çamaşır sayısı")]
@@ -49,7 +49,6 @@ public class BotManager : MonoBehaviour
 
     public float CurrentMoveSpeed => baseSpeed + (_speedLevel * speedIncreasePerLevel);
 
-    // Event: (int cost, string buttonText, bool canInteract)
     public static event Action<int, string, bool> OnBotUpgradeStateChanged;
 
     private void Awake()
@@ -91,11 +90,11 @@ public class BotManager : MonoBehaviour
     {
         for (int i = 0; i < _botCount; i++)
         {
-            SpawnBotInstance(i);
+            SpawnBotInstance(i, playBuildAnim: false);
         }
     }
 
-    private void SpawnBotInstance(int index)
+    private void SpawnBotInstance(int index, bool playBuildAnim)
     {
         if (botPrefab == null) return;
 
@@ -114,6 +113,12 @@ public class BotManager : MonoBehaviour
             botScript.SetIdlePoint(idleTransform);
         }
 
+        if (botObj.TryGetComponent<MachineBuildSequence>(out var buildSeq))
+        {
+            if (playBuildAnim) buildSeq.PlayBuildAnimation();
+            else buildSeq.ShowInstant();
+        }
+
         _activeBots.Add(botObj);
     }
 
@@ -127,7 +132,7 @@ public class BotManager : MonoBehaviour
         }
         else
         {
-            int extraBotIndex = _botCount - 1; // 2. bot için 0, 3. bot için 1...
+            int extraBotIndex = _botCount - 1;
             return Mathf.RoundToInt(baseNewBotCost * Mathf.Pow(newBotCostMultiplier, extraBotIndex));
         }
     }
@@ -168,7 +173,7 @@ public class BotManager : MonoBehaviour
             {
                 _botCount++;
                 PlayerPrefs.SetInt(BotCountKey, _botCount);
-                SpawnBotInstance(_botCount - 1);
+                SpawnBotInstance(_botCount - 1, playBuildAnim: true);
             }
 
             PlayerPrefs.Save();
