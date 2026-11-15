@@ -41,7 +41,6 @@ public class SkillData : ScriptableObject
         MagnetCursor             = 13,
         MachineDurability        = 14,
 
-        // --- ENDGAME: KİRLİ ÇAMAŞIR FABRİKATÖRÜ ---
         DirtyLaundryFabricator   = 15,
         FabricatorInterval       = 16,
         FabricatorDirtiness      = 17,
@@ -53,12 +52,10 @@ public class SkillData : ScriptableObject
         AutoWash                 = 22,
         LaundryIncomeMultiplier  = 23,
 
-        // --- AIRCRAFT (UÇAK) YETENEKLERİ ---
         AirCraftThrowSpeed       = 26,
         AirCraftAirdropChance    = 27,
         AirCraftOilDropChance    = 28,
 
-        // --- ALTIN ÇAMAŞIR ---
         GoldenLaundryChance      = 60,
         GoldenLaundryDuration    = 61,
 
@@ -72,7 +69,6 @@ public class SkillData : ScriptableObject
         SkirtGirlIncomeMultiplier = 37, 
         TigerPostIncomeMultiplier = 38, 
 
-        // --- KİRLİLİK & KARGA SİSTEMİ ---
         DirtinessMultiplier         = 40,
         GroundDirtinessAccumulation = 41,
         DetergentPerDirtiness       = 42,
@@ -80,34 +76,27 @@ public class SkillData : ScriptableObject
         CrowPoopPotency             = 44,
         CrowCount                   = 45,
 
-        // --- SAKIZ ATAN ÇOCUK SİSTEMİ ---
         GumKidCount                 = 50,
         GumFrequency                = 51,
         GumPotency                  = 52,
 
-        // --- BOT TEMİZLİK SİSTEMİ ---
         BotMopCleaning              = 70,
 
-        // --- 2. ODA: KURUTMA SİSTEMİ ---
         VentilatorPower             = 80,
         VentilatorAutoBlow          = 81,
 
-        // --- TRANSFER MAKİNESİ & MANCINIK ---
         TransferMachineSpeed        = 90,
         TransferMachineCapacity     = 91,
         CatapultThrowSpeed          = 92,
 
-        // --- 3. ODA: ÜTÜ SİSTEMİ ---
         IronSpeed                   = 100,
         IronQuality                 = 101,
         AutoIroning                 = 102,
         IronDuration                = 103,
 
-        // --- 4. ODA: BANT & PAKETLEME SİSTEMİ ---
         ConveyorBeltSpeed           = 110,
         PackagingSpeed              = 111,
         
-        // --- 5. ODA: KARGO ARACI SİSTEMİ ---
         TruckDeliverySpeed          = 112,
         TruckPayoutQuality          = 113,
         AutoGarageDoor              = 114
@@ -127,50 +116,67 @@ public class SkillData : ScriptableObject
 
     public bool IsPrerequisiteMet()
     {
-        if (effectType == SkillEffectType.VentilatorPower || effectType == SkillEffectType.VentilatorAutoBlow ||
-            effectType == SkillEffectType.TransferMachineSpeed || effectType == SkillEffectType.TransferMachineCapacity ||
+        // 1. Kurutma Odası Yetenekleri
+        if (effectType == SkillEffectType.VentilatorPower ||
+            effectType == SkillEffectType.VentilatorAutoBlow ||
+            effectType == SkillEffectType.TransferMachineSpeed ||
+            effectType == SkillEffectType.TransferMachineCapacity ||
             effectType == SkillEffectType.CatapultThrowSpeed)
         {
-            if (FanManager.Instance != null && !FanManager.Instance.IsDryerRoomUnlocked)
+            if (FanManager.Instance == null || !FanManager.Instance.IsDryerRoomUnlocked)
                 return false;
         }
 
-        if (effectType == SkillEffectType.PackagingSpeed)
+        // 2. Ütü Odası Yetenekleri
+        if (effectType == SkillEffectType.IronSpeed ||
+            effectType == SkillEffectType.IronQuality ||
+            effectType == SkillEffectType.AutoIroning ||
+            effectType == SkillEffectType.IronDuration)
         {
-            if (PackagingManager.Instance != null && !PackagingManager.Instance.IsUnlocked)
-                return false;
-        }
-        
-        if (effectType == SkillEffectType.TruckDeliverySpeed || effectType == SkillEffectType.TruckPayoutQuality || effectType == SkillEffectType.AutoGarageDoor)
-        {
-            if (CargoTruckManager.Instance != null && !CargoTruckManager.Instance.IsPurchased)
+            if (IronManager.Instance == null || !IronManager.Instance.IsRoomUnlocked)
                 return false;
         }
 
+        // 3. Paketleme & Konveyör Yetenekleri
+        if (effectType == SkillEffectType.ConveyorBeltSpeed ||
+            effectType == SkillEffectType.PackagingSpeed)
+        {
+            if (PackagingManager.Instance == null || !PackagingManager.Instance.IsUnlocked)
+                return false;
+        }
+
+        // 4. Kargo Kamyonu Yetenekleri
+        if (effectType == SkillEffectType.TruckDeliverySpeed ||
+            effectType == SkillEffectType.TruckPayoutQuality ||
+            effectType == SkillEffectType.AutoGarageDoor)
+        {
+            if (CargoTruckManager.Instance == null || !CargoTruckManager.Instance.IsPurchased)
+                return false;
+        }
+
+        // 5. Kıyafet Kilidi Şartı
         if (IsLaundrySpecificSkill())
         {
             if (targetLaundry != null && !targetLaundry.isUnlocked)
-            {
                 return false;
-            }
         }
 
-        if (SkillTreeGraphBuilder1.Instance == null) return false;
-
+        // 6. Ağaçtaki Önceki Yetenek (Prerequisite) Bağlantıları
         if (prerequisiteSkill != null)
         {
-            if (SkillTreeGraphBuilder1.Instance.GetLevel(prerequisiteSkill) <= 0) return false;
+            if (SkillTreeGraphBuilder1.Instance == null || SkillTreeGraphBuilder1.Instance.GetLevel(prerequisiteSkill) <= 0)
+                return false;
         }
 
         if (prerequisiteSkills != null && prerequisiteSkills.Count > 0)
         {
+            if (SkillTreeGraphBuilder1.Instance == null) return false;
+
             for (int i = 0; i < prerequisiteSkills.Count; i++)
             {
                 SkillData req = prerequisiteSkills[i];
                 if (req != null && SkillTreeGraphBuilder1.Instance.GetLevel(req) <= 0)
-                {
                     return false;
-                }
             }
         }
 
@@ -190,7 +196,8 @@ public class SkillData : ScriptableObject
                effectType == SkillEffectType.BotMopCleaning       ||
                effectType == SkillEffectType.AutoIroning          ||
                effectType == SkillEffectType.VentilatorAutoBlow   ||
-               effectType == SkillEffectType.AutoGarageDoor;
+               effectType == SkillEffectType.AutoGarageDoor       ||
+               effectType == SkillEffectType.SecondMachine;
     }
 
     public float CalculateTotalValue(int currentLevel)
@@ -391,19 +398,16 @@ public class SkillData : ScriptableObject
         
         if (effectType == SkillEffectType.TruckDeliverySpeed)
         {
-            return level; // 1 ile 5 arası
+            return level; 
         }
         
         if (effectType == SkillEffectType.TruckPayoutQuality)
         {
-            float[] payouts = new float[] { 0.60f, 0.70f, 0.80f, 0.90f, 1.00f };
+            float[] payouts = new float[] { 1.00f, 1.15f, 1.30f, 1.45f, 1.60f };
             return payouts[Mathf.Clamp(level - 1, 0, payouts.Length - 1)];
         }
 
-        if (effectType == SkillEffectType.DirtyLaundryFabricator)
-        {
-            return level;
-        }
+        if (effectType == SkillEffectType.DirtyLaundryFabricator) return level;
 
         if (effectType == SkillEffectType.TransferMachineSpeed)
         {
@@ -528,150 +532,6 @@ public class SkillData : ScriptableObject
         }
     }
 
-    public string GetDefaultSkillName()
-    {
-        return effectType switch
-        {
-            SkillEffectType.IronSpeed                   => "Lightweight Steam Iron",
-            SkillEffectType.IronQuality                 => "Pressing Precision",
-            SkillEffectType.AutoIroning                 => "Pneumatic Auto-Press",
-            SkillEffectType.IronDuration                => "Rapid Steam Press",
-            SkillEffectType.ConveyorBeltSpeed           => "Overclocked Conveyor Belt",
-            SkillEffectType.PackagingSpeed              => "Hydraulic Packaging Turbo",
-            SkillEffectType.TruckDeliverySpeed          => "Express Courier Logistics",
-            SkillEffectType.TruckPayoutQuality          => "Premium Shipping Contracts",
-            SkillEffectType.AutoGarageDoor              => "Automatic Garage Door Sensor",
-            SkillEffectType.BotMopCleaning              => "Bot Sanitation Module",
-            SkillEffectType.DirtyLaundryFabricator      => "Industrial Laundry Fabricator",
-            SkillEffectType.FabricatorInterval          => "Conveyor Overclock",
-            SkillEffectType.FabricatorDirtiness         => "Hazardous Chemical Stainer",
-            SkillEffectType.MachineDurability           => "Industrial Reinforced Parts",
-            SkillEffectType.TransferMachineSpeed        => "High-Speed Pneumatic Tubes",
-            SkillEffectType.TransferMachineCapacity     => "Reinforced Storage Hopper",
-            SkillEffectType.CatapultThrowSpeed          => "Hydraulic Catapult Overclock",
-
-            SkillEffectType.AirCraftThrowSpeed          => "Twin-Turboprop Boost",
-            SkillEffectType.AirCraftAirdropChance       => "Parachute Supply Crate",
-            SkillEffectType.AirCraftOilDropChance       => "Engine Oil Leak",
-
-            SkillEffectType.CrowCount                   => "Crow Flock",
-            SkillEffectType.DirtinessMultiplier         => "Stubborn Stains",
-            SkillEffectType.GroundDirtinessAccumulation => "Dust Magnet",
-            SkillEffectType.DetergentPerDirtiness       => "Foam Extractor",
-            SkillEffectType.CrowPoopFrequency           => "Aggressive Digestion",
-            SkillEffectType.CrowPoopPotency             => "Toxic Splat",
-            
-            SkillEffectType.GumKidCount                 => "Troublemaker Squad",
-            SkillEffectType.GumFrequency                => "Chain Chewer",
-            SkillEffectType.GumPotency                  => "Mega Splat Bubble",
-
-            SkillEffectType.MachineSpeed                => "Turbo Spin Motor",
-            SkillEffectType.MachineCapacity             => "Heavy-Duty Drum",
-            SkillEffectType.BasketSpeed                 => "Swift Basket Wheels",
-            SkillEffectType.IncomeMultiplier            => "Golden Detergent",
-            SkillEffectType.ExtraXPReward               => "Mastery Training",
-            SkillEffectType.MaxGroundLimit              => "Expanded Floor Space",
-            SkillEffectType.WorkerThrowSpeed            => "Hyper Throw Training",
-            SkillEffectType.HumanThrowSpeed             => "Worker Adrenaline",
-            SkillEffectType.TigerThrowSpeed             => "Feral Tiger Instinct",
-            SkillEffectType.BabyThrowSpeed              => "Toddler Tantrum Throw",
-            SkillEffectType.GirlThrowSpeed              => "Rapid Girl Precision",
-            SkillEffectType.DirectToMachine             => "Direct Chute System",
-            SkillEffectType.LaundryFlySpeed             => "Aerodynamic Folding",
-            SkillEffectType.GroundDecayDuration         => "Stain Shield Coating",
-            SkillEffectType.CriticalCashChance          => "Lucky Pocket Change",
-            SkillEffectType.InstantWashChance           => "Flash Wash Cycle",
-            SkillEffectType.SecondMachine               => "Twin Washer Setup",
-            SkillEffectType.MagnetCursor                => "Magnetic Collector",
-            SkillEffectType.AutoWash                    => "Smart Auto-Starter",
-            SkillEffectType.LaundryIncomeMultiplier     => "Premium Fabric Care",
-            SkillEffectType.SockIncomeMultiplier        => "Luxury Sock Care",
-            SkillEffectType.BriefIncomeMultiplier       => "Silk Underwear Wash",
-            SkillEffectType.TShirtIncomeMultiplier      => "Crisp T-Shirt Press",
-            SkillEffectType.ShortIncomeMultiplier       => "Sport Shorts Treatment",
-            SkillEffectType.HatIncomeMultiplier         => "Crown Hat Restoration",
-            SkillEffectType.PillowIncomeMultiplier      => "Velvet Pillow Fluffing",
-            SkillEffectType.PantIncomeMultiplier        => "Denim Master Wash",
-            SkillEffectType.SkirtGirlIncomeMultiplier   => "Designer Skirt Care",
-            SkillEffectType.TigerPostIncomeMultiplier   => "Skyrockets the payout of rare Tiger Pelts for ultimate endgame grind!",
-            SkillEffectType.VentilatorPower             => "Industrial Fan Motor",
-            SkillEffectType.VentilatorAutoBlow          => "Gale Force Auto-Chute",
-            _                                           => "Laundry Upgrade"
-        };
-    }
-
-    public string GetDefaultEnglishDescription()
-    {
-        return effectType switch
-        {
-            SkillEffectType.IronSpeed                   => "Reduces iron friction across 10 levels, significantly increasing mouse dragging and gliding speed.",
-            SkillEffectType.AutoIroning                 => "Equips irons with autonomous tracking sensors. Free irons automatically glide to and press unironed clothes on the table!",
-            SkillEffectType.IronQuality                 => "Sharpens crease removal precision across 5 levels. Each rank embeds a higher Quality Score into pressed garments!",
-            SkillEffectType.IronDuration                => "Reduces active ironing scrub duration across 5 levels. At Level 1, irons rub briefly; at Level 5, pressing is instantaneous!",
-            SkillEffectType.ConveyorBeltSpeed           => "Increases laundry transit velocity across the vertical wall conveyor belt by up to 250%.",
-            SkillEffectType.PackagingSpeed              => "Accelerates garment intake, shortens hydraulic press duration, and speeds up packaged crate sliding.",
-            SkillEffectType.TruckDeliverySpeed          => "Improves truck logistics! Levels 1-5 increase truck movement speed by up to 80% and heavily reduce waiting delays.",
-            SkillEffectType.TruckPayoutQuality          => "Renegotiate your shipping contracts! Levels 1-5 gradually remove the shipping penalties, maximizing your final payload cash!",
-            SkillEffectType.AutoGarageDoor              => "Installs an automated scanner on your exterior garage door so the truck never has to wait for you to open it!",
-            SkillEffectType.BotMopCleaning              => "Equips worker bots with mini scrubbing pads. When no laundry is available or machines are full, bots immediately wipe away dirty floor puddles!",
-            SkillEffectType.DirtyLaundryFabricator      => "Constructs up to 3 giant industrial machines that synthesize and shoot endless dirty laundry onto the floor automatically!",
-            SkillEffectType.FabricatorInterval          => "Overclocks the fabricator's exhaust pipes across 10 levels, drastically increasing laundry production speed.",
-            SkillEffectType.FabricatorDirtiness         => "Injects chemical sludge across 10 levels, heavily increasing dirtiness and detergent payout when washed.",
-            SkillEffectType.MachineDurability           => "Reinforces internal washer components. Reduces breakdown chance by 20% per level. At Level 5, washers NEVER break down!",
-            SkillEffectType.TransferMachineSpeed        => "Overclocks pneumatic transfer tubes, drastically increasing item throughput to match end-game catapult speeds.",
-            SkillEffectType.TransferMachineCapacity     => "Expands internal hopper storage capacity, preventing queue blockages during peak operational surges.",
-            SkillEffectType.CatapultThrowSpeed          => "Upgrades catapult hydraulic winches, reducing launch delays and speeding up projectile flight times.",
-
-            SkillEffectType.AirCraftThrowSpeed          => "Supercharges the aircraft's engines and flight frequency, dropping laundry across the facility much faster.",
-            SkillEffectType.AirCraftAirdropChance       => "Increases the chance of dropping a rare parachute supply crate packed with massive laundry bundles!",
-            SkillEffectType.AirCraftOilDropChance       => "Causes the aircraft's worn turbines to drip thick black motor oil, intensely staining laundry for massive detergent rewards!",
-
-            SkillEffectType.CrowCount                   => "Attracts crows to circle over the laundromat. Each level summons another crow!",
-            SkillEffectType.DirtinessMultiplier         => "Laundry gets thrown onto the ground with much tougher stains, increasing base dirtiness.",
-            SkillEffectType.GroundDirtinessAccumulation => "Laundry gathers dust faster while sitting on the floor, piling up dirtiness over time.",
-            SkillEffectType.DetergentPerDirtiness       => "Washing machines become more efficient at extracting detergent from heavily soiled laundry.",
-            SkillEffectType.CrowPoopFrequency           => "Makes the crows poop much more frequently across the laundromat floor.",
-            SkillEffectType.CrowPoopPotency             => "Greatly increases the dirtiness amount applied to laundry hit by crow droppings.",
-            
-            SkillEffectType.GumKidCount                 => "Hires street kids to hang around and spit sticky gum across the shop floor. More kids per level!",
-            SkillEffectType.GumFrequency                => "Kids chew and blow sticky bubblegum much faster, throwing them at a rapid pace.",
-            SkillEffectType.GumPotency                  => "Makes bubblegum larger and extra sticky, heavily increasing dirtiness applied on splash.",
-
-            SkillEffectType.MachineSpeed                => "Drastically reduces the 8s base washing time. Turns the washer into a jet engine at max level!",
-            SkillEffectType.MachineCapacity             => "Expands the 5-item drum capacity up to a massive 150-item industrial load.",
-            SkillEffectType.BasketSpeed                 => "Increases basket movement and transfer speed across the laundromat.",
-            SkillEffectType.IncomeMultiplier            => "Multiplies total cash earned from all completed wash cycles.",
-            SkillEffectType.ExtraXPReward               => "Boosts experience points gained from collecting and washing laundry.",
-            SkillEffectType.MaxGroundLimit              => "Expands floor space up to 350 items so fast workers never get blocked!",
-            SkillEffectType.WorkerThrowSpeed            => "Makes workers throw dirty laundry much faster. Insane rapid-fire at level 20!",
-            SkillEffectType.HumanThrowSpeed             => "Boosts human worker throwing speed into an unstoppable laundry storm.",
-            SkillEffectType.TigerThrowSpeed             => "Makes tigers drop rare pelts at a frantic, high-speed pace.",
-            SkillEffectType.BabyThrowSpeed              => "Makes babies toss dirty clothes and diapers at an energetic, chaotic speed.",
-            SkillEffectType.GirlThrowSpeed              => "Boosts helper girl throwing speed, tossing fashionable clothes rapidly across the floor.",
-            SkillEffectType.DirectToMachine             => "Collected laundry flies straight into available washing machines, bypassing the basket.",
-            SkillEffectType.LaundryFlySpeed             => "Increases the flying speed of collected clothes through the air.",
-            SkillEffectType.GroundDecayDuration         => "Prevents clothes on the floor from decaying and disappearing for a much longer time.",
-            SkillEffectType.CriticalCashChance          => "Grants a chance to earn double cash when collecting or washing laundry.",
-            SkillEffectType.InstantWashChance           => "Flash Wash Cycle",
-            SkillEffectType.SecondMachine               => "Twin Washer Setup",
-            SkillEffectType.MagnetCursor                => "Magnetic Collector",
-            SkillEffectType.AutoWash                    => "Smart Auto-Starter",
-            SkillEffectType.LaundryIncomeMultiplier     => "Premium Fabric Care",
-            SkillEffectType.SockIncomeMultiplier        => "Luxury Sock Care",
-            SkillEffectType.BriefIncomeMultiplier       => "Silk Underwear Wash",
-            SkillEffectType.TShirtIncomeMultiplier      => "Crisp T-Shirt Press",
-            SkillEffectType.ShortIncomeMultiplier       => "Sport Shorts Treatment",
-            SkillEffectType.HatIncomeMultiplier         => "Crown Hat Restoration",
-            SkillEffectType.PillowIncomeMultiplier      => "Velvet Pillow Fluffing",
-            SkillEffectType.PantIncomeMultiplier        => "Denim Master Wash",
-            SkillEffectType.SkirtGirlIncomeMultiplier   => "Designer Skirt Care",
-            SkillEffectType.TigerPostIncomeMultiplier   => "Skyrockets the payout of rare Tiger Pelts for ultimate endgame grind!",
-            SkillEffectType.VentilatorPower             => "Upgrades the drying fan motors. Drastically increases fan rotation speed and how fast wet laundry gets dried.",
-            SkillEffectType.VentilatorAutoBlow          => "Gale Force Auto-Chute",
-            _                                           => "Upgrades laundry operations."
-        };
-    }
-
     [ContextMenu("1. Bu Yetenegi Dengeli Uret")]
     public void GenerateBalancedLevels()
     {
@@ -698,16 +558,14 @@ public class SkillData : ScriptableObject
                  effectType == SkillEffectType.TransferMachineSpeed ||
                  effectType == SkillEffectType.TransferMachineCapacity ||
                  effectType == SkillEffectType.CatapultThrowSpeed ||
-                 effectType == SkillEffectType.GoldenLaundryChance)
+                 effectType == SkillEffectType.GoldenLaundryChance ||
+                 effectType == SkillEffectType.VentilatorPower)
         {
             maxLevel = 10;
         }
 
         GetEconomyParameters(out int recBaseCost, out float growthMult);
         baseCost = recBaseCost;
-
-        skillName = GetDefaultSkillName();
-        description = GetDefaultEnglishDescription();
 
         if (string.IsNullOrWhiteSpace(skillID))
         {
@@ -739,7 +597,6 @@ public class SkillData : ScriptableObject
 #if UNITY_EDITOR
         UnityEditor.EditorUtility.SetDirty(this);
 #endif
-        Debug.Log($"<color=green>[SkillData]</color> '{skillName}' ({effectType}) {maxLevel} Seviye olarak dengelendi! Lvl 1: {costs[0]} -> Max: {costs[maxLevel - 1]}");
     }
 
     private int RoundToNiceNumber(long val)

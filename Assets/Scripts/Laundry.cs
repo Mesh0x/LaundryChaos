@@ -4,6 +4,7 @@ using UnityEngine;
 public class LaundryBomb : MonoBehaviour
 {
     public enum LaundryState { Dirty, Wet, Clean }
+    public static event System.Action OnAnyLaundryDried;
     
     [Header("Durum (Otomatik Atanır)")]
     public LaundryState currentState = LaundryState.Dirty;
@@ -277,37 +278,101 @@ public class LaundryBomb : MonoBehaviour
 
         return belt;
     }
-
-    /// <summary>
-    /// Ütülenmiş kıyafeti kendine en yakın, açık ve kapasitesi müsait konveyör bandına uçurur.
-    /// </summary>
-    public bool TryAutoFlyToAvailableBelt()
+private void Update()
     {
-        if (_isFlyingToBelt || _isFlyingToDryerTarget || _isCollected || _isBasketDump) return false;
+        if (_isFlyingToDryerTarget || _isFlyingToBelt) return;
 
-        ConveyorBeltMachine availableBelt = FindClosestBelt();
+        if (!_isLanding && !_isCollected && !_isBasketDump) return;
 
-        if (availableBelt != null)
+        if (_isBasketDump)
         {
-            FlyToConveyorBelt(availableBelt);
-            return true;
+            _timer += Time.deltaTime;
+            float linearProgress = _timer / _throwDuration;
+            transform.Rotate(Vector3.forward * _rotationSpeed * Time.deltaTime);
+
+            if (linearProgress >= 1f || (transform.position - _targetPos).sqrMagnitude < 0.0225f)
+            {
+                if (LaundryPool.Instance != null) LaundryPool.Instance.Despawn(gameObject); else Destroy(gameObject);
+                return; 
+            }
+            else
+            {
+                Vector3 currentLinear = Vector3.Lerp(_startPos, _targetPos, linearProgress);
+                transform.position = new Vector3(currentLinear.x, currentLinear.y + (Mathf.Sin(linearProgress * Mathf.PI) * _arcHeight), currentLinear.z);
+                return; 
+            }
         }
-        return false;
-    }
 
-    public void FlyToConveyorBelt(ConveyorBeltMachine belt)
-    {
-        if (belt == null || _isFlyingToBelt) return;
+        if (_isLanding)
+        {
+            _timer += Time.deltaTime;
+            float linearProgress = _timer / _throwDuration;
 
-        if (!gameObject.activeInHierarchy) gameObject.SetActive(true);
-        enabled = true;
+            if (linearProgress >= 1f)
+            {
+                transform.position = _targetPos;
+                _isLanding = false;
 
-        if (_decayCoroutine != null) { StopCoroutine(_decayCoroutine); _decayCoroutine = null; }
-        if (_myCollider != null) _myCollider.enabled = false;
+                _groundDropTime = Time.time;
+                if (_myRb != null) _myRb.bodyType = RigidbodyType2D.Kinematic;
+                if (_myCollider != null) _myCollider.enabled = true; 
 
-        _isFlyingToBelt = true;
-        if (_flightCoroutine != null) StopCoroutine(_flightCoroutine);
-        _flightCoroutine = StartCoroutine(FlyToBeltRoutine(belt));
+                if (!_isBasketDump && !_isCollected)
+                {
+                    _decayCoroutine = StartCoroutine(GroundDecayRoutine());
+                }
+            }
+            else
+            {
+                Vector3 currentLinear = Vector3.Lerp(_startPos, _targetPos, linearProgress);
+                transform.position = new Vector3(currentLinear.x, currentLinear.y + (Mathf.Sin(linearProgress * Mathf.PI) * _arcHeight), currentLinear.z);
+            }
+        }
+
+        if (_isCollected && _isJumpingUp)
+        {
+            _jumpTimer += Time.deltaTime;
+            float progress = _jumpTimer / _jumpDuration;
+            transform.Rotate(Vector3.forward * _rotationSpeed * Time.deltaTime);
+
+            if (progress >= 1f) _isJumpingUp = false; 
+            else transform.position = new Vector3(_jumpStartPos.x, _jumpStartPos.y + (Mathf.Sin(progress * Mathf.PI) * _jumpForce), _jumpStartPos.z);
+        }
+        else if (_isCollected && !_isJumpingUp)
+        {
+            if (currentState == LaundryState.Dirty)
+            {
+                transform.Rotate(Vector3.forward * _rotationSpeed * Time.deltaTime);
+                Vector3 destinationPos = _assignedTargetTransform != null ? _assignedTargetTransform.position : transform.position;
+                float speedBonus = GetFlySpeedBonus();
+                transform.position = Vector3.MoveTowards(transform.position, destinationPos, _flySpeed * (1f + speedBonus) * Time.deltaTime);
+
+                if ((transform.position - destinationPos).sqrMagnitude < 0.0625f)
+                {
+                    int itemValue = _myInventoryData != null ? _myInventoryData.cashValue : 5;
+                    bool added = false; // BAŞLANGIÇ DURUMU (BUG FIX)
+
+                    if (_isHeadingToMachine)
+                    {
+                        if (_reservedMachine != null) added = _reservedMachine.TryAddLaundry(_myInventoryData, itemValue, _currentDirtiness, gameObject);
+                        else if (WashingMachineManager.Instance != null) added = WashingMachineManager.Instance.TryAddLaundry(_myInventoryData, itemValue, _currentDirtiness, gameObject);
+
+                        if (!added && BasketManager.Instance != null) added = BasketManager.Instance.TryAddLaundryToBasket(itemValue, _currentDirtiness, _myInventoryData, gameObject);
+                    }
+                    else
+                    {
+                        if (BasketManager.Instance != null) added = BasketManager.Instance.TryAddLaundryToBasket(itemValue, _currentDirtiness, _myInventoryData, gameObject);
+                    }
+
+                    // BUG FIX: Makine de sepet de aynı salise dolduysa ve reddedildiyse Arafta kalma, parayı bas ve yok ol!
+                    if (!added)
+                    {
+                        if (GameManager.Instance != null) GameManager.Instance.AddCashOnly(itemValue);
+                        if (LaundryPool.Instance != null) LaundryPool.Instance.Despawn(gameObject); else Destroy(gameObject);
+                    }
+                }
+            }
+        }
     }
 
     private IEnumerator FlyToBeltRoutine(ConveyorBeltMachine targetBelt)
@@ -341,7 +406,6 @@ public class LaundryBomb : MonoBehaviour
         _isFlyingToBelt = false;
         _flightCoroutine = null;
 
-        // Uçuş sırasında bant dolduysa kendine en yakın diğer boş bandı bul
         if (targetBelt != null && targetBelt.CanAcceptLaundry)
         {
             targetBelt.ReceiveLaundryFromIron(this);
@@ -362,10 +426,45 @@ public class LaundryBomb : MonoBehaviour
             }
             else
             {
-                if (_myCollider != null) _myCollider.enabled = true;
+                // BUG FIX: Kargo alanı da kilitliyse Arafta kalma, parayı bas ve yok ol!
+                if (GameManager.Instance != null) GameManager.Instance.AddCashOnly(_myInventoryData != null ? _myInventoryData.cashValue : 10);
+                if (LaundryPool.Instance != null) LaundryPool.Instance.Despawn(gameObject); else Destroy(gameObject);
             }
         }
     }
+    /// <summary>
+    /// Ütülenmiş kıyafeti kendine en yakın, açık ve kapasitesi müsait konveyör bandına uçurur.
+    /// </summary>
+    public bool TryAutoFlyToAvailableBelt()
+    {
+        if (_isFlyingToBelt || _isFlyingToDryerTarget || _isCollected || _isBasketDump) return false;
+
+        ConveyorBeltMachine availableBelt = FindClosestBelt();
+
+        if (availableBelt != null)
+        {
+            FlyToConveyorBelt(availableBelt);
+            return true;
+        }
+        return false;
+    }
+
+    public void FlyToConveyorBelt(ConveyorBeltMachine belt)
+    {
+        if (belt == null || _isFlyingToBelt) return;
+
+        if (!gameObject.activeInHierarchy) gameObject.SetActive(true);
+        enabled = true;
+
+        if (_decayCoroutine != null) { StopCoroutine(_decayCoroutine); _decayCoroutine = null; }
+        if (_myCollider != null) _myCollider.enabled = false;
+
+        _isFlyingToBelt = true;
+        if (_flightCoroutine != null) StopCoroutine(_flightCoroutine);
+        _flightCoroutine = StartCoroutine(FlyToBeltRoutine(belt));
+    }
+
+   
 
     public void ApplyDrying(float dryAmount)
     {
@@ -377,7 +476,8 @@ public class LaundryBomb : MonoBehaviour
         if (_currentWetness <= 0f)
         {
             _currentWetness = 0f;
-            SetState(LaundryState.Clean); 
+            SetState(LaundryState.Clean);
+            OnAnyLaundryDried?.Invoke();
 
             if (floatingPopupPrefab != null && gameObject.activeInHierarchy)
             {
@@ -499,94 +599,7 @@ public class LaundryBomb : MonoBehaviour
         _rotationSpeed = Random.Range(720f, 1080f) * (Random.value > 0.5f ? 1f : -1f);
     }
 
-    private void Update()
-    {
-        if (_isFlyingToDryerTarget || _isFlyingToBelt) return;
-
-        if (!_isLanding && !_isCollected && !_isBasketDump) return;
-
-        if (_isBasketDump)
-        {
-            _timer += Time.deltaTime;
-            float linearProgress = _timer / _throwDuration;
-            transform.Rotate(Vector3.forward * _rotationSpeed * Time.deltaTime);
-
-            if (linearProgress >= 1f || (transform.position - _targetPos).sqrMagnitude < 0.0225f)
-            {
-                if (LaundryPool.Instance != null) LaundryPool.Instance.Despawn(gameObject); else Destroy(gameObject);
-                return; 
-            }
-            else
-            {
-                Vector3 currentLinear = Vector3.Lerp(_startPos, _targetPos, linearProgress);
-                transform.position = new Vector3(currentLinear.x, currentLinear.y + (Mathf.Sin(linearProgress * Mathf.PI) * _arcHeight), currentLinear.z);
-                return; 
-            }
-        }
-
-        if (_isLanding)
-        {
-            _timer += Time.deltaTime;
-            float linearProgress = _timer / _throwDuration;
-
-            if (linearProgress >= 1f)
-            {
-                transform.position = _targetPos;
-                _isLanding = false;
-
-                _groundDropTime = Time.time;
-                if (_myRb != null) _myRb.bodyType = RigidbodyType2D.Kinematic;
-                if (_myCollider != null) _myCollider.enabled = true; 
-
-                if (!_isBasketDump && !_isCollected)
-                {
-                    _decayCoroutine = StartCoroutine(GroundDecayRoutine());
-                }
-            }
-            else
-            {
-                Vector3 currentLinear = Vector3.Lerp(_startPos, _targetPos, linearProgress);
-                transform.position = new Vector3(currentLinear.x, currentLinear.y + (Mathf.Sin(linearProgress * Mathf.PI) * _arcHeight), currentLinear.z);
-            }
-        }
-
-        if (_isCollected && _isJumpingUp)
-        {
-            _jumpTimer += Time.deltaTime;
-            float progress = _jumpTimer / _jumpDuration;
-            transform.Rotate(Vector3.forward * _rotationSpeed * Time.deltaTime);
-
-            if (progress >= 1f) _isJumpingUp = false; 
-            else transform.position = new Vector3(_jumpStartPos.x, _jumpStartPos.y + (Mathf.Sin(progress * Mathf.PI) * _jumpForce), _jumpStartPos.z);
-        }
-        else if (_isCollected && !_isJumpingUp)
-        {
-            if (currentState == LaundryState.Dirty)
-            {
-                transform.Rotate(Vector3.forward * _rotationSpeed * Time.deltaTime);
-                Vector3 destinationPos = _assignedTargetTransform != null ? _assignedTargetTransform.position : transform.position;
-                float speedBonus = GetFlySpeedBonus();
-                transform.position = Vector3.MoveTowards(transform.position, destinationPos, _flySpeed * (1f + speedBonus) * Time.deltaTime);
-
-                if ((transform.position - destinationPos).sqrMagnitude < 0.0625f)
-                {
-                    int itemValue = _myInventoryData != null ? _myInventoryData.cashValue : 5;
-                    if (_isHeadingToMachine)
-                    {
-                        bool added = false;
-                        if (_reservedMachine != null) added = _reservedMachine.TryAddLaundry(_myInventoryData, itemValue, _currentDirtiness, gameObject);
-                        else if (WashingMachineManager.Instance != null) added = WashingMachineManager.Instance.TryAddLaundry(_myInventoryData, itemValue, _currentDirtiness, gameObject);
-
-                        if (!added && BasketManager.Instance != null) BasketManager.Instance.TryAddLaundryToBasket(itemValue, _currentDirtiness, _myInventoryData, gameObject);
-                    }
-                    else
-                    {
-                        if (BasketManager.Instance != null) BasketManager.Instance.TryAddLaundryToBasket(itemValue, _currentDirtiness, _myInventoryData, gameObject);
-                    }
-                }
-            }
-        }
-    }
+   
 
     private IEnumerator GroundDecayRoutine()
     {

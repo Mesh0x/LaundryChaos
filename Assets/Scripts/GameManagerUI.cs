@@ -484,7 +484,6 @@ public class GameManagerUI : MonoBehaviour
         GameManager.OnCashChanged += UpdateCashUI;
         GameManager.OnDetergentChanged += UpdateDetergentUI_Counter; 
         GameManager.OnTotalCollectedChanged += UpdateTotalCollectedUI;
-        LevelManager.OnXPChanged += UpdateXpUI;
         BasketManager.OnBasketUpgraded += UpdateBasketUpgradeUI;
         DetergentManager.OnDetergentUpgraded += UpdateDetergentUI;
         BotManager.OnBotUpgradeStateChanged += UpdateBotUI;
@@ -494,9 +493,10 @@ public class GameManagerUI : MonoBehaviour
         FanManager.OnFanPurchased += UpdateFanShopUI;
         CatapultManager.OnCatapultPurchased += UpdateCatapultShopUI;
         TransferMachineManager.OnTransferMachinePurchased += UpdateTransferMachineShopUI;
-        IronManager.OnIronPurchased += UpdateIronShopUI;
-        PackagingManager.OnPackagingPurchased += UpdatePackagingShopUI;
-        CargoTruckManager.OnTruckPurchased += UpdateTruckShopUI;
+        IronManager.OnIronPurchased += HandleIronOrRoomUpdated;
+        PackagingManager.OnPackagingPurchased += HandleIronOrRoomUpdated;
+        CargoTruckManager.OnTruckPurchased += HandleIronOrRoomUpdated;
+        RoomUnlockZone.OnAnyRoomUnlocked += HandleIronOrRoomUpdated;
     }
 
     void OnDisable()
@@ -504,7 +504,6 @@ public class GameManagerUI : MonoBehaviour
         GameManager.OnCashChanged -= UpdateCashUI;
         GameManager.OnDetergentChanged -= UpdateDetergentUI_Counter;
         GameManager.OnTotalCollectedChanged -= UpdateTotalCollectedUI;
-        LevelManager.OnXPChanged -= UpdateXpUI;
         BasketManager.OnBasketUpgraded -= UpdateBasketUpgradeUI;
         DetergentManager.OnDetergentUpgraded -= UpdateDetergentUI;
         BotManager.OnBotUpgradeStateChanged -= UpdateBotUI;
@@ -514,9 +513,19 @@ public class GameManagerUI : MonoBehaviour
         FanManager.OnFanPurchased -= UpdateFanShopUI;
         CatapultManager.OnCatapultPurchased -= UpdateCatapultShopUI;
         TransferMachineManager.OnTransferMachinePurchased -= UpdateTransferMachineShopUI;
-        IronManager.OnIronPurchased -= UpdateIronShopUI;
-        PackagingManager.OnPackagingPurchased -= UpdatePackagingShopUI;
-        CargoTruckManager.OnTruckPurchased -= UpdateTruckShopUI;
+        IronManager.OnIronPurchased -= HandleIronOrRoomUpdated;
+        PackagingManager.OnPackagingPurchased -= HandleIronOrRoomUpdated;
+        CargoTruckManager.OnTruckPurchased -= HandleIronOrRoomUpdated;
+        RoomUnlockZone.OnAnyRoomUnlocked -= HandleIronOrRoomUpdated;
+    }
+
+    private void HandleIronOrRoomUpdated()
+    {
+        HandleSkillDataReady();
+        if (SkillTreeGraphBuilder1.Instance != null)
+        {
+            SkillTreeGraphBuilder1.Instance.RefreshAll();
+        }
     }
 
     private void HandleSkillDataReady()
@@ -864,10 +873,17 @@ public class GameManagerUI : MonoBehaviour
     {
         if (buyIronButton == null || IronManager.Instance == null) return;
 
+        bool isRoomUnlocked = IronManager.Instance.IsRoomUnlocked;
         int purchased = IronManager.Instance.PurchasedCount;
         int max = IronManager.Instance.MaxIronLimit;
 
-        if (purchased >= max)
+        if (!isRoomUnlocked)
+        {
+            if (ironLockOverlay != null) ironLockOverlay.SetActive(true);
+            if (buyIronCostText != null) buyIronCostText.text = "ROOM LOCKED";
+            buyIronButton.interactable = false;
+        }
+        else if (purchased >= max)
         {
             if (ironLockOverlay != null) ironLockOverlay.SetActive(false);
             if (buyIronCostText != null) buyIronCostText.text = "MAXED";
@@ -882,7 +898,7 @@ public class GameManagerUI : MonoBehaviour
         }
     }
 
-   public void UpdatePackagingShopUI()
+    public void UpdatePackagingShopUI()
     {
         if (buyPackagingButton == null || PackagingManager.Instance == null) return;
 

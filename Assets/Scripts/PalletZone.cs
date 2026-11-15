@@ -4,6 +4,7 @@ using UnityEngine;
 public class PalletZone : MonoBehaviour
 {
     public static PalletZone Instance { get; private set; }
+    public static readonly List<PalletZone> AllPallets = new List<PalletZone>();
 
     [Header("Izgara / Slot Ayarları")]
     [Tooltip("Yan yana kaç kutu dizilecek")]
@@ -28,16 +29,46 @@ public class PalletZone : MonoBehaviour
     private void Awake()
     {
         if (Instance == null) Instance = this;
-        else { Destroy(gameObject); return; }
+        if (!AllPallets.Contains(this)) AllPallets.Add(this);
 
         if (baseOriginPoint == null) baseOriginPoint = transform;
     }
 
+    private void OnDestroy()
+    {
+        AllPallets.Remove(this);
+        if (Instance == this)
+        {
+            Instance = AllPallets.Count > 0 ? AllPallets[0] : null;
+        }
+    }
+
+    /// <summary>
+    /// Verilen dünya konumuna en yakın, aktif ve boş yeri olan paleti döndürür.
+    /// </summary>
+    public static PalletZone GetClosestAvailablePallet(Vector3 fromPosition)
+    {
+        PalletZone best = null;
+        float bestSqr = float.MaxValue;
+
+        for (int i = 0; i < AllPallets.Count; i++)
+        {
+            PalletZone p = AllPallets[i];
+            if (p == null || !p.gameObject.activeInHierarchy || p.IsFull) continue;
+
+            float sqr = ((Vector2)p.transform.position - (Vector2)fromPosition).sqrMagnitude;
+            if (sqr < bestSqr)
+            {
+                bestSqr = sqr;
+                best = p;
+            }
+        }
+
+        return best;
+    }
+
     /// <summary>
     /// Boş olan en alt ve en soldaki slot indexini bulur.
-    /// 0, 1 -> 1. Kat (yan yana)
-    /// 2, 3 -> 2. Kat (üstlerine)
-    /// 4, 5 -> 3. Kat
     /// </summary>
     public bool TryGetNextAvailableSlot(out int slotIndex, out Vector3 worldPos)
     {
@@ -81,7 +112,7 @@ public class PalletZone : MonoBehaviour
         int col = slotIndex % columns;       // Sütun (Yatay)
 
         Vector3 origin = baseOriginPoint != null ? baseOriginPoint.position : transform.position;
-        return origin + new Vector3(col * xOffset, layer * yOffset, -layer * 0.05f); // Kat çıktıkça sprite öne gelsin
+        return origin + new Vector3(col * xOffset, layer * yOffset, -layer * 0.05f);
     }
 
     private void OnDrawGizmosSelected()

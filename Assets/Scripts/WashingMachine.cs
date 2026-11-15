@@ -486,14 +486,15 @@ public class WashingMachine : MonoBehaviour
 
         if (_containedItems.Count > 0)
         {
-            // DURUM A: Kurutma odası henüz kilitli -> Çamaşırları transfer borusuna gönderme, doğrudan nakit parayı ver.
+            float cashMultiplier = SkillTreeManager.Instance != null 
+                ? SkillTreeManager.Instance.GetTotalEffectValue(SkillData.SkillEffectType.IncomeMultiplier) 
+                : 0f;
+
+            // DURUM A: Kurutma odası henüz kilitli -> Doğrudan nakit parayı ver.
             if (!isDryerRoomUnlocked)
             {
                 int totalCashFromWash = 0;
-                float cashMultiplier = SkillTreeManager.Instance != null 
-                    ? SkillTreeManager.Instance.GetTotalEffectValue(SkillData.SkillEffectType.IncomeMultiplier) 
-                    : 0f;
-
+                
                 for (int i = 0; i < _containedItems.Count; i++)
                 {
                     totalCashFromWash += _containedItems[i].baseCashValue;
@@ -506,14 +507,10 @@ public class WashingMachine : MonoBehaviour
 
                 int finalCashReward = Mathf.RoundToInt(totalCashFromWash * (1f + cashMultiplier) * frenzyMultiplier);
 
-                if (GameManager.Instance != null)
-                {
-                    GameManager.Instance.AddCashOnly(finalCashReward);
-                }
-
+                if (GameManager.Instance != null) GameManager.Instance.AddCashOnly(finalCashReward);
                 ShowCashPopup(finalCashReward);
             }
-            // DURUM B: 2. Oda açık -> Çamaşırları kurutulmak üzere transfer makinesine aktar.
+            // DURUM B: 2. Oda açık -> Çamaşırları transfer makinesine aktar (BONUSLARI İÇİNE YAZARAK)
             else
             {
                 if (TryGetComponent<ModularPipeBulge>(out var localPipe))
@@ -523,7 +520,14 @@ public class WashingMachine : MonoBehaviour
 
                 List<LaundryItemData> itemsToSend = new List<LaundryItemData>(_containedItems);
 
-                // CS1061 Çözümü: DistributeToMachines yerine DistributeFromWasher kullanıldı
+                // BUG FIX: Gelir çarpanlarını (Income & Frenzy) diğer odalara aktarılacak eşyalara önceden işle!
+                // Böylece Paketleme ve Kargo arabası bu eşyayı koliye basarken gerçek (çarpanlı) değerini alır.
+                for (int i = 0; i < itemsToSend.Count; i++)
+                {
+                    float baseValue = itemsToSend[i].baseCashValue;
+                    itemsToSend[i].baseCashValue = Mathf.RoundToInt(baseValue * (1f + cashMultiplier) * frenzyMultiplier);
+                }
+
                 if (TransferMachineManager.Instance != null)
                 {
                     TransferMachineManager.Instance.DistributeFromWasher(transform.position, itemsToSend);

@@ -4,7 +4,7 @@ using UnityEngine;
 public class IroningZone : MonoBehaviour
 {
     public static IroningZone Instance { get; private set; }
-
+public static event System.Action OnAnyLaundryIroned;
     [Header("Masa Sınırları (Çalışma Alanı)")]
     [SerializeField] private Vector2 tableCenter;
     [SerializeField] private Vector2 tableSize = new Vector2(3.5f, 1.8f);
@@ -151,12 +151,14 @@ public class IroningZone : MonoBehaviour
         return true;
     }
 
-    public void OnLaundryIroned(LaundryBomb laundry)
+   public void OnLaundryIroned(LaundryBomb laundry)
     {
         if (laundry == null) return;
 
         _reservations.Remove(laundry);
         _ironedUntil[laundry] = Time.time + ironedCooldown;
+
+        OnAnyLaundryIroned?.Invoke();
 
         if (ironSizzleAudio != null) ironSizzleAudio.Play();
 

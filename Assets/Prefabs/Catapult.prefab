@@ -146,9 +146,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ddccafbe562c0304f89a466828938085, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  machineVisualRoot: {fileID: 0}
-  machineRenderers: []
-  workerObjectOrPrefab: {fileID: 0}
+  machineVisualRoot: {fileID: 5101203107523171993}
+  machineRenderers:
+  - {fileID: 1335380615493412442}
+  workerObjectOrPrefab: {fileID: 3907910612373514123, guid: 718ac397717b6dd4f89573be7a91c3a1, type: 3}
   workerSpawnPoint: {fileID: 0}
   hammerLoopCount: 2
   popDuration: 0.32

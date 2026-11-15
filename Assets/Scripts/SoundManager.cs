@@ -14,12 +14,10 @@ public class SoundManager : MonoBehaviour
     [SerializeField] private float maxPitch = 1.45f;
     [SerializeField] private float pitchResetTime = 0.5f;
 
-    // Ses Ayarları
     private const string SfxVolumeKey = "Settings_SFXVolume";
     private float _sfxVolume = 0.8f;
     public float SfxVolume => _sfxVolume;
 
-    // Kod ile RAM'de sentezlenecek ses klipleri
     private AudioClip _generatedCollectClip;
     private AudioClip _generatedDumpClip;
     private AudioClip _generatedCashClip;
@@ -27,18 +25,18 @@ public class SoundManager : MonoBehaviour
     private AudioClip _generatedClickClip;
     private AudioClip _generatedLandClip;
     private AudioClip _generatedMachineLoadClip;
-    private AudioClip _generatedFabricatorLaunchClip; // YENİ: Fabrikatör fırlatma sesi
+    private AudioClip _generatedFabricatorLaunchClip;
     private AudioClip _generatedFanMotorClip;
+    private AudioClip _generatedHammerHitClip;
 
     private float _currentPitch;
     private float _lastCollectTime;
 
-    // Ses ayarı her slider hareketinde diske yazılmasın (mobilde takılma yapar)
     private bool _volumeDirty;
     private float _volumeSaveTime;
     private const int SampleRate = 44100;
 
-  private void Awake()
+    private void Awake()
     {
         if (Instance == null)
         {
@@ -58,14 +56,13 @@ public class SoundManager : MonoBehaviour
         ApplyVolume();
         _currentPitch = basePitch;
 
-        // Senkron çalıştırmak yerine Coroutine ile karelere bölerek üret
         StartCoroutine(GenerateProceduralAudioClipsRoutine());
     }
 
     private System.Collections.IEnumerator GenerateProceduralAudioClipsRoutine()
     {
         _generatedCollectClip = CreateCollectBubbleSound();
-        yield return null; // 1 frame bekle, CPU nefes alsın
+        yield return null;
 
         _generatedDumpClip = CreateBasketDumpSound();
         _generatedCashClip = CreateCashCoinSound();
@@ -81,6 +78,7 @@ public class SoundManager : MonoBehaviour
 
         _generatedFabricatorLaunchClip = CreateFabricatorLaunchSound();
         _generatedFanMotorClip = CreateFanMotorSound();
+        _generatedHammerHitClip = CreateHammerHitSound();
     }
 
     private void Update()
@@ -128,7 +126,6 @@ public class SoundManager : MonoBehaviour
 
     #region Prosedürel Ses Sentezleyiciler
 
-    // 1. Çamaşır Alma: Tokluğu azaltılmış, daha hafif, berrak ve çıtır baloncuk "Pop"
     private AudioClip CreateCollectBubbleSound()
     {
         float duration = 0.065f;
@@ -161,7 +158,6 @@ public class SoundManager : MonoBehaviour
         return clip;
     }
 
-    // 2. Sepet Boşaltma
     private AudioClip CreateBasketDumpSound()
     {
         float duration = 0.05f;
@@ -186,7 +182,6 @@ public class SoundManager : MonoBehaviour
         return clip;
     }
 
-    // 3. Para/Makine
     private AudioClip CreateCashCoinSound()
     {
         float duration = 0.35f;
@@ -214,7 +209,6 @@ public class SoundManager : MonoBehaviour
         return clip;
     }
 
-    // 4. Upgrade
     private AudioClip CreateUpgradeFanfareSound()
     {
         float noteDuration = 0.065f;
@@ -245,7 +239,6 @@ public class SoundManager : MonoBehaviour
         return clip;
     }
 
-    // 5. Buton Tıklaması
     private AudioClip CreateButtonClickSound()
     {
         float duration = 0.035f;
@@ -264,7 +257,6 @@ public class SoundManager : MonoBehaviour
         return clip;
     }
 
-    // 6. Yere İniş: Tok esnek darbe
     private AudioClip CreateLandThudSound()
     {
         float duration = 0.12f;
@@ -292,7 +284,6 @@ public class SoundManager : MonoBehaviour
         return clip;
     }
 
-    // 7. Makineye Çamaşır Girişi: İnce, berrak arcade "Ting! / Point" tınısı
     private AudioClip CreateMachineLoadSound()
     {
         float duration = 0.10f;
@@ -327,7 +318,6 @@ public class SoundManager : MonoBehaviour
         return clip;
     }
 
-    // 8. Fabricator Fırlatma: Basınçlı hava tahliyesi ("pff-thump!")
     private AudioClip CreateFabricatorLaunchSound()
     {
         float duration = 0.22f;
@@ -341,14 +331,10 @@ public class SoundManager : MonoBehaviour
             float t = (float)i / sampleCount;
             float progress = (float)i / sampleCount;
 
-            // Düşük frekanslı mekanik vuruş (120 Hz -> 40 Hz)
             float freq = Mathf.Lerp(120f, 40f, progress);
             float subBass = Mathf.Sin(2f * Mathf.PI * freq * (i / (float)SampleRate));
-
-            // Basınçlı hava fısıltısı (Pnömatik gürültü)
             float noise = ((float)rnd.NextDouble() * 2f - 1f);
 
-            // Zarf: Hızlı yükseliş (attack) ve üssel sönümleme (decay)
             float attack = Mathf.Clamp01(t / 0.015f);
             float decay = Mathf.Exp(-t * 18f);
 
@@ -357,6 +343,70 @@ public class SoundManager : MonoBehaviour
         }
 
         AudioClip clip = AudioClip.Create("Synth_FabricatorLaunch", sampleCount, 1, SampleRate, false);
+        clip.SetData(samples, 0);
+        return clip;
+    }
+
+    private AudioClip CreateFanMotorSound()
+    {
+        float duration = 1.0f;
+        int sampleCount = Mathf.RoundToInt(SampleRate * duration);
+        float[] samples = new float[sampleCount];
+
+        System.Random rnd = new System.Random();
+
+        float subFreq = 45f;
+        float bladeFreq = 120f;
+
+        for (int i = 0; i < sampleCount; i++)
+        {
+            float t = (float)i / sampleCount;
+
+            float subBass = Mathf.Sin(2f * Mathf.PI * subFreq * (i / (float)SampleRate));
+            float bladeCut = Mathf.Sin(2f * Mathf.PI * bladeFreq * (i / (float)SampleRate));
+            float bladeWobble = Mathf.Sin(2f * Mathf.PI * 4f * t);
+            float windNoise = ((float)rnd.NextDouble() * 2f - 1f) * 0.15f;
+
+            float sample = (subBass * 0.4f) + (bladeCut * (0.3f + (bladeWobble * 0.1f))) + windNoise;
+
+            samples[i] = Mathf.Clamp(sample * 0.35f, -1f, 1f);
+        }
+
+        AudioClip clip = AudioClip.Create("Synth_FanMotor", sampleCount, 1, SampleRate, false);
+        clip.SetData(samples, 0);
+        return clip;
+    }
+
+    // Çekiç Vurma Sesi: Tok gövde darbesi + metalik tını + keskin darbe gürültüsü
+    private AudioClip CreateHammerHitSound()
+    {
+        float duration = 0.16f;
+        int sampleCount = Mathf.RoundToInt(SampleRate * duration);
+        float[] samples = new float[sampleCount];
+
+        System.Random rnd = new System.Random();
+
+        for (int i = 0; i < sampleCount; i++)
+        {
+            float t = (float)i / sampleCount;
+            float timeSec = i / (float)SampleRate;
+
+            // 1. Tok vuruş gövdesi (210 Hz -> 68 Hz)
+            float bodyFreq = Mathf.Lerp(210f, 68f, Mathf.Pow(t, 0.35f));
+            float bodyTone = Mathf.Sin(2f * Mathf.PI * bodyFreq * timeSec) * Mathf.Exp(-t * 24f);
+
+            // 2. Metalik çekiç çınlaması (inarmonik iki ton)
+            float metalRing = (Mathf.Sin(2f * Mathf.PI * 980f * timeSec) * 0.6f +
+                               Mathf.Sin(2f * Mathf.PI * 1490f * timeSec) * 0.4f) * Mathf.Exp(-t * 32f);
+
+            // 3. İlk çarpma anı keskin gürültü
+            float transient = (t < 0.08f) ? (((float)rnd.NextDouble() * 2f - 1f) * (1f - (t / 0.08f))) : 0f;
+
+            float sample = (bodyTone * 0.55f) + (metalRing * 0.35f) + (transient * 0.45f);
+            samples[i] = Mathf.Clamp(sample * 0.65f, -1f, 1f);
+        }
+
+        AudioClip clip = AudioClip.Create("Synth_HammerHit", sampleCount, 1, SampleRate, false);
         clip.SetData(samples, 0);
         return clip;
     }
@@ -428,57 +478,20 @@ public class SoundManager : MonoBehaviour
     {
         if (_generatedFabricatorLaunchClip == null || sfxSource == null) return;
 
-        // Her atışta organik bir farklılık olması için hafif pitch varyasyonu
         float prevPitch = sfxSource.pitch;
         sfxSource.pitch = Random.Range(0.92f, 1.08f);
         sfxSource.PlayOneShot(_generatedFabricatorLaunchClip);
         sfxSource.pitch = prevPitch;
     }
-// RAM'de sentezlenecek ses klipleri listene ekle:
-    
 
-    // GenerateProceduralAudioClips() metodu içine ekle:
-    
-
-    // Yeni Prosedürel Fan Sesi Metodu
-    private AudioClip CreateFanMotorSound()
+    public void PlayHammerHitSound()
     {
-        // 1 saniyelik, sürekli tekrar edebilen (loop) bir motor uğultusu yaratır
-        float duration = 1.0f;
-        int sampleCount = Mathf.RoundToInt(SampleRate * duration);
-        float[] samples = new float[sampleCount];
+        if (_generatedHammerHitClip == null || sfxSource == null) return;
 
-        System.Random rnd = new System.Random();
-
-        float subFreq = 45f;   // Kalın uğultu (Motor gövdesi)
-        float bladeFreq = 120f; // Pervane dönüş sesi (Rüzgar)
-
-        for (int i = 0; i < sampleCount; i++)
-        {
-            float t = (float)i / sampleCount;
-
-            // 1. Motorun Sub-Bass Uğultusu
-            float subBass = Mathf.Sin(2f * Mathf.PI * subFreq * (i / (float)SampleRate));
-
-            // 2. Pervanenin Havayı Kesme Sesi (Testere dişi ve hafif dalgalanmalı)
-            float bladeCut = Mathf.Sin(2f * Mathf.PI * bladeFreq * (i / (float)SampleRate));
-            float bladeWobble = Mathf.Sin(2f * Mathf.PI * 4f * t); // Saniyede 4 kez hafif dalgalanma
-
-            // 3. Rüzgar Fısıltısı (Filtrelenmiş Beyaz Gürültü)
-            float windNoise = ((float)rnd.NextDouble() * 2f - 1f) * 0.15f;
-
-            // Hepsini Harmanla
-            float sample = (subBass * 0.4f) + (bladeCut * (0.3f + (bladeWobble * 0.1f))) + windNoise;
-
-            samples[i] = Mathf.Clamp(sample * 0.35f, -1f, 1f);
-        }
-
-        AudioClip clip = AudioClip.Create("Synth_FanMotor", sampleCount, 1, SampleRate, false);
-        clip.SetData(samples, 0);
-        return clip;
+        sfxSource.pitch = Random.Range(0.90f, 1.12f);
+        sfxSource.PlayOneShot(_generatedHammerHitClip);
     }
 
-    // Fan.cs'nin sesi alabilmesi için Public Getter
     public AudioClip GetFanMotorClip()
     {
         return _generatedFanMotorClip;

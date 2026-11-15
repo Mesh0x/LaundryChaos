@@ -37,22 +37,24 @@ public class IronTool : MonoBehaviour
 
     private ParticleSystem.EmissionModule _emissionModule;
 
-    private float EffectiveFollowSpeed
+    private float IronSpeedBonus
     {
         get
         {
-            float bonus = 0f;
             if (SkillTreeGraphBuilder1.Instance != null)
             {
-                bonus = SkillTreeGraphBuilder1.Instance.GetTotalCalculatedEffectValue(SkillData.SkillEffectType.IronSpeed);
+                return SkillTreeGraphBuilder1.Instance.GetTotalCalculatedEffectValue(SkillData.SkillEffectType.IronSpeed);
             }
-            else if (SkillTreeManager.Instance != null)
+            if (SkillTreeManager.Instance != null)
             {
-                bonus = SkillTreeManager.Instance.GetTotalEffectValue(SkillData.SkillEffectType.IronSpeed);
+                return SkillTreeManager.Instance.GetTotalEffectValue(SkillData.SkillEffectType.IronSpeed);
             }
-            return baseFollowMouseSpeed * (1f + bonus);
+            return 0f;
         }
     }
+
+    private float EffectiveFollowSpeed => baseFollowMouseSpeed * (1f + IronSpeedBonus);
+    private float EffectiveAutoGlideSpeed => autoGlideSpeed * (1f + IronSpeedBonus);
 
     private bool IsAutoIroningUnlocked
     {
@@ -111,8 +113,6 @@ public class IronTool : MonoBehaviour
             _emissionModule.rateOverTime = idleEmissionRate;
             if (!steamPS.isPlaying) steamPS.Play();
         }
-
-        Debug.Log($"<color=cyan>[IronTool Awake]</color> '{name}' uyandı! ActiveSelf: {gameObject.activeSelf}");
     }
 
     private void Start()
@@ -122,7 +122,6 @@ public class IronTool : MonoBehaviour
             _mySlotIndex = IroningZone.Instance.RegisterIron(this);
             transform.position = IroningZone.Instance.GetRestSlotPosition(_mySlotIndex);
             visualTransform.rotation = Quaternion.Euler(0f, 0f, restZRotation);
-            Debug.Log($"<color=cyan>[IronTool Start]</color> '{name}' slot #{_mySlotIndex} olarak IroningZone'a kaydoldu.");
         }
         else
         {
@@ -130,7 +129,6 @@ public class IronTool : MonoBehaviour
         }
     }
 
-    // Obje kapanınca coroutine ölüyor ama referans null olmuyordu -> iron kalıcı kilitleniyordu.
     private void OnDisable()
     {
         _pressingCoroutine = null;
@@ -197,7 +195,6 @@ public class IronTool : MonoBehaviour
         if (_pressingCoroutine != null) return;
         if (IroningZone.Instance == null) { ReturnToRestSlot(); return; }
 
-        // Hedef geçerli mi? (Artık sadece BAŞKA ütü rezerve ettiyse geçersiz)
         bool targetInvalid =
             _currentAutoTarget == null ||
             !IroningZone.Instance.IsLaundryValidForIroning(_currentAutoTarget, this) ||
@@ -211,26 +208,18 @@ public class IronTool : MonoBehaviour
             if (_retargetTimer <= 0f)
             {
                 _retargetTimer = Random.Range(0.15f, 0.25f);
-
                 _ironedLaundries.RemoveWhere(l => l == null);
-
                 _currentAutoTarget = IroningZone.Instance.RequestTargetLaundry(transform.position, this);
-
-                if (_currentAutoTarget != null)
-                {
-                    Debug.Log($"<color=green>[IronTool #{_mySlotIndex}]</color> Hedefe kilitlendi: {_currentAutoTarget.name} | Konum: {_currentAutoTarget.transform.position}");
-                }
             }
         }
 
-        // Doğrudan hedefin dünya koordinatına süzül
         if (_currentAutoTarget != null)
         {
             Vector3 dest = _currentAutoTarget.transform.position;
             dest.z = 0f;
 
             Vector3 prevPos = transform.position;
-            transform.position = Vector3.MoveTowards(transform.position, dest, autoGlideSpeed * Time.deltaTime);
+            transform.position = Vector3.MoveTowards(transform.position, dest, EffectiveAutoGlideSpeed * Time.deltaTime);
 
             float deltaX = transform.position.x - prevPos.x;
             float targetZRot = -Mathf.Clamp(deltaX * 80f, -moveTiltAmount, moveTiltAmount);
@@ -238,7 +227,6 @@ public class IronTool : MonoBehaviour
 
             if (steamPS != null) _emissionModule.rateOverTime = activeEmissionRate;
 
-            // Çamaşırın üstüne vardığında ovma sürecini başlat
             if (((Vector2)transform.position - (Vector2)dest).sqrMagnitude < 0.15f)
             {
                 StartPressingProcess(_currentAutoTarget);

@@ -83,6 +83,15 @@ public sealed class SkillTreeGeneratedNode1 : MonoBehaviour, IPointerEnterHandle
         }
     }
 
+    public bool IsNodeAccessible()
+    {
+        if (Data == null || SkillTreeGraphBuilder1.Instance == null) return false;
+        int currentLevel = SkillTreeGraphBuilder1.Instance.GetLevel(this);
+        if (currentLevel > 0) return true;
+
+        return SkillTreeGraphBuilder1.Instance.IsParentUnlocked(this) && Data.IsPrerequisiteMet();
+    }
+
     public void Refresh()
     {
         if (Data == null || SkillTreeGraphBuilder1.Instance == null) return;
@@ -90,12 +99,10 @@ public sealed class SkillTreeGeneratedNode1 : MonoBehaviour, IPointerEnterHandle
 
         int currentLevel = manager.GetLevel(this);
         bool maxed = currentLevel >= Mathf.Max(1, Data.maxLevel);
-        bool parentUnlocked = manager.IsParentUnlocked(this);
-        bool laundryUnlocked = !Data.IsLaundrySpecificSkill() || Data.IsPrerequisiteMet();
+        bool accessible = IsNodeAccessible();
         bool isUnlocked = currentLevel > 0;
 
-        // Parent kapalıysa VEYA parent açık olsa bile kıyafet henüz dükkandan açılmamışsa kilit sprite'ını bas
-        bool showLockSprite = (!parentUnlocked || !laundryUnlocked) && !maxed && lockedSprite != null;
+        bool showLockSprite = !accessible && !maxed && lockedSprite != null;
 
         if (isUnlocked && !_wasUnlockedLastFrame && gameObject.activeInHierarchy)
         {
@@ -109,7 +116,7 @@ public sealed class SkillTreeGeneratedNode1 : MonoBehaviour, IPointerEnterHandle
 
             if (isUnlocked)
                 frame.color = unlockedColor;
-            else if (parentUnlocked)
+            else if (accessible)
                 frame.color = availableColor;
             else
                 frame.color = lockedColor;
@@ -121,7 +128,7 @@ public sealed class SkillTreeGeneratedNode1 : MonoBehaviour, IPointerEnterHandle
         if (titleText != null) titleText.text = string.Empty;
         if (levelText != null) levelText.text = string.Empty;
 
-        if (!manager.CanUnlock(this)) _hovered = false;
+        if (!accessible) _hovered = false;
     }
 
     public void TriggerPunchEffect()
@@ -167,9 +174,7 @@ public sealed class SkillTreeGeneratedNode1 : MonoBehaviour, IPointerEnterHandle
     {
         if (SkillTreeGraphBuilder1.Instance == null) return;
 
-        bool parentUnlocked = SkillTreeGraphBuilder1.Instance.IsParentUnlocked(this);
-
-        if (parentUnlocked)
+        if (IsNodeAccessible())
         {
             _hovered = true;
             if (SkillTreeGraphTooltip1.Instance != null)
@@ -182,8 +187,6 @@ public sealed class SkillTreeGeneratedNode1 : MonoBehaviour, IPointerEnterHandle
     public void OnPointerExit(PointerEventData eventData)
     {
         _hovered = false;
-        // Tooltip üzerindeki butona tıklanabilmesi için anında kapatmıyoruz.
-        // Tooltip kendi dışına tıklandığında veya başka node'a geçildiğinde kapanır/güncellenir.
         if (SkillTreeGraphTooltip1.Instance != null)
         {
             SkillTreeGraphTooltip1.Instance.OnNodePointerExit(this);
@@ -194,7 +197,13 @@ public sealed class SkillTreeGeneratedNode1 : MonoBehaviour, IPointerEnterHandle
     {
         if (eventData.button == PointerEventData.InputButton.Left && Data != null)
         {
-            // Tıklayınca doğrudan satın almaz; tooltip'i açar ve kilitler/odaklar
+            if (!IsNodeAccessible())
+            {
+                if (_punchCoroutine != null) StopCoroutine(_punchCoroutine);
+                _punchCoroutine = StartCoroutine(ColorFlashRoutine(new Color(1f, 0.25f, 0.25f, 1f), 0.2f));
+                return;
+            }
+
             if (SkillTreeGraphTooltip1.Instance != null)
             {
                 SkillTreeGraphTooltip1.Instance.Show(this);

@@ -14,6 +14,7 @@ public class PackedBox : MonoBehaviour
 
     private int _finalValue = 10;
     private int _currentSlotIndex = -1;
+    private PalletZone _ownerPallet;
     private bool _isLandedOnPallet = false;
     private bool _isDragging = false;
     private bool _isReturning = false;
@@ -33,11 +34,12 @@ public class PackedBox : MonoBehaviour
         _col = GetComponent<Collider2D>();
     }
 
-    public void LaunchToPallet(int cashValue, int ironQuality, Vector3 dropPos, Vector3 exitPos, int targetSlotIndex, Vector3 slotFinalPos)
+    public void LaunchToPallet(int cashValue, int ironQuality, Vector3 dropPos, Vector3 exitPos, int targetSlotIndex, Vector3 slotFinalPos, PalletZone ownerPallet = null)
     {
         float multiplier = 1f + (ironQuality * 0.35f);
         _finalValue = Mathf.RoundToInt(cashValue * multiplier);
         _currentSlotIndex = targetSlotIndex;
+        _ownerPallet = ownerPallet != null ? ownerPallet : PalletZone.Instance;
         _originalPalletPos = slotFinalPos;
 
         StartCoroutine(BoxJourneyToPalletRoutine(dropPos, exitPos, slotFinalPos));
@@ -45,7 +47,6 @@ public class PackedBox : MonoBehaviour
 
     private IEnumerator BoxJourneyToPalletRoutine(Vector3 dropPos, Vector3 exitPos, Vector3 slotFinalPos)
     {
-        // 1. Pres haznesinden yatay banda iniş
         while (((Vector2)transform.position - (Vector2)dropPos).sqrMagnitude > 0.005f)
         {
             transform.position = Vector3.MoveTowards(transform.position, dropPos, dropSpeed * Time.deltaTime);
@@ -53,7 +54,6 @@ public class PackedBox : MonoBehaviour
         }
         transform.position = dropPos;
 
-        // 2. Yatay bant üstünden çıkışa kayış
         while (((Vector2)transform.position - (Vector2)exitPos).sqrMagnitude > 0.005f)
         {
             transform.position = Vector3.MoveTowards(transform.position, exitPos, slideSpeed * Time.deltaTime);
@@ -61,7 +61,6 @@ public class PackedBox : MonoBehaviour
         }
         transform.position = exitPos;
 
-        // 3. Çıkış noktasından paletteki slotuna yay çizerek oturma
         float elapsed = 0f;
         float dur = 0.25f;
         Vector3 startHop = transform.position;
@@ -79,13 +78,11 @@ public class PackedBox : MonoBehaviour
         _originalPalletPos = slotFinalPos;
         _isLandedOnPallet = true;
 
-        if (PalletZone.Instance != null && _currentSlotIndex != -1)
+        if (_ownerPallet != null && _currentSlotIndex != -1)
         {
-            PalletZone.Instance.RegisterBoxToSlot(_currentSlotIndex, this);
+            _ownerPallet.RegisterBoxToSlot(_currentSlotIndex, this);
         }
     }
-
-    // --- MOUSE İLE TUTUP SÜRÜKLEME MEKANİĞİ ---
 
     private void OnMouseDown()
     {
@@ -95,7 +92,6 @@ public class PackedBox : MonoBehaviour
         Vector3 mouseWorld = _mainCam.ScreenToWorldPoint(Input.mousePosition);
         _dragOffset = transform.position - new Vector3(mouseWorld.x, mouseWorld.y, 0f);
 
-        // Tutulduğunu belli etmek için hafif öne al ve büyüt
         transform.position = new Vector3(transform.position.x, transform.position.y, -2f);
         transform.localScale = Vector3.one * 1.12f;
     }
@@ -108,13 +104,12 @@ public class PackedBox : MonoBehaviour
         transform.position = new Vector3(mouseWorld.x + _dragOffset.x, mouseWorld.y + _dragOffset.y, -2f);
     }
 
-   private void OnMouseUp()
+    private void OnMouseUp()
     {
         if (!_isDragging) return;
         _isDragging = false;
         transform.localScale = Vector3.one;
 
-        // Bırakılan alanda TruckLoadingZone var mı?
         Collider2D hit = Physics2D.OverlapPoint(transform.position, truckZoneLayer);
 
         if (hit != null)
@@ -122,12 +117,11 @@ public class PackedBox : MonoBehaviour
             TruckLoadingZone truckZone = hit.GetComponent<TruckLoadingZone>();
             if (truckZone != null && !truckZone.IsFull)
             {
-                truckZone.ReceiveBox(this);
+                LoadBoxIntoTruck(hit.gameObject);
                 return;
             }
         }
 
-        // Kamyon kasasına denk gelmediyse palete geri dön
         StartCoroutine(ReturnToPalletRoutine());
     }
 
@@ -139,7 +133,6 @@ public class PackedBox : MonoBehaviour
         float elapsed = 0f;
         float dur = 0.22f;
 
-        // Orijinal paletteki slotuna yay çizerek yumuşak dönüş
         while (elapsed < dur)
         {
             elapsed += Time.deltaTime;
@@ -156,21 +149,18 @@ public class PackedBox : MonoBehaviour
 
     public void LoadBoxIntoTruck(GameObject truckObj)
     {
-        // Palet slotunu kalıcı olarak boşalt (makine yeni kutu basabilir)
-        if (PalletZone.Instance != null && _currentSlotIndex != -1)
+        if (_ownerPallet != null && _currentSlotIndex != -1)
         {
-            PalletZone.Instance.ReleaseSlot(_currentSlotIndex);
+            _ownerPallet.ReleaseSlot(_currentSlotIndex);
             _currentSlotIndex = -1;
         }
 
-        // Varsa kamyon yükleme bileşenine kendini bildir
         if (truckObj.TryGetComponent<TruckLoadingZone>(out var truckZone))
         {
             truckZone.ReceiveBox(this);
         }
         else
         {
-            // Basit araba objesi durumunda doğrudan para ver ve yok et
             if (GameManager.Instance != null)
             {
                 GameManager.Instance.AddCashOnly(_finalValue);

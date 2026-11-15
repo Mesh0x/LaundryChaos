@@ -732,6 +732,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 180920446766900499}
+  - component: {fileID: 2114032797260926010}
   m_Layer: 0
   m_Name: PackagingPart
   m_TagString: Untagged
@@ -759,6 +760,28 @@ Transform:
   - {fileID: 4276468880479355567}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2114032797260926010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2702490165542871548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddccafbe562c0304f89a466828938085, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  machineVisualRoot: {fileID: 53140706087703408}
+  machineRenderers:
+  - {fileID: 3731112380189168720}
+  workerObjectOrPrefab: {fileID: 3907910612373514123, guid: 718ac397717b6dd4f89573be7a91c3a1, type: 3}
+  workerSpawnPoint: {fileID: 0}
+  hammerLoopCount: 2
+  popDuration: 0.32
+  popOvershootScale: 1.18
+  spawnDustCloudPS: {fileID: 0}
+  buildCompleteAudio: {fileID: 0}
 --- !u!1 &2975438408613901911
 GameObject:
   m_ObjectHideFlags: 0

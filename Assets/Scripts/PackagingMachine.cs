@@ -13,10 +13,13 @@ public class PackagingMachine : MonoBehaviour
     private bool _isRoomUnlocked = false;
     public bool IsRoomUnlocked => _isRoomUnlocked;
 
-    [Header("Bağlı Konveyör Bandı")]
+    [Header("Bağlı Konveyör Bandı & Hedef Palet")]
     [Tooltip("Bu makine açıldığında birlikte aktif olacak konveyör bandı")]
     [SerializeField] private ConveyorBeltMachine linkedBelt;
+    [Tooltip("Bu makinenin kutuları dizeceği palet. Boş bırakılırsa kendi altındaki veya en yakın müsait paleti otomatik seçer.")]
+    [SerializeField] private PalletZone targetPallet;
     public ConveyorBeltMachine LinkedBelt => linkedBelt;
+    public PalletZone TargetPallet => targetPallet;
 
     [Header("Paketleme & Tampon Kapasitesi")]
     [SerializeField] private int requiredClothesPerBox = 25;
@@ -52,7 +55,7 @@ public class PackagingMachine : MonoBehaviour
     [SerializeField] private AudioSource dropSfx;
 
     private int _currentBatchCount = 0;
-    private int _incomingInFlightCount = 0; // Yolda uçmakta/inmekte olan çamaşır sayısı
+    private int _incomingInFlightCount = 0;
     private int _accumulatedCash = 0;
     private int _totalIronScore = 0;
     private bool _isDispensing = false;
@@ -62,15 +65,43 @@ public class PackagingMachine : MonoBehaviour
 
     public Transform EntryPoint => entryPoint != null ? entryPoint : transform;
 
-    /// <summary>
-    /// Makinenin kilidi açıksa ve maksimum kapasitesi dolmadıysa yeni çamaşır kabul edebilir.
-    /// </summary>
+    private PalletZone ResolveTargetPallet()
+    {
+        if (targetPallet != null) return targetPallet;
+
+        Vector3 searchOrigin = conveyorExitPoint != null ? conveyorExitPoint.position : transform.position;
+        PalletZone closest = PalletZone.GetClosestAvailablePallet(searchOrigin);
+        if (closest != null) return closest;
+
+        if (PalletZone.AllPallets.Count > 0)
+        {
+            PalletZone best = null;
+            float bestSqr = float.MaxValue;
+            for (int i = 0; i < PalletZone.AllPallets.Count; i++)
+            {
+                PalletZone p = PalletZone.AllPallets[i];
+                if (p == null || !p.gameObject.activeInHierarchy) continue;
+                float sqr = ((Vector2)p.transform.position - (Vector2)searchOrigin).sqrMagnitude;
+                if (sqr < bestSqr)
+                {
+                    bestSqr = sqr;
+                    best = p;
+                }
+            }
+            if (best != null) return best;
+        }
+
+        return PalletZone.Instance;
+    }
+
     public bool CanAcceptLaundry
     {
         get
         {
             if (!_isRoomUnlocked) return false;
-            if (PalletZone.Instance != null && PalletZone.Instance.IsFull && (_currentBatchCount + _incomingInFlightCount) >= requiredClothesPerBox)
+
+            PalletZone pallet = ResolveTargetPallet();
+            if (pallet != null && pallet.IsFull && (_currentBatchCount + _incomingInFlightCount) >= requiredClothesPerBox)
                 return false;
 
             return (_currentBatchCount + _incomingInFlightCount) < maxBufferCapacity;
@@ -84,6 +115,7 @@ public class PackagingMachine : MonoBehaviour
 
         if (machineRenderer == null) machineRenderer = GetComponent<SpriteRenderer>();
         if (linkedBelt == null) linkedBelt = GetComponentInChildren<ConveyorBeltMachine>(true);
+        if (targetPallet == null) targetPallet = GetComponentInChildren<PalletZone>(true);
     }
 
     private void OnDestroy()
@@ -113,6 +145,11 @@ public class PackagingMachine : MonoBehaviour
             linkedBelt.SetUnlocked(unlocked);
         }
 
+        if (targetPallet != null)
+        {
+            targetPallet.gameObject.SetActive(unlocked);
+        }
+
         UpdateCounterUI();
 
         if (_isRoomUnlocked && _currentBatchCount >= requiredClothesPerBox && !_isDispensing)
@@ -121,9 +158,6 @@ public class PackagingMachine : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Ütülenen çamaşırlar için açık ve kapasitesi müsait olan en uygun makineyi bulur.
-    /// </summary>
     public static PackagingMachine GetAvailableMachine()
     {
         for (int i = 0; i < AllMachines.Count; i++)
@@ -137,9 +171,6 @@ public class PackagingMachine : MonoBehaviour
         return null;
     }
 
-    /// <summary>
-    /// Ütü masasından otomatik uçacak çamaşırın hedef bandını veya makine girişini verir.
-    /// </summary>
     public static Transform GetAutoFlyTarget(out PackagingMachine targetMachine)
     {
         targetMachine = GetAvailableMachine();
@@ -202,7 +233,6 @@ public class PackagingMachine : MonoBehaviour
         Vector3 inPos = entryPoint != null ? entryPoint.position : transform.position + Vector3.up;
         Vector3 chamberPos = packingChamberPoint != null ? packingChamberPoint.position : transform.position;
 
-        // 1. Girişe kavisli düşüş
         float elapsed = 0f;
         float dropDuration = 0.25f / speedMult;
         while (elapsed < dropDuration)
@@ -228,14 +258,12 @@ public class PackagingMachine : MonoBehaviour
 
         tr.position = inPos;
 
-        // 2. Giriş noktasında bekleme
         float waitDur = baseEntryWaitDuration / speedMult;
         if (waitDur > 0.001f)
         {
             yield return new WaitForSeconds(waitDur);
         }
 
-        // 3. Hazneye çekilme
         elapsed = 0f;
         float suckDur = baseSuckDuration / speedMult;
         while (elapsed < suckDur)
@@ -287,12 +315,14 @@ public class PackagingMachine : MonoBehaviour
             yield break;
         }
 
+        PalletZone activePallet = ResolveTargetPallet();
         float waitTimeout = 0f;
-        while (PalletZone.Instance != null && PalletZone.Instance.IsFull)
+        while (activePallet != null && activePallet.IsFull)
         {
             waitTimeout += 0.2f;
             if (waitTimeout > 30f) break;
             yield return new WaitForSeconds(0.2f);
+            activePallet = ResolveTargetPallet();
         }
 
         int targetSlot = -1;
@@ -301,9 +331,9 @@ public class PackagingMachine : MonoBehaviour
         Vector3 exitPos = conveyorExitPoint != null ? conveyorExitPoint.position : dropPos + Vector3.right * 2.2f;
         Vector3 slotTargetPos = exitPos + Vector3.right * 0.8f;
 
-        if (PalletZone.Instance != null)
+        if (activePallet != null)
         {
-            if (!PalletZone.Instance.TryGetNextAvailableSlot(out targetSlot, out var foundPos))
+            if (!activePallet.TryGetNextAvailableSlot(out targetSlot, out var foundPos))
                 slotTargetPos = exitPos;
             else
                 slotTargetPos = foundPos;
@@ -325,7 +355,7 @@ public class PackagingMachine : MonoBehaviour
         if (boxObj.TryGetComponent<PackedBox>(out var box))
         {
             int avgQuality = Mathf.RoundToInt((float)boxScore / Mathf.Max(1, clothesUsed));
-            box.LaunchToPallet(boxCash, avgQuality, dropPos, exitPos, targetSlot, slotTargetPos);
+            box.LaunchToPallet(boxCash, avgQuality, dropPos, exitPos, targetSlot, slotTargetPos, activePallet);
         }
 
         _currentBatchCount = Mathf.Max(0, _currentBatchCount - clothesUsed);
@@ -336,7 +366,6 @@ public class PackagingMachine : MonoBehaviour
         yield return new WaitForSeconds(0.1f / speedMult);
         _isDispensing = false;
 
-        // Kalan çamaşırlar hala 25 veya üzerindeyse sıradaki koliyi hemen bas
         if (_isRoomUnlocked && _currentBatchCount >= requiredClothesPerBox)
         {
             StartCoroutine(DispenseBoxRoutine());
@@ -369,5 +398,11 @@ public class PackagingMachine : MonoBehaviour
 
         Gizmos.color = Color.green;
         if (conveyorExitPoint != null) Gizmos.DrawWireSphere(conveyorExitPoint.position, 0.18f);
+
+        if (targetPallet != null)
+        {
+            Gizmos.color = Color.white;
+            Gizmos.DrawLine(transform.position, targetPallet.transform.position);
+        }
     }
 }

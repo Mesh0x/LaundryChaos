@@ -64,6 +64,12 @@ public sealed class SkillTreeGraphTooltip1 : MonoBehaviour, IPointerEnterHandler
     {
         if (node == null || node.Data == null || SkillTreeGraphBuilder1.Instance == null || container == null) return;
 
+        if (!node.IsNodeAccessible())
+        {
+            Hide();
+            return;
+        }
+
         if (_hideDelayCoroutine != null)
         {
             StopCoroutine(_hideDelayCoroutine);
@@ -72,16 +78,14 @@ public sealed class SkillTreeGraphTooltip1 : MonoBehaviour, IPointerEnterHandler
 
         _current = node;
 
-        // EMNİYET: Buton listener'ı düşmüşse veya Awake kaçtıysa tekrar bağla
         BindButtonListener();
-
         UpdateContent();
 
         container.SetActive(true);
         Position(node);
     }
 
-   public void UpdateContent()
+    public void UpdateContent()
     {
         if (_current == null || _current.Data == null || SkillTreeGraphBuilder1.Instance == null) return;
 
@@ -107,15 +111,8 @@ public sealed class SkillTreeGraphTooltip1 : MonoBehaviour, IPointerEnterHandler
             }
         }
 
-        // --- DEĞİŞEN KISIM BURASI ---
         bool isMax = currentLevel >= maxLevel;
-        
-        // Tooltip'in kilitli olup olmadığını "data.IsPrerequisiteMet()" yerine
-        // doğrudan Builder'ın "CanUnlock" metodu üzerinden soruyoruz.
-        // CanUnlock, hem parent oklarını, hem Inspector listesini hem de çamaşır kilitlerini zaten kontrol ediyor.
         bool canUnlock = manager.CanUnlock(_current);
-        
-        // Eğer max level değilse ve açılamıyorsa kesin kilitlidir.
         bool isLocked = !isMax && !canUnlock; 
 
         int price = manager.GetNextCost(_current);
@@ -128,7 +125,6 @@ public sealed class SkillTreeGraphTooltip1 : MonoBehaviour, IPointerEnterHandler
         }
         else if (isLocked)
         {
-            // Eğer özel bir kıyafete bağlıysa onu yaz, değilse genel kilit uyarısı ver
             if (data.IsLaundrySpecificSkill() && data.targetLaundry != null && !data.targetLaundry.isUnlocked)
             {
                 if (cost != null) cost.text = $"<color=#FF3333>Locked: Unlock {data.targetLaundry.laundryName} First!</color>";
@@ -155,19 +151,11 @@ public sealed class SkillTreeGraphTooltip1 : MonoBehaviour, IPointerEnterHandler
         if (upgradeButtonText != null) upgradeButtonText.text = btnText;
     }
 
-    // Butonun tetikleyeceği fonksiyon (Public yaptık ki Inspector'dan da bağlanabilsin)
     public void OnUpgradeButtonClicked()
     {
-        Debug.Log("<color=yellow>[TOOLTIP BUTTON]</color> Satın alma butonuna tıklandı!");
-
-        if (_current == null || SkillTreeGraphBuilder1.Instance == null)
-        {
-            Debug.LogError("<color=red>[TOOLTIP BUTTON]</color> _current node veya Builder1.Instance NULL!");
-            return;
-        }
+        if (_current == null || SkillTreeGraphBuilder1.Instance == null) return;
 
         bool success = SkillTreeGraphBuilder1.Instance.TryUnlock(_current);
-        Debug.Log($"<color=cyan>[TOOLTIP BUTTON]</color> TryUnlock sonucu: <b>{success}</b>");
 
         if (success)
         {

@@ -1,9 +1,12 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class WashingMachineManager : MonoBehaviour
 {
     public static WashingMachineManager Instance { get; private set; }
+
+    public static event Action OnMachineBought;
 
     [Header("Çoklu Makine Listesi")]
     [Tooltip("Sahnede kaç makine varsa sırayla buraya sürükle bırak.")]
@@ -117,6 +120,7 @@ public class WashingMachineManager : MonoBehaviour
             PlayerPrefs.Save();
             ApplyMachineVisibility(newlyUnlockedIndex: currentCount);
             RefreshAllMachineDisplays();
+            OnMachineBought?.Invoke();
         }
     }
 

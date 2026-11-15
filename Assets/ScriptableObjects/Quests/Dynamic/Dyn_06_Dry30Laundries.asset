@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c5bc6534c3433c43af8d655b3ea53f8, type: 3}
+  m_Name: Dyn_06_Dry30Laundries
+  m_EditorClassIdentifier: 
+  questID: dyn_dry_30
+  questTitle: Dry 30 Wet Laundries
+  objectiveType: 2
+  targetAmount: 30
+  baseRewardWeight: 60
+  customBackgroundSprite: {fileID: 0}
+  customIconSprite: {fileID: 0}
+  steamAchievementApiName: ACH_DRY_MASTER
+  requiredRoomStage: 1
+  isTutorialQuest: 0

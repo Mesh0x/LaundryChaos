@@ -8,6 +8,9 @@ public class IronManager : MonoBehaviour
 
     public static event Action OnIronPurchased;
 
+    [Header("Oda Kilidi Referansı")]
+    [SerializeField] private RoomUnlockZone ironRoomUnlock;
+
     [Header("Satın Alma Ayarları")]
     [SerializeField] private int baseIronCost = 1200;
     [SerializeField] private float costMultiplier = 1.65f;
@@ -23,9 +26,10 @@ public class IronManager : MonoBehaviour
     private int _purchasedCount = 1;
     private const string SAVE_KEY = "Iron_Purchased_Count";
 
+    public bool IsRoomUnlocked => ironRoomUnlock == null || ironRoomUnlock.IsUnlocked;
     public int PurchasedCount => _purchasedCount;
     public int MaxIronLimit => maxIronLimit;
-    public bool CanBuyNext => _purchasedCount < maxIronLimit;
+    public bool CanBuyNext => IsRoomUnlocked && _purchasedCount < maxIronLimit;
 
     private void Awake()
     {
@@ -69,7 +73,6 @@ public class IronManager : MonoBehaviour
 
     private void SyncActiveIrons(int newlyUnlockedIndex)
     {
-        // 1. Sahnedeki önceden yerleştirilmiş ütüleri aç/kapa
         for (int i = 0; i < prePlacedIrons.Count; i++)
         {
             if (prePlacedIrons[i] != null)
@@ -85,7 +88,6 @@ public class IronManager : MonoBehaviour
             }
         }
 
-        // 2. Eğer prefab ile dinamik üretiliyorsa eksikleri tamamla
         if (ironPrefab != null && ironingZone != null)
         {
             int currentActive = prePlacedIrons.Count;

@@ -55,15 +55,31 @@ public sealed class SkillTreeGraphBuilder1 : MonoBehaviour
     private void OnEnable()
     {
         UINewLaundryButton.OnLaundryUnlocked += HandleLaundryUnlocked;
+        IronManager.OnIronPurchased += HandleExternalUnlockChanged;
+        CargoTruckManager.OnTruckPurchased += HandleExternalUnlockChanged;
+        PackagingManager.OnPackagingPurchased += HandleExternalUnlockChanged;
+        FanManager.OnFanPurchased += HandleExternalUnlockChanged;
+        RoomUnlockZone.OnAnyRoomUnlocked += HandleExternalUnlockChanged;
     }
 
     private void OnDisable()
     {
         UINewLaundryButton.OnLaundryUnlocked -= HandleLaundryUnlocked;
+        IronManager.OnIronPurchased -= HandleExternalUnlockChanged;
+        CargoTruckManager.OnTruckPurchased -= HandleExternalUnlockChanged;
+        PackagingManager.OnPackagingPurchased -= HandleExternalUnlockChanged;
+        FanManager.OnFanPurchased -= HandleExternalUnlockChanged;
+        RoomUnlockZone.OnAnyRoomUnlocked -= HandleExternalUnlockChanged;
     }
 
     private void HandleLaundryUnlocked(LaundryData unlockedData)
     {
+        RefreshAll();
+    }
+
+    private void HandleExternalUnlockChanged()
+    {
+        RecalculateEffectTotals(false);
         RefreshAll();
     }
 
@@ -107,6 +123,13 @@ public sealed class SkillTreeGraphBuilder1 : MonoBehaviour
         }
     }
 
+    private string GetResolvedSkillID(SkillData data)
+    {
+        if (data == null) return string.Empty;
+        if (!string.IsNullOrWhiteSpace(data.skillID)) return data.skillID;
+        return data.effectType.ToString();
+    }
+
     private void LoadAllLevels()
     {
         _levelsById.Clear();
@@ -115,9 +138,9 @@ public sealed class SkillTreeGraphBuilder1 : MonoBehaviour
         foreach (SkillTreeGeneratedNode1 node in _nodes)
         {
             SkillData data = node.Data;
-            if (data == null || string.IsNullOrWhiteSpace(data.skillID)) continue;
+            if (data == null) continue;
 
-            string id = data.skillID;
+            string id = GetResolvedSkillID(data);
             if (_dataById.ContainsKey(id)) continue;
 
             string key = LevelPrefix + id;
@@ -266,8 +289,9 @@ public sealed class SkillTreeGraphBuilder1 : MonoBehaviour
 
     public int GetLevel(SkillData data)
     {
-        if (data == null || string.IsNullOrWhiteSpace(data.skillID)) return 0;
-        return _levelsById.TryGetValue(data.skillID, out int level) ? level : 0;
+        if (data == null) return 0;
+        string id = GetResolvedSkillID(data);
+        return _levelsById.TryGetValue(id, out int level) ? level : 0;
     }
 
     public int GetLevelByEffectType(SkillData.SkillEffectType effectType)
@@ -319,8 +343,9 @@ public sealed class SkillTreeGraphBuilder1 : MonoBehaviour
     public bool CanUnlock(SkillTreeGeneratedNode1 node)
     {
         if (node == null || node.Data == null) return false;
-        
-        if (node.Data.IsLaundrySpecificSkill() && !node.Data.IsPrerequisiteMet()) 
+
+        // Oda, makine, kamyon, ütü ve kıyafet ön koşullarını kontrol et
+        if (!node.Data.IsPrerequisiteMet())
             return false;
 
         int currentLevel = GetLevel(node);
@@ -333,6 +358,7 @@ public sealed class SkillTreeGraphBuilder1 : MonoBehaviour
     public bool IsParentUnlocked(SkillTreeGeneratedNode1 node)
     {
         if (node == null) return false;
+        if (!node.Data.IsPrerequisiteMet()) return false;
         if (GetLevel(node) > 0) return true;
 
         bool hasIncomingConnection = false;
@@ -393,10 +419,11 @@ public sealed class SkillTreeGraphBuilder1 : MonoBehaviour
                 return false;
         }
 
+        string id = GetResolvedSkillID(data);
         int newLevel = GetLevel(data) + 1;
-        _levelsById[data.skillID] = newLevel;
-        _dataById[data.skillID] = data;
-        PlayerPrefs.SetInt(LevelPrefix + data.skillID, newLevel);
+        _levelsById[id] = newLevel;
+        _dataById[id] = data;
+        PlayerPrefs.SetInt(LevelPrefix + id, newLevel);
 
         RecalculateEffectTotals(true);
         RefreshAll();
@@ -517,11 +544,12 @@ public sealed class SkillTreeGraphBuilder1 : MonoBehaviour
             SkillData data = node.Data;
             if (data == null) continue;
 
-            if (!string.IsNullOrWhiteSpace(data.skillID))
+            string id = GetResolvedSkillID(data);
+            if (!string.IsNullOrWhiteSpace(id))
             {
-                PlayerPrefs.DeleteKey(LevelPrefix + data.skillID);
-                for (int c = 0; c < 50; c++) PlayerPrefs.DeleteKey(LevelPrefix + data.skillID + "_Node_" + c);
-                _levelsById[data.skillID] = 0;
+                PlayerPrefs.DeleteKey(LevelPrefix + id);
+                for (int c = 0; c < 50; c++) PlayerPrefs.DeleteKey(LevelPrefix + id + "_Node_" + c);
+                _levelsById[id] = 0;
             }
 
             PlayerPrefs.DeleteKey(LegacyNodePrefix + node.gameObject.name);
