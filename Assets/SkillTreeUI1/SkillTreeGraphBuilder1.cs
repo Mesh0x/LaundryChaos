@@ -443,7 +443,10 @@ public sealed class SkillTreeGraphBuilder1 : MonoBehaviour
         {
             SkillTreeGraphTooltip1.Instance.Show(node);
         }
-
+// Toplam Skill Açma Sayısını 1 arttırır
+QuestManager.Instance?.NotifyProgress(QuestObjectiveType.UnlockAnySkillCount, 1);
+// Özel bir skill'se onu haberdar et
+QuestManager.Instance?.NotifySpecificSkillUnlocked(data.effectType);
         return true;
     }
 

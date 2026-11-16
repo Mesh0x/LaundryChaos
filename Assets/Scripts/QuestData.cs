@@ -2,16 +2,57 @@ using UnityEngine;
 
 public enum QuestObjectiveType
 {
-    CollectCash,      // Nakit kazan
-    HireWorkers,      // İşçi işe al
-    DryLaundries,     // Çamaşır kurut
-    WashLaundries,    // Kirli çamaşır topla / yıka
-    PackBoxes,        // Koli paketle
-    UnlockRoom,       // Oda kilidi aç
-    BuyMachines,      // Çamaşır makinesi al
-    IronLaundries,    // Çamaşır ütüle
-    CleanLaundries,   // Temiz çamaşır teslim et
-    SendTrucks        // Kargo kamyonu gönder
+    // Temel Toplama & Yıkama
+    CollectLaundryFromGround, 
+    WashLaundries,            
+    DryLaundries,             
+    IronLaundries,            
+    PackBoxes,                
+    DeliverPackages,          
+    
+    // Ekonomi & Harcama
+    EarnCash,                 
+    SpendCash,                
+    SpendDetergent,           
+    
+    // Satın Almalar & Geliştirmeler
+    HireWorker,               
+    HireGirl,
+    HireBaby,
+    HireTiger,
+    BuyAircraft,
+    BuyMachine,               
+    BuyThrower,
+    BuyFan,                   
+    BuyCatapult,              
+    BuyTransferMachine,       
+    BuyIron,                  
+    BuyPackagingMachine,      
+    BuyAutoBot,               
+    UpgradeBasket,            
+    
+    // Odalar & Koleksiyon
+    UnlockRoom,               
+    UnlockAllLaundries,
+    
+    // Skiller
+    OpenSkillTree,            
+    UnlockSpecificSkill,      
+    UnlockAnySkillCount,      
+    MaxAllSkills,
+    
+    // Çeşitli
+    CleanFloor,               
+    RepairMachine,            
+    StartCombi                
+}
+
+public enum QuestPhase
+{
+    Tutorial,
+    Intro,   
+    Mid,     
+    EndGame  
 }
 
 [CreateAssetMenu(fileName = "NewQuest", menuName = "Tycoon/Quest Data")]
@@ -19,26 +60,24 @@ public class QuestData : ScriptableObject
 {
     [Header("Görev Bilgileri")]
     public string questID;
-    public string questTitle; // Örn: "50 Çamaşır Topla"
+    public string questTitle;
 
-    [Header("Hedef ve Ödül Ağırlığı")]
+    [Header("Hedef ve Kategori")]
     public QuestObjectiveType objectiveType;
-    public int targetAmount = 10;
-    [Tooltip("Rastgele verilecek Para veya Deterjan miktarının temel çarpanı")]
+    public int targetAmount = 1;
+    
+    [Header("Faz ve Zorluk")]
+    public QuestPhase phase = QuestPhase.Intro;
     public int baseRewardWeight = 50;
 
-    [Header("Görseller (Sonra Eklenecek - Şimdilik Boş Kalabilir)")]
-    [Tooltip("Bu göreve özel kart arka planı (Boşsa kartın varsayılan arka planı kullanılır)")]
+    [Header("Spesifik Hedefler (Opsiyonel)")]
+    [Tooltip("Sadece UnlockSpecificSkill türü için geçerlidir.")]
+    public SkillData.SkillEffectType targetSkillEffect = SkillData.SkillEffectType.MachineSpeed;
+
+    [Header("Görseller")]
     public Sprite customBackgroundSprite;
-    [Tooltip("Bu göreve özel sol ikon (Boşsa ikon alanı otomatik gizlenir)")]
     public Sprite customIconSprite;
 
     [Header("Steam Achievement (Opsiyonel)")]
-    [Tooltip("Steamworks'teki Achievement API Name (Örn: ACH_WASH_100). Boş bırakılırsa Steam'e göndermez.")]
     public string steamAchievementApiName;
-
-    [Header("Dinamik Havuz Oda Şartı")]
-    [Tooltip("0: Başlangıç, 1: Kurutma Odası, 2: Ütü Odası, 3: Paketleme, 4: Kamyon")]
-    public int requiredRoomStage = 0;
-    public bool isTutorialQuest = false;
 }

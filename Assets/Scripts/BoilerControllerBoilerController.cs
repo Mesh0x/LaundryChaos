@@ -73,12 +73,10 @@ public class BoilerController : MonoBehaviour
 
         if (GameManager.Instance.SpendCash(gasCostPerSecond))
         {
-            // Performans dostu: Havuzdan spawn alarak anlık -$35 pop-up'ı üret
             SpawnExpensePopup($"-${gasCostPerSecond}");
         }
         else
         {
-            // Para bittiğinde otomatik kapat
             ToggleBoiler(false);
         }
     }
@@ -94,7 +92,7 @@ public class BoilerController : MonoBehaviour
 
         if (popupObj.TryGetComponent<FloatingText>(out var ft))
         {
-            ft.Setup(text, new Color(1f, 0.3f, 0.3f, 1f)); // Kırmızı masraf rengi
+            ft.Setup(text, new Color(1f, 0.3f, 0.3f, 1f));
         }
     }
 
@@ -113,6 +111,11 @@ public class BoilerController : MonoBehaviour
 
         _isBoilerOn = state;
         _costTimer = 0f;
+
+        if (state)
+        {
+            QuestManager.Instance?.NotifyProgress(QuestObjectiveType.StartCombi, 1);
+        }
 
         for (int i = 0; i < radiators.Count; i++)
         {

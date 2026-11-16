@@ -1,0 +1,559 @@
+fileFormatVersion: 2
+guid: 1e13408c9e1989c41937dd607d9862f0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7801150758061325026
+    second: SideWalkPartsNw_0
+  - first:
+      213: 4638310365070724348
+    second: SideWalkPartsNw_1
+  - first:
+      213: -6999334008267423427
+    second: SideWalkPartsNw_2
+  - first:
+      213: 6658396960610503346
+    second: SideWalkPartsNw_3
+  - first:
+      213: -8839273192681600377
+    second: SideWalkPartsNw_4
+  - first:
+      213: 4301673530739435360
+    second: SideWalkPartsNw_5
+  - first:
+      213: 5768691404218618955
+    second: SideWalkPartsNw_6
+  - first:
+      213: 7360703379922689270
+    second: SideWalkPartsNw_7
+  - first:
+      213: -5042860986945434650
+    second: SideWalkPartsNw_8
+  - first:
+      213: 1815897859296177658
+    second: SideWalkPartsNw_9
+  - first:
+      213: -5155309619499460664
+    second: SideWalkPartsNw_10
+  - first:
+      213: 5004023437249077353
+    second: SideWalkPartsNw_11
+  - first:
+      213: -177691957475263974
+    second: SideWalkPartsNw_12
+  - first:
+      213: 1902633245066489546
+    second: SideWalkPartsNw_13
+  - first:
+      213: -3791259898468060167
+    second: SideWalkPartsNw_14
+  - first:
+      213: 981765079937638751
+    second: SideWalkPartsNw_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SideWalkPartsNw_0
+      rect:
+        serializedVersion: 2
+        x: 629
+        y: 717
+        width: 157
+        height: 157
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e154c72c7bebcb390800000000000000
+      internalID: -7801150758061325026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SideWalkPartsNw_1
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 717
+        width: 152
+        height: 157
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfc8d04c3b69e5040800000000000000
+      internalID: 4638310365070724348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SideWalkPartsNw_2
+      rect:
+        serializedVersion: 2
+        x: 967
+        y: 717
+        width: 153
+        height: 157
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d31c8e4bdce5dde90800000000000000
+      internalID: -6999334008267423427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SideWalkPartsNw_3
+      rect:
+        serializedVersion: 2
+        x: 1136
+        y: 717
+        width: 156
+        height: 157
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bacaba02c0676c50800000000000000
+      internalID: 6658396960610503346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SideWalkPartsNw_4
+      rect:
+        serializedVersion: 2
+        x: 629
+        y: 549
+        width: 157
+        height: 154
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78a849d1dd7945580800000000000000
+      internalID: -8839273192681600377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SideWalkPartsNw_5
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 549
+        width: 153
+        height: 154
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 067ac63f84d92bb30800000000000000
+      internalID: 4301673530739435360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SideWalkPartsNw_6
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 548
+        width: 152
+        height: 155
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b44dc4fa4428e0050800000000000000
+      internalID: 5768691404218618955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SideWalkPartsNw_7
+      rect:
+        serializedVersion: 2
+        x: 1136
+        y: 549
+        width: 156
+        height: 155
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fc1f41b9b8762660800000000000000
+      internalID: 7360703379922689270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SideWalkPartsNw_8
+      rect:
+        serializedVersion: 2
+        x: 629
+        y: 383
+        width: 157
+        height: 152
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6eb017d86a8240ab0800000000000000
+      internalID: -5042860986945434650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SideWalkPartsNw_9
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 383
+        width: 151
+        height: 153
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afdadb36b7d533910800000000000000
+      internalID: 1815897859296177658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SideWalkPartsNw_10
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 383
+        width: 153
+        height: 152
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c7949e0739a478b0800000000000000
+      internalID: -5155309619499460664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SideWalkPartsNw_11
+      rect:
+        serializedVersion: 2
+        x: 1136
+        y: 383
+        width: 156
+        height: 153
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 960e5f0cdccd17540800000000000000
+      internalID: 5004023437249077353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SideWalkPartsNw_12
+      rect:
+        serializedVersion: 2
+        x: 629
+        y: 210
+        width: 158
+        height: 159
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1a3e3b2b16b88df0800000000000000
+      internalID: -177691957475263974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SideWalkPartsNw_13
+      rect:
+        serializedVersion: 2
+        x: 815
+        y: 213
+        width: 128
+        height: 147
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ace69061bd2876a10800000000000000
+      internalID: 1902633245066489546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SideWalkPartsNw_14
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 210
+        width: 154
+        height: 159
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f3b0a4953db26bc0800000000000000
+      internalID: -3791259898468060167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SideWalkPartsNw_15
+      rect:
+        serializedVersion: 2
+        x: 1144
+        y: 210
+        width: 148
+        height: 149
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f51e09a732eef9d00800000000000000
+      internalID: 981765079937638751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: fc272f582948ccd4182e4557051bacf8
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SideWalkPartsNw_0: -7801150758061325026
+      SideWalkPartsNw_1: 4638310365070724348
+      SideWalkPartsNw_10: -5155309619499460664
+      SideWalkPartsNw_11: 5004023437249077353
+      SideWalkPartsNw_12: -177691957475263974
+      SideWalkPartsNw_13: 1902633245066489546
+      SideWalkPartsNw_14: -3791259898468060167
+      SideWalkPartsNw_15: 981765079937638751
+      SideWalkPartsNw_2: -6999334008267423427
+      SideWalkPartsNw_3: 6658396960610503346
+      SideWalkPartsNw_4: -8839273192681600377
+      SideWalkPartsNw_5: 4301673530739435360
+      SideWalkPartsNw_6: 5768691404218618955
+      SideWalkPartsNw_7: 7360703379922689270
+      SideWalkPartsNw_8: -5042860986945434650
+      SideWalkPartsNw_9: 1815897859296177658
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

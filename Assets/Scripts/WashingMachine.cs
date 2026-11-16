@@ -10,8 +10,13 @@ public class WashingMachine : MonoBehaviour
     [SerializeField] private float baseWashDuration = 5.0f;
     [SerializeField] private Transform machineTarget;
 
+    [Header("Ekonomi Dengesi (Inspector'dan Ayarla)")]
+    [Tooltip("Kirlilikten üretilen deterjan çarpanı (Artırırsan deterjan kazancı artar)")]
+    [SerializeField] private float detergentMultiplier = 1.45f;
+    [Tooltip("Yıkama sonunda verilen nakit para çarpanı (Düşürürsen para kazancı azalır)")]
+    [SerializeField] private float washCashMultiplier = 0.45f;
+
     [Header("Juice & Popups")]
-    [Tooltip("Outline/Glow ayarlı TextMeshPro içeren FloatingText Prefab'i")]
     [SerializeField] private GameObject floatingPopupPrefab;
 
     [Header("Görsel & UI")]
@@ -25,7 +30,6 @@ public class WashingMachine : MonoBehaviour
     [SerializeField] private float frameRate = 0.1f;
 
     [Header("Juice & Animation Settings")]
-    [Tooltip("Efektin uygulanacağı transform (boş bırakılırsa bu objeyi kullanır)")]
     [SerializeField] private Transform visualTransform;
     [SerializeField] private float dropSquashAmount = 0.14f;
     [SerializeField] private float washShakeMagnitude = 0.06f;
@@ -142,8 +146,6 @@ public class WashingMachine : MonoBehaviour
         }
     }
 
-    #region Arıza & Tamir
-
     public void SetBrokenState(bool broken)
     {
         _isBroken = broken;
@@ -172,6 +174,8 @@ public class WashingMachine : MonoBehaviour
             {
                 MachineBreakdownManager.Instance.NotifyMachineRepaired(this);
             }
+            
+            QuestManager.Instance?.NotifyProgress(QuestObjectiveType.RepairMachine, 1);
         }
 
         UpdateDisplay();
@@ -200,10 +204,6 @@ public class WashingMachine : MonoBehaviour
 
         repairIconObject.transform.localPosition = initialPos;
     }
-
-    #endregion
-
-    #region Çamaşır Ekleme & Rezervasyon
 
     public bool TryReserveMachineSlot()
     {
@@ -311,10 +311,6 @@ public class WashingMachine : MonoBehaviour
         visualTransform.localScale = _originalVisualScale;
         _juiceBounceCoroutine = null;
     }
-
-    #endregion
-
-    #region Yıkama Süreci
 
     public void StartWashCycle()
     {
@@ -449,7 +445,6 @@ public class WashingMachine : MonoBehaviour
         if (doorRenderer != null) doorRenderer.enabled = true;
         if (machineRenderer != null && idleSprite != null) machineRenderer.sprite = idleSprite;
 
-        // 1. Deterjan ödülü (Kirlilik seviyesine göre her zaman verilir)
         float extractMultiplier = SkillTreeManager.Instance != null 
             ? SkillTreeManager.Instance.GetTotalEffectValue(SkillData.SkillEffectType.DetergentPerDirtiness) 
             : 0f;
@@ -458,8 +453,8 @@ public class WashingMachine : MonoBehaviour
             ? GoldenLaundryManager.Instance.FrenzyCashMultiplier 
             : 1f;
 
-        int earnedDetergent = Mathf.RoundToInt((_totalAccumulatedDirtiness * (1f + extractMultiplier)) * frenzyMultiplier);
-        earnedDetergent = Mathf.Max(1, earnedDetergent);
+        int earnedDetergent = Mathf.RoundToInt((_totalAccumulatedDirtiness * detergentMultiplier * (1f + extractMultiplier)) * frenzyMultiplier);
+        earnedDetergent = Mathf.Max(3, earnedDetergent);
 
         if (GameManager.Instance != null)
         {
@@ -473,7 +468,6 @@ public class WashingMachine : MonoBehaviour
 
         ShowDetergentPopup(earnedDetergent);
 
-        // 2. ODA KİLİDİ VE TRANSFER KONTROLÜ
         bool isDryerRoomUnlocked = false;
         if (FanManager.Instance != null && FanManager.Instance.IsDryerRoomUnlocked)
         {
@@ -490,7 +484,6 @@ public class WashingMachine : MonoBehaviour
                 ? SkillTreeManager.Instance.GetTotalEffectValue(SkillData.SkillEffectType.IncomeMultiplier) 
                 : 0f;
 
-            // DURUM A: Kurutma odası henüz kilitli -> Doğrudan nakit parayı ver.
             if (!isDryerRoomUnlocked)
             {
                 int totalCashFromWash = 0;
@@ -505,12 +498,11 @@ public class WashingMachine : MonoBehaviour
                     }
                 }
 
-                int finalCashReward = Mathf.RoundToInt(totalCashFromWash * (1f + cashMultiplier) * frenzyMultiplier);
+                int finalCashReward = Mathf.Max(1, Mathf.RoundToInt(totalCashFromWash * washCashMultiplier * (1f + cashMultiplier) * frenzyMultiplier));
 
                 if (GameManager.Instance != null) GameManager.Instance.AddCashOnly(finalCashReward);
                 ShowCashPopup(finalCashReward);
             }
-            // DURUM B: 2. Oda açık -> Çamaşırları transfer makinesine aktar (BONUSLARI İÇİNE YAZARAK)
             else
             {
                 if (TryGetComponent<ModularPipeBulge>(out var localPipe))
@@ -520,12 +512,10 @@ public class WashingMachine : MonoBehaviour
 
                 List<LaundryItemData> itemsToSend = new List<LaundryItemData>(_containedItems);
 
-                // BUG FIX: Gelir çarpanlarını (Income & Frenzy) diğer odalara aktarılacak eşyalara önceden işle!
-                // Böylece Paketleme ve Kargo arabası bu eşyayı koliye basarken gerçek (çarpanlı) değerini alır.
                 for (int i = 0; i < itemsToSend.Count; i++)
                 {
                     float baseValue = itemsToSend[i].baseCashValue;
-                    itemsToSend[i].baseCashValue = Mathf.RoundToInt(baseValue * (1f + cashMultiplier) * frenzyMultiplier);
+                    itemsToSend[i].baseCashValue = Mathf.Max(1, Mathf.RoundToInt(baseValue * washCashMultiplier * (1f + cashMultiplier) * frenzyMultiplier));
                 }
 
                 if (TransferMachineManager.Instance != null)
@@ -635,6 +625,4 @@ public class WashingMachine : MonoBehaviour
         StartWashCycle();
         return true;
     }
-
-    #endregion
 }

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Text.RegularExpressions;
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "Skill Tree/Skill")]
@@ -16,6 +17,34 @@ public class SkillData : ScriptableObject
     [TextArea(2, 4)]
     public string description;
     public Sprite icon;
+
+    public string LocalizedName
+    {
+        get
+        {
+            string key = $"so_skilldata_{SanitizeKey(name)}_skillname";
+            string translated = Loc.Get(key);
+            return translated == key ? skillName : translated;
+        }
+    }
+
+    public string LocalizedDescription
+    {
+        get
+        {
+            string key = $"so_skilldata_{SanitizeKey(name)}_description";
+            string translated = Loc.Get(key);
+            return translated == key ? description : translated;
+        }
+    }
+
+    private static string SanitizeKey(string raw)
+    {
+        if (string.IsNullOrWhiteSpace(raw)) return "item";
+        string clean = Regex.Replace(raw.Trim().ToLowerInvariant(), @"[^a-z0-9]+", "_").Trim('_');
+        if (clean.Length > 32) clean = clean.Substring(0, 32).TrimEnd('_');
+        return string.IsNullOrEmpty(clean) ? "item" : clean;
+    }
 
     [Header("Upgrade & Cost Settings")]
     public int maxLevel = 20;
@@ -116,7 +145,6 @@ public class SkillData : ScriptableObject
 
     public bool IsPrerequisiteMet()
     {
-        // 1. Kurutma Odası Yetenekleri
         if (effectType == SkillEffectType.VentilatorPower ||
             effectType == SkillEffectType.VentilatorAutoBlow ||
             effectType == SkillEffectType.TransferMachineSpeed ||
@@ -127,7 +155,6 @@ public class SkillData : ScriptableObject
                 return false;
         }
 
-        // 2. Ütü Odası Yetenekleri
         if (effectType == SkillEffectType.IronSpeed ||
             effectType == SkillEffectType.IronQuality ||
             effectType == SkillEffectType.AutoIroning ||
@@ -137,7 +164,6 @@ public class SkillData : ScriptableObject
                 return false;
         }
 
-        // 3. Paketleme & Konveyör Yetenekleri
         if (effectType == SkillEffectType.ConveyorBeltSpeed ||
             effectType == SkillEffectType.PackagingSpeed)
         {
@@ -145,7 +171,6 @@ public class SkillData : ScriptableObject
                 return false;
         }
 
-        // 4. Kargo Kamyonu Yetenekleri
         if (effectType == SkillEffectType.TruckDeliverySpeed ||
             effectType == SkillEffectType.TruckPayoutQuality ||
             effectType == SkillEffectType.AutoGarageDoor)
@@ -154,14 +179,12 @@ public class SkillData : ScriptableObject
                 return false;
         }
 
-        // 5. Kıyafet Kilidi Şartı
         if (IsLaundrySpecificSkill())
         {
             if (targetLaundry != null && !targetLaundry.isUnlocked)
                 return false;
         }
 
-        // 6. Ağaçtaki Önceki Yetenek (Prerequisite) Bağlantıları
         if (prerequisiteSkill != null)
         {
             if (SkillTreeGraphBuilder1.Instance == null || SkillTreeGraphBuilder1.Instance.GetLevel(prerequisiteSkill) <= 0)

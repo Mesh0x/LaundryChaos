@@ -17,9 +17,10 @@ public class IronTool : MonoBehaviour
 
     [Header("Buhar Partikül Yönetimi")]
     [SerializeField] private ParticleSystem steamPS;
-    [SerializeField] private float idleEmissionRate = 2f;
-    [SerializeField] private float activeEmissionRate = 14f;
-    [SerializeField] private int ironHitSteamBurst = 10;
+    [SerializeField] private Vector3 steamLocalOffset = new Vector3(0f, -0.15f, 0f);
+    [SerializeField] private float idleEmissionRate = 3f;
+    [SerializeField] private float activeEmissionRate = 18f;
+    [SerializeField] private int ironHitSteamBurst = 14;
 
     [Header("Ovma (Scrubbing / Ironing Wiggle) Ayarları")]
     [SerializeField] private float wiggleOffset = 0.2f;
@@ -106,13 +107,66 @@ public class IronTool : MonoBehaviour
         Collider2D col = GetComponent<Collider2D>();
         col.isTrigger = true;
 
-        if (steamPS != null)
+        SetupProceduralSteamVFX();
+    }
+
+    private void SetupProceduralSteamVFX()
+    {
+        if (steamPS == null)
         {
-            _emissionModule = steamPS.emission;
-            _emissionModule.enabled = true;
-            _emissionModule.rateOverTime = idleEmissionRate;
-            if (!steamPS.isPlaying) steamPS.Play();
+            GameObject steamObj = new GameObject("VFX_IronSteam");
+            steamObj.transform.SetParent(visualTransform != null ? visualTransform : transform, false);
+            steamObj.transform.localPosition = steamLocalOffset;
+            steamObj.transform.localRotation = Quaternion.Euler(-90f, 0f, 0f);
+
+            steamPS = steamObj.AddComponent<ParticleSystem>();
+            steamPS.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+
+            ParticleSystemRenderer rend = steamObj.GetComponent<ParticleSystemRenderer>();
+            rend.sharedMaterial = SharedParticleMaterial.Get();
+            rend.sortingLayerName = "Fx";
+            rend.sortingOrder = 600;
+
+            var main = steamPS.main;
+            main.playOnAwake = false;
+            main.loop = true;
+            main.startLifetime = new ParticleSystem.MinMaxCurve(0.45f, 0.85f);
+            main.startSpeed = new ParticleSystem.MinMaxCurve(0.7f, 1.6f);
+            main.startSize = new ParticleSystem.MinMaxCurve(0.18f, 0.38f);
+            main.startColor = new Color(0.95f, 0.98f, 1f, 0.65f);
+            main.simulationSpace = ParticleSystemSimulationSpace.World;
+
+            var shape = steamPS.shape;
+            shape.enabled = true;
+            shape.shapeType = ParticleSystemShapeType.Cone;
+            shape.angle = 32f;
+            shape.radius = 0.14f;
+
+            var sizeLife = steamPS.sizeOverLifetime;
+            sizeLife.enabled = true;
+            AnimationCurve sizeCurve = new AnimationCurve();
+            sizeCurve.AddKey(0f, 0.4f);
+            sizeCurve.AddKey(1f, 1.7f);
+            sizeLife.size = new ParticleSystem.MinMaxCurve(1f, sizeCurve);
+
+            var colorLife = steamPS.colorOverLifetime;
+            colorLife.enabled = true;
+            Gradient grad = new Gradient();
+            grad.SetKeys(
+                new GradientColorKey[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(new Color(0.88f, 0.94f, 1f), 1f) },
+                new GradientAlphaKey[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(0.65f, 0.18f), new GradientAlphaKey(0f, 1f) }
+            );
+            colorLife.color = grad;
         }
+        else if (steamPS.TryGetComponent<ParticleSystemRenderer>(out var existingRend))
+        {
+            existingRend.sortingLayerName = "Fx";
+        }
+
+        _emissionModule = steamPS.emission;
+        _emissionModule.enabled = true;
+        _emissionModule.rateOverTime = idleEmissionRate;
+        if (!steamPS.isPlaying) steamPS.Play();
     }
 
     private void Start()
@@ -127,6 +181,11 @@ public class IronTool : MonoBehaviour
         {
             Debug.LogError($"<color=red>[IronTool Start]</color> '{name}' sahnede IroningZone.Instance BULAMADI!");
         }
+    }
+
+    private void OnEnable()
+    {
+        if (steamPS != null && !steamPS.isPlaying) steamPS.Play();
     }
 
     private void OnDisable()

@@ -172,6 +172,7 @@ public class BotManager : MonoBehaviour
             else
             {
                 _botCount++;
+                QuestManager.Instance?.NotifyProgress(QuestObjectiveType.BuyAutoBot, 1);
                 PlayerPrefs.SetInt(BotCountKey, _botCount);
                 SpawnBotInstance(_botCount - 1, playBuildAnim: true);
             }

@@ -25,25 +25,25 @@ public class GoldenLaundryManager : MonoBehaviour
 
     [Header("Frenzy Taban Ayarları")]
     [Tooltip("Skill yokken taban Frenzy süresi (saniye)")]
-    [SerializeField] private float baseFrenzyDuration = 8f;
-    [SerializeField] private float frenzyCashMultiplier = 3f;
-    [SerializeField] private float frenzyThrowSpeedMultiplier = 2.5f;
+    [SerializeField] private float baseFrenzyDuration = 7f;
+    [SerializeField] private float frenzyCashMultiplier = 1.75f;
+    [SerializeField] private float frenzyThrowSpeedMultiplier = 2.2f;
 
     [Header("UI Geri Bildirimi")]
     [SerializeField] private GameObject frenzyBannerPanel;
     [SerializeField] private TextMeshProUGUI frenzyTimerText;
-    [Tooltip("Fill Method: Vertical, Fill Origin: Bottom ayarlanmış Image")]
+    [Tooltip("Fill Method: Horizontal ayarlanmış Image")]
     [SerializeField] private Image frenzyFillBar;
 
-  [Header("Frenzy Esnasında Saçılan Nakit (Cash Fountain)")]
+    [Header("Frenzy Esnasında Saçılan Nakit (Cash Fountain)")]
     [Tooltip("Bar azalırken fırlatılacak UI Image para prefab'ı")]
     [SerializeField] private GameObject cashParticlePrefab;
     [Tooltip("Ekranda saçılan paranın net piksel boyutu")]
-    [SerializeField] private Vector2 cashDisplaySize = new Vector2(65f, 65f); // Rahatça görünen dolgun boyut
+    [SerializeField] private Vector2 cashDisplaySize = new Vector2(65f, 65f);
     [Tooltip("Kaç saniyede bir nakit fırlatılsın?")]
-    [SerializeField] private float cashSpawnInterval = 0.25f;
+    [SerializeField] private float cashSpawnInterval = 0.45f;
     [Tooltip("Her nakit fırlatıldığında kasaya eklenecek para miktarı")]
-    [SerializeField] private int cashRewardPerTick = 15;
+    [SerializeField] private int cashRewardPerTick = 4;
     [Tooltip("Nakit fırlatma çıkış noktası (Boşsa fill barın eriyen çizgisi baz alınır)")]
     [SerializeField] private Transform cashSpawnPoint;
 
@@ -58,32 +58,30 @@ public class GoldenLaundryManager : MonoBehaviour
     public static event Action OnFrenzyStarted;
     public static event Action OnFrenzyEnded;
 
-    private float _totalDuration = 8f;
+    private float _totalDuration = 7f;
     private float _remainingTime = 0f;
     private float _globalCooldownTimer = 0f;
     private Coroutine _frenzyCoroutine;
 
-   private void Awake()
+    private void Awake()
     {
         if (Instance == null) Instance = this;
         else { Destroy(gameObject); return; }
 
         if (frenzyBannerPanel != null) frenzyBannerPanel.SetActive(false);
 
-        // KOD ZORLAMASINI KALDIRDIK:
-        // Artık Inspector'dan Horizontal yaptığında kod bunu ezmez.
         if (frenzyFillBar != null)
         {
             frenzyFillBar.type = Image.Type.Filled;
             frenzyFillBar.fillMethod = Image.FillMethod.Horizontal;
-            frenzyFillBar.fillOrigin = (int)Image.OriginHorizontal.Left; // Sağdan sola doğru erir
+            frenzyFillBar.fillOrigin = (int)Image.OriginHorizontal.Left;
         }
     }
+
     private void Update()
     {
         _globalCooldownTimer += Time.deltaTime;
 
-        // G TUŞU: Test amaçlı anında altın tişört fırlat
         if (Input.GetKeyDown(KeyCode.G))
         {
             SpawnGoldenLaundryDirect();
@@ -177,7 +175,6 @@ public class GoldenLaundryManager : MonoBehaviour
             _remainingTime -= Time.deltaTime;
             cashTimer += Time.deltaTime;
 
-            // Yukarıdan aşağıya doğru eriyen bar (1.0 -> 0.0)
             float fillRatio = Mathf.Clamp01(_remainingTime / _totalDuration);
             if (frenzyFillBar != null)
             {
@@ -189,7 +186,6 @@ public class GoldenLaundryManager : MonoBehaviour
                 frenzyTimerText.text = $"FRENZY! {_remainingTime:F1}s";
             }
 
-            // Bar azalırken düzenli aralıklarla Nakit Saçma
             if (cashTimer >= cashSpawnInterval)
             {
                 cashTimer = 0f;
@@ -207,16 +203,13 @@ public class GoldenLaundryManager : MonoBehaviour
         _frenzyCoroutine = null;
     }
 
-    
- private void SpawnBurstCashReward()
+    private void SpawnBurstCashReward()
     {
-        // 1. Kasaya Nakit Ekle
-        if (GameManager.Instance != null)
+        if (GameManager.Instance != null && cashRewardPerTick > 0)
         {
             GameManager.Instance.AddCashOnly(cashRewardPerTick);
         }
 
-        // 2. Ses Çal
         if (cashTickSfx != null && Camera.main != null)
         {
             AudioSource.PlayClipAtPoint(cashTickSfx, Camera.main.transform.position, 0.6f);
@@ -224,7 +217,6 @@ public class GoldenLaundryManager : MonoBehaviour
 
         if (cashParticlePrefab == null || frenzyFillBar == null) return;
 
-        // 3. Ana Canvas'ı bul
         Canvas rootCanvas = GetComponentInParent<Canvas>();
         if (rootCanvas == null && frenzyBannerPanel != null) rootCanvas = frenzyBannerPanel.GetComponentInParent<Canvas>();
         if (rootCanvas == null) rootCanvas = FindFirstObjectByType<Canvas>();
@@ -232,23 +224,18 @@ public class GoldenLaundryManager : MonoBehaviour
         RectTransform canvasRect = rootCanvas != null ? rootCanvas.transform as RectTransform : null;
         if (canvasRect == null) return;
 
-        // 4. YATAY ERİYEN KENARIN DÜNYA KOORDİNATINI HESAPLA (Horizontal Sınır)
         RectTransform barRect = frenzyFillBar.rectTransform;
         Vector3[] corners = new Vector3[4];
         barRect.GetWorldCorners(corners);
-        // corners[0] = Sol Alt, corners[1] = Sol Üst, corners[2] = Sağ Üst, corners[3] = Sağ Alt
 
-        float currentFill = frenzyFillBar.fillAmount; // 1.0 (en sağ) -> 0.0 (en sol)
+        float currentFill = frenzyFillBar.fillAmount;
 
-        // Sol kenardan sağ kenara doğru fill kadar ilerle
         Vector3 bottomEdgeAtFill = Vector3.Lerp(corners[0], corners[3], currentFill);
         Vector3 topEdgeAtFill = Vector3.Lerp(corners[1], corners[2], currentFill);
 
-        // Eriyen dikey çizginin üzerinde rastgele bir Y noktası (çizginin boydan boya her yerinden fışkırsın)
         float randomT = UnityEngine.Random.Range(0.2f, 0.8f);
         Vector3 spawnWorldPos = Vector3.Lerp(bottomEdgeAtFill, topEdgeAtFill, randomT);
 
-        // 5. Canvas Yerel Noktasına Çevir ve Üret
         Camera uiCamera = (rootCanvas.renderMode == RenderMode.ScreenSpaceOverlay) ? null : rootCanvas.worldCamera;
         Vector2 screenPoint = RectTransformUtility.WorldToScreenPoint(uiCamera, spawnWorldPos);
 
@@ -278,7 +265,6 @@ public class GoldenLaundryManager : MonoBehaviour
             canvasGroup = cashObj.AddComponent<CanvasGroup>();
         }
 
-        // Sağa ve sola yay çizerek fırlama
         float horizontalSpeed = UnityEngine.Random.Range(-260f, 260f);
         float verticalJumpForce = UnityEngine.Random.Range(160f, 280f);
         float gravity = 650f;

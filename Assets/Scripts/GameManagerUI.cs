@@ -207,6 +207,9 @@ public class GameManagerUI : MonoBehaviour
 
     private void Awake()
     {
+        // Görev sayaçları: daha önce yapılmış satın almalar QuestManager.Start'tan ÖNCE yazılmalı
+        SeedPurchaseQuestStats();
+
         DisableButtonNavigation(characterPurchaseButton);
         DisableButtonNavigation(basketUpgradeButton);
         DisableButtonNavigation(detergentUpgradeButton);
@@ -497,6 +500,14 @@ public class GameManagerUI : MonoBehaviour
         PackagingManager.OnPackagingPurchased += HandleIronOrRoomUpdated;
         CargoTruckManager.OnTruckPurchased += HandleIronOrRoomUpdated;
         RoomUnlockZone.OnAnyRoomUnlocked += HandleIronOrRoomUpdated;
+
+        // Görev sistemi bildirimleri (sadece BAŞARILI satın almada tetiklenen event'ler)
+        WashingMachineManager.OnMachineBought += HandleMachineBoughtQuest;
+        FanManager.OnFanPurchased += HandleFanBoughtQuest;
+        IronManager.OnIronPurchased += HandleIronBoughtQuest;
+        PackagingManager.OnPackagingPurchased += HandlePackagingBoughtQuest;
+        CatapultManager.OnCatapultPurchased += HandleCatapultBoughtQuest;
+        TransferMachineManager.OnTransferMachinePurchased += HandleTransferMachineBoughtQuest;
     }
 
     void OnDisable()
@@ -517,6 +528,64 @@ public class GameManagerUI : MonoBehaviour
         PackagingManager.OnPackagingPurchased -= HandleIronOrRoomUpdated;
         CargoTruckManager.OnTruckPurchased -= HandleIronOrRoomUpdated;
         RoomUnlockZone.OnAnyRoomUnlocked -= HandleIronOrRoomUpdated;
+
+        WashingMachineManager.OnMachineBought -= HandleMachineBoughtQuest;
+        FanManager.OnFanPurchased -= HandleFanBoughtQuest;
+        IronManager.OnIronPurchased -= HandleIronBoughtQuest;
+        PackagingManager.OnPackagingPurchased -= HandlePackagingBoughtQuest;
+        CatapultManager.OnCatapultPurchased -= HandleCatapultBoughtQuest;
+        TransferMachineManager.OnTransferMachinePurchased -= HandleTransferMachineBoughtQuest;
+    }
+
+    // =====================================================================
+    //  GÖREV SİSTEMİ BAĞLANTILARI
+    // =====================================================================
+
+    private static void NotifyQuest(QuestObjectiveType type, int amount = 1)
+    {
+        if (QuestManager.Instance != null) QuestManager.Instance.NotifyProgress(type, amount);
+    }
+
+    private void HandleMachineBoughtQuest() { NotifyQuest(QuestObjectiveType.BuyMachine); }
+    private void HandleFanBoughtQuest() { NotifyQuest(QuestObjectiveType.BuyFan); }
+    private void HandleIronBoughtQuest() { NotifyQuest(QuestObjectiveType.BuyIron); }
+    private void HandlePackagingBoughtQuest() { NotifyQuest(QuestObjectiveType.BuyPackagingMachine); }
+    private void HandleCatapultBoughtQuest() { NotifyQuest(QuestObjectiveType.BuyCatapult); }
+    private void HandleTransferMachineBoughtQuest() { NotifyQuest(QuestObjectiveType.BuyTransferMachine); }
+
+    // Görev sistemi eklenmeden önce yapılmış satın almalar, görev sayacına bir kereliğine yazılır.
+    // Böylece daha önce 2. makineyi/fanı vs. almış oyuncu görev geldiğinde direkt CLAIM görür.
+    private void SeedPurchaseQuestStats()
+    {
+        // İlk makine/fan/ütü/transfer ücretsiz gelir, bu yüzden (sayı - 1) satın alma yapılmıştır
+        SeedQuestStat(QuestObjectiveType.BuyMachine, PlayerPrefs.GetInt("Bought_Machines", 1) - 1);
+        SeedQuestStat(QuestObjectiveType.BuyFan, PlayerPrefs.GetInt("Bought_Fans", 1) - 1);
+        SeedQuestStat(QuestObjectiveType.BuyIron, PlayerPrefs.GetInt("Iron_Purchased_Count", 1) - 1);
+        SeedQuestStat(QuestObjectiveType.BuyTransferMachine, PlayerPrefs.GetInt("Bought_Transfer_Machines", 1) - 1);
+
+        // Paketleme 0'dan başlar, kayıt anahtarı PackagingManager Inspector'undaki saveKey ile aynı olmalı
+        SeedQuestStat(QuestObjectiveType.BuyPackagingMachine, PlayerPrefs.GetInt("PackagingUnits_UnlockedCount", 0));
+
+        // Mancınık: sadece satın alınan (ücretsiz olmayan) oda sayılır
+        int boughtCatapults = 0;
+        CatapultManager catapultManager = CatapultManager.Instance != null
+            ? CatapultManager.Instance
+            : FindFirstObjectByType<CatapultManager>();
+
+        if (catapultManager != null && !catapultManager.IsFreeDefaultRoom)
+        {
+            boughtCatapults = PlayerPrefs.GetInt("Catapult_Count_" + catapultManager.ChannelID, 1) - 1;
+        }
+        SeedQuestStat(QuestObjectiveType.BuyCatapult, boughtCatapults);
+
+        PlayerPrefs.Save();
+    }
+
+    private static void SeedQuestStat(QuestObjectiveType type, int value)
+    {
+        string key = $"QuestStat_Total_{type}";
+        if (PlayerPrefs.HasKey(key)) return; // Zaten sayaç varsa dokunma
+        PlayerPrefs.SetInt(key, Mathf.Max(0, value));
     }
 
     private void HandleIronOrRoomUpdated()
@@ -1262,7 +1331,14 @@ public class GameManagerUI : MonoBehaviour
 
     private void SetSkillTreeOpenState(bool open)
     {
+        bool wasOpen = _isSkillPanelOpen;
         _isSkillPanelOpen = open;
+
+        // Görev sistemi: skill tree kapalıyken açıldığında 1 kez bildir (S tuşu, buton, OpenSkillTree() hepsi buradan geçer)
+        if (open && !wasOpen)
+        {
+            NotifyQuest(QuestObjectiveType.OpenSkillTree);
+        }
 
         if (SkillBack != null) SkillBack.SetActive(_isSkillPanelOpen);
 

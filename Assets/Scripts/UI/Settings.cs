@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,8 +12,22 @@ public class Settings : MonoBehaviour
     [Tooltip("Ses efektleri (SFX) ses seviyesi slider'ı (0.0 - 1.0)")]
     [SerializeField] private Slider sfxSlider;
 
+    [Header("Dil Seçimi (TMP Dropdown)")]
+    [Tooltip("Panele eklediğin TextMeshPro - Dropdown bileşenini buraya sürükle")]
+    [SerializeField] private TMP_Dropdown languageDropdown;
+
     private const string MusicVolumeKey = "Settings_MusicVolume";
     private const string SfxVolumeKey = "Settings_SFXVolume";
+
+    private static readonly List<string> LanguageLabels = new List<string>
+    {
+        "English",
+        "Türkçe",
+        "Español",
+        "Русский",
+        "日本語",
+        "简体中文"
+    };
 
     private void Awake()
     {
@@ -31,16 +47,17 @@ public class Settings : MonoBehaviour
     private void Start()
     {
         InitializeSliders();
+        InitializeLanguageDropdown();
     }
 
     private void OnEnable()
     {
         InitializeSliders();
+        InitializeLanguageDropdown();
     }
 
     private void InitializeSliders()
     {
-        // 1. Müzik Değerini Oku ve Slider'a Ata
         float savedMusicVol = PlayerPrefs.GetFloat(MusicVolumeKey, 0.5f);
         if (musicSlider != null)
         {
@@ -49,13 +66,44 @@ public class Settings : MonoBehaviour
             musicSlider.onValueChanged.AddListener(OnMusicSliderChanged);
         }
 
-        // 2. SFX Değerini Oku ve Slider'a Ata
         float savedSfxVol = PlayerPrefs.GetFloat(SfxVolumeKey, 0.8f);
         if (sfxSlider != null)
         {
             sfxSlider.onValueChanged.RemoveListener(OnSfxSliderChanged);
             sfxSlider.value = savedSfxVol;
             sfxSlider.onValueChanged.AddListener(OnSfxSliderChanged);
+        }
+    }
+
+    private void InitializeLanguageDropdown()
+    {
+        if (languageDropdown == null) return;
+
+        languageDropdown.onValueChanged.RemoveListener(OnLanguageDropdownChanged);
+
+        languageDropdown.ClearOptions();
+        languageDropdown.AddOptions(LanguageLabels);
+
+        int currentLangIndex = LocalizationManager.Instance != null
+            ? (int)LocalizationManager.Instance.CurrentLanguage
+            : PlayerPrefs.GetInt("Game_SelectedLanguage", 0);
+
+        languageDropdown.SetValueWithoutNotify(Mathf.Clamp(currentLangIndex, 0, LanguageLabels.Count - 1));
+        languageDropdown.RefreshShownValue();
+
+        languageDropdown.onValueChanged.AddListener(OnLanguageDropdownChanged);
+    }
+
+    public void OnLanguageDropdownChanged(int index)
+    {
+        if (LocalizationManager.Instance != null)
+        {
+            LocalizationManager.Instance.SetLanguageByIndex(index);
+        }
+        else
+        {
+            PlayerPrefs.SetInt("Game_SelectedLanguage", index);
+            PlayerPrefs.Save();
         }
     }
 

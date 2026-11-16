@@ -21,5 +21,5 @@ MonoBehaviour:
   speedEffectType: 21
   laundryPool:
   - {fileID: 11400000, guid: b126741a6b2b644409d4ac31271c4f69, type: 2}
-  baseCost: 150
+  baseCost: 400
   costMultiplier: 1.42

@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Text.RegularExpressions;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -28,6 +29,9 @@ public class QuestCardItem : MonoBehaviour
     [SerializeField] private Color detergentRewardTextColor = new Color(0.35f, 0.88f, 1f, 1f);
 
     private int _slotIndex;
+    private QuestManager.ActiveQuestSlot _boundSlot;
+    private Sprite _fallbackBg;
+    private Sprite _fallbackIcon;
     private Sprite _defaultBackgroundSprite;
     private Vector3 _originalScale;
     private Coroutine _pulseRoutine;
@@ -46,6 +50,24 @@ public class QuestCardItem : MonoBehaviour
         }
     }
 
+    private void OnEnable()
+    {
+        LocalizationManager.OnLanguageChanged += RefreshLocalizedTexts;
+    }
+
+    private void OnDisable()
+    {
+        LocalizationManager.OnLanguageChanged -= RefreshLocalizedTexts;
+    }
+
+    private void RefreshLocalizedTexts()
+    {
+        if (_boundSlot != null && _boundSlot.quest != null)
+        {
+            Bind(_slotIndex, _boundSlot, _fallbackBg, _fallbackIcon);
+        }
+    }
+
     public void Bind(
         int slotIndex,
         QuestManager.ActiveQuestSlot slotData,
@@ -53,6 +75,9 @@ public class QuestCardItem : MonoBehaviour
         Sprite fallbackTypeIcon = null)
     {
         _slotIndex = slotIndex;
+        _boundSlot = slotData;
+        _fallbackBg = fallbackTypeBackground;
+        _fallbackIcon = fallbackTypeIcon;
 
         if (slotData == null || slotData.quest == null)
         {
@@ -67,7 +92,6 @@ public class QuestCardItem : MonoBehaviour
         int target = Mathf.Max(1, quest.targetAmount);
         bool isReady = slotData.IsCompleted;
 
-        // 1. Kart Arka Planı (Önce QuestData özel arka planı -> yoksa tür varsayılanı -> yoksa prefab varsayılanı)
         if (cardBackground != null)
         {
             Sprite resolvedBg = quest.customBackgroundSprite != null
@@ -77,7 +101,6 @@ public class QuestCardItem : MonoBehaviour
             cardBackground.sprite = resolvedBg;
         }
 
-        // 2. Sol Görev İkonu (Önce QuestData özel ikonu -> yoksa tür varsayılanı)
         if (questIconImage != null)
         {
             Sprite resolvedIcon = quest.customIconSprite != null
@@ -96,11 +119,11 @@ public class QuestCardItem : MonoBehaviour
             }
         }
 
-        // 3. Görev Başlığı
         if (questTitleText != null)
-            questTitleText.text = quest.questTitle;
+        {
+            questTitleText.text = GetLocalizedQuestTitle(quest);
+        }
 
-        // 4. İlerleme Çubuğu ve Sayı Texti
         float ratio = Mathf.Clamp01((float)current / target);
         if (progressBarFill != null)
         {
@@ -110,10 +133,9 @@ public class QuestCardItem : MonoBehaviour
 
         if (progressCountText != null)
         {
-            progressCountText.text = isReady ? "CLAIM!" : $"{current}/{target}";
+            progressCountText.text = isReady ? Loc.Get("ui_quest_claim") : $"{current}/{target}";
         }
 
-        // 5. Ödül İkonu ve Miktarı
         bool isCash = slotData.rewardType == QuestRewardType.Cash;
         if (rewardAmountText != null)
         {
@@ -138,7 +160,6 @@ public class QuestCardItem : MonoBehaviour
             }
         }
 
-        // 6. Tıklanabilirlik & Tamamlandı Nabız Efekti
         if (claimButton != null)
             claimButton.interactable = isReady;
 
@@ -152,6 +173,17 @@ public class QuestCardItem : MonoBehaviour
             _pulseRoutine = null;
             transform.localScale = _originalScale;
         }
+    }
+
+    private static string GetLocalizedQuestTitle(QuestData quest)
+    {
+        if (quest == null) return string.Empty;
+        string rawName = quest.name.Replace(" (Loop)", "").Trim();
+        string clean = Regex.Replace(rawName.ToLowerInvariant(), @"[^a-z0-9]+", "_").Trim('_');
+        if (clean.Length > 32) clean = clean.Substring(0, 32).TrimEnd('_');
+        string key = $"so_questdata_{clean}_questtitle";
+        string translated = Loc.Get(key);
+        return translated == key ? quest.questTitle : translated;
     }
 
     private void OnCardClicked()

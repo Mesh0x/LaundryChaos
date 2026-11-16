@@ -22,5 +22,5 @@ MonoBehaviour:
   laundryPool:
   - {fileID: 11400000, guid: 17ec9974cf079a44eaff0a07256cf79a, type: 2}
   - {fileID: 11400000, guid: b0c3586c5a2e73b479bf6eaf51eca95c, type: 2}
-  baseCost: 150
+  baseCost: 250
   costMultiplier: 1.42

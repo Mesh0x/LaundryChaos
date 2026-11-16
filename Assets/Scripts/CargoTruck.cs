@@ -3,17 +3,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public enum LegArrivalAction
-{
-    None,
-    OpenDoor,
-    LoadCargo
-}
-
+public enum LegArrivalAction { None, OpenDoor, LoadCargo }
 public enum DoorTriggerMode { None, MetersFromStart, MetersBeforeEnd }
-
 public enum TruckVisualMode { EightSprites, SingleSpriteRotate }
-
 public enum SpriteFacing { Right, Up, Left, Down }
 
 [Serializable]
@@ -24,8 +16,6 @@ public class TruckLeg
     public bool reverseTravel = false;
     public float speed = 5f;
     public LegArrivalAction onArrive = LegArrivalAction.None;
-
-    [Header("Garaj Kapısı")]
     public DoorTriggerMode doorCloseMode = DoorTriggerMode.None;
     public float doorCloseDistance = 1.5f;
 }
@@ -35,7 +25,6 @@ public class CargoTruck : MonoBehaviour
     public static CargoTruck Instance { get; private set; }
 
     [Header("Görsel Mod")]
-    [Tooltip("EightSprites = 8 ayrı sprite. SingleSpriteRotate = tek sprite yöne göre döner")]
     [SerializeField] private TruckVisualMode visualMode = TruckVisualMode.EightSprites;
 
     [Header("Sprite Ayarları")]
@@ -43,45 +32,23 @@ public class CargoTruck : MonoBehaviour
 
     [Header("Tek Sprite Modu")]
     [SerializeField] private Sprite singleClosedSprite;
-    [Tooltip("Boşsa kapalı sprite kullanılır")]
     [SerializeField] private Sprite singleOpenSprite;
-    [Tooltip("Sprite rotation 0'dayken nereye bakıyor")]
     [SerializeField] private SpriteFacing singleSpriteFacing = SpriteFacing.Right;
-    [Tooltip("Dönüş yumuşatma hızı. Küçüldükçe daha yumuşak ama geç döner. 0 = anında")]
     [SerializeField] private float rotationSmoothing = 12f;
-    [Tooltip("0 = tam akıcı dönüş. 45 = 8 yöne kademeli döner. Pixel art tırtıklanırsa 45 dene")]
     [SerializeField] private float snapRotationDegrees = 0f;
 
-    [Header("8 Yön Sprite (Size = 8)")]
-    [Tooltip("0 Yukarı, 1 Sağ-Yukarı, 2 Sağ, 3 Sağ-Aşağı, 4 Aşağı, 5 Sol-Aşağı, 6 Sol, 7 Sol-Yukarı (saat yönünde, burun o yöne bakar)")]
+    [Header("8 Yön Sprite")]
     [SerializeField] private Sprite[] closedSprites = new Sprite[8];
-    [Tooltip("Kasa kapakları AÇIK halleri, aynı sıra. Boş bırakılan yönde kapalı sprite kullanılır")]
     [SerializeField] private Sprite[] openSprites = new Sprite[8];
-
-    [Header("Yön Düzeltme (sadece 8 sprite modu)")]
-    [Tooltip("Sağ ve sol ters görünüyorsa AÇ")]
     [SerializeField] private bool mirrorLeftRight = false;
-    [Tooltip("Yukarı ve aşağı ters görünüyorsa AÇ")]
     [SerializeField] private bool mirrorUpDown = false;
-    [Tooltip("Hepsi tam ters (180°) görünüyorsa AÇ")]
     [SerializeField] private bool invertDirection = false;
-    [Tooltip("Sprite seçimini 45°'lik adımlarla kaydırır (0-7). Hepsi kayıksa kullan")]
     [SerializeField] private int sectorOffset = 0;
-
-    [Header("Yön (iki mod için de geçerli)")]
-    [Tooltip("Geri giden legde burun hareket yönüne baksın (kapalıysa burun içeri dönük geri çıkar)")]
     [SerializeField] private bool reverseLegsFaceMotion = false;
-    [Tooltip("-1 = kapalı. 0-7: kamyonu o yöne bakıyormuş gibi sabitler, test için")]
     [SerializeField] private int debugForceSector = -1;
-
-    [Header("Yön Geçişi")]
-    [Tooltip("Dilim sınırında flip atmasın diye ekstra açı (derece). Küçük tut: 1-3 (8 sprite modu)")]
     [SerializeField] private float directionHysteresis = 2f;
-    [Tooltip("Yönü spline üzerinde bu kadar ilerisine bakarak hesapla (metre)")]
     [SerializeField] private float lookAheadDistance = 0.4f;
-    [Tooltip("Hız başına eklenen ekstra look-ahead. Hızlıyken sprite viraja daha erken girer")]
     [SerializeField] private float lookAheadSpeedFactor = 0.1f;
-    [Tooltip("8 sprite modunda ara dilimlerden sırayla geçerken iki adım arası minimum süre (saniye)")]
     [SerializeField] private float sectorStepInterval = 0.07f;
 
     [Header("Rota Parçaları")]
@@ -100,10 +67,9 @@ public class CargoTruck : MonoBehaviour
     [SerializeField] private AudioSource doorClackAudio;
 
     [Header("Kasa Bileşeni")]
-    [Tooltip("Yükleme alanının başlangıçta aracın ALTINDA (0, -Y) durduğundan emin ol.")]
     [SerializeField] private TruckLoadingZone loadingZone;
 
-    [Header("Squish (Paket girince / Kasa kapağı)")]
+    [Header("Squish")]
     [SerializeField] private float squishAmount = 0.15f;
     [SerializeField] private float squishDuration = 0.35f;
     [SerializeField] private float squishBounces = 2f;
@@ -116,10 +82,10 @@ public class CargoTruck : MonoBehaviour
     private float _fixedZ;
     private float _speed = 0f;
     private Vector3 _lastDir = Vector3.down;
-    private int _sector = 4;        // ekranda gösterilen dilim (8 sprite modu)
-    private int _targetSector = 4;  // yönün gerçekte işaret ettiği dilim (8 sprite modu)
+    private int _sector = 4;        
+    private int _targetSector = 4;  
     private float _lastStepTime = 0f;
-    private float _smoothBearing = 180f; // tek sprite modu: 0=Yukarı, 90=Sağ, 180=Aşağı, 270=Sol
+    private float _smoothBearing = 180f; 
     private Rigidbody2D _rb;
 
     private Transform _squishTarget;
@@ -154,7 +120,6 @@ public class CargoTruck : MonoBehaviour
         StartTrip();
     }
 
-    // Debug: Play modunda Debug Force Sector değişince görseli anında günceller
     private void Update()
     {
         if (debugForceSector >= 0)
@@ -348,7 +313,6 @@ public class CargoTruck : MonoBehaviour
         Vector3 pos = leg.route.GetPointAtDistance(d);
         pos.z = _fixedZ;
 
-        // Yön: spline'ın biraz ilerisinden (hızla birlikte artar)
         float look = lookAheadDistance + _speed * lookAheadSpeedFactor;
         float travelSign = leg.reverseTravel ? -1f : 1f;
         float dLook = Mathf.Clamp(d + travelSign * look, 0f, length);
@@ -362,8 +326,6 @@ public class CargoTruck : MonoBehaviour
         }
         if (splineDir.sqrMagnitude < 1e-8f) splineDir = Vector3.right;
 
-        // Varsayılan: geri giderken de burun spline'ın ileri yönüne bakar (burnu içeri dönük geri çıkar)
-        // Reverse Legs Face Motion açıksa burun gerçek hareket yönüne bakar
         Vector3 visualDir = splineDir.normalized;
         if (leg.reverseTravel && reverseLegsFaceMotion)
             visualDir = -visualDir;
@@ -385,10 +347,6 @@ public class CargoTruck : MonoBehaviour
         UpdateTruckSprite(_isReadyForLoading, instant: isFirstSnap);
     }
 
-    // ------------------------------------------------------------------
-    //  GÖRSEL GÜNCELLEME (moda göre)
-    // ------------------------------------------------------------------
-
     private void UpdateTruckSprite(bool doorsOpen, bool instant)
     {
         if (truckRenderer == null) return;
@@ -399,11 +357,8 @@ public class CargoTruck : MonoBehaviour
             UpdateEightSprites(doorsOpen, instant);
     }
 
-    // ---------------- TEK SPRITE + ROTATION ----------------
-
     private void UpdateSingleSprite(bool doorsOpen, bool instant)
     {
-        // Hedef pusula açısı: 0 = yukarı, 90 = sağ, 180 = aşağı, 270 = sol
         float targetBearing;
         if (debugForceSector >= 0)
         {
@@ -426,12 +381,10 @@ public class CargoTruck : MonoBehaviour
         }
         _smoothBearing = Mathf.Repeat(_smoothBearing, 360f);
 
-        // İstenirse açıyı kademelendir (45 = 8 yön)
         float shownBearing = _smoothBearing;
         if (snapRotationDegrees > 0.5f)
             shownBearing = Mathf.Repeat(Mathf.Round(_smoothBearing / snapRotationDegrees) * snapRotationDegrees, 360f);
 
-        // Pusula açısı -> Unity Z rotasyonu (sprite'ın bakış yönü düşülür)
         float facingAngle = 0f;
         switch (singleSpriteFacing)
         {
@@ -451,18 +404,14 @@ public class CargoTruck : MonoBehaviour
 
         truckRenderer.transform.rotation = Quaternion.Euler(0f, 0f, zRot);
 
-        // Yükleme alanı 8 sprite moduyla aynı yöne bakar (dünya rotasyonu, parent'tan bağımsız)
         if (loadingZone != null)
         {
             loadingZone.transform.rotation = Quaternion.Euler(0f, 0f, shownBearing);
         }
     }
 
-    // ---------------- 8 SPRITE ----------------
-
     private void UpdateEightSprites(bool doorsOpen, bool instant)
     {
-        // Tek sprite modundan dönülürse rotasyonu sıfırla
         if (truckRenderer.transform.rotation != Quaternion.identity)
             truckRenderer.transform.rotation = Quaternion.identity;
 
@@ -475,14 +424,12 @@ public class CargoTruck : MonoBehaviour
             truckRenderer.flipX = false;
         }
 
-        // Yükleme alanı ekrandaki sprite ile aynı dilimde döner
         if (loadingZone != null)
         {
             loadingZone.transform.localRotation = Quaternion.Euler(0f, 0f, _sector * 45f);
         }
     }
 
-    // Yönün gerçekte işaret ettiği dilim (küçük histerezisli)
     private int ComputeTargetSector(bool instant)
     {
         float bearing = Mathf.Atan2(_lastDir.x, _lastDir.y) * Mathf.Rad2Deg;
@@ -498,7 +445,6 @@ public class CargoTruck : MonoBehaviour
         return _targetSector;
     }
 
-    // Ekrandaki dilim hedefe tek tek adım atarak ilerler: ara yönler hep görünür
     private int ComputeSector(bool instant)
     {
         if (debugForceSector >= 0)
@@ -519,11 +465,10 @@ public class CargoTruck : MonoBehaviour
         if (_sector == _targetSector) return _sector;
         if (Time.time - _lastStepTime < sectorStepInterval) return _sector;
 
-        // -4..3 arası en kısa yön farkı
         int diff = ((_targetSector - _sector + 4) % 8 + 8) % 8 - 4;
 
         if (diff == -4)
-            _sector = _targetSector; // tam 180°: adım adım değil, direkt geç
+            _sector = _targetSector; 
         else
             _sector = (_sector + (diff > 0 ? 1 : -1) + 8) % 8;
 
@@ -535,9 +480,9 @@ public class CargoTruck : MonoBehaviour
     {
         int s = sector;
 
-        if (mirrorLeftRight) s = (8 - s) % 8;       // sağ <-> sol
-        if (mirrorUpDown) s = (4 - s + 8) % 8;      // yukarı <-> aşağı
-        if (invertDirection) s += 4;                // 180° çevir
+        if (mirrorLeftRight) s = (8 - s) % 8;       
+        if (mirrorUpDown) s = (4 - s + 8) % 8;      
+        if (invertDirection) s += 4;                
         s += sectorOffset;
 
         return ((s % 8) + 8) % 8;
@@ -552,15 +497,11 @@ public class CargoTruck : MonoBehaviour
         return open != null ? open : closed;
     }
 
-    // ------------------------------------------------------------------
-    //  SQUISH
-    // ------------------------------------------------------------------
-
-    // TruckLoadingZone paket girince bunu çağırmalı
     public void OnBoxLoaded(int boxValue)
     {
         _accumulatedEarnings += boxValue;
         PlaySquish(squishAmount, squishDuration, squishBounces);
+        QuestManager.Instance?.NotifyProgress(QuestObjectiveType.DeliverPackages, 1);
     }
 
     private void PlaySquish(float amount, float duration, float bounces)

@@ -22,34 +22,23 @@ public class CharacterManager : MonoBehaviour
     [SerializeField] private float maxSpawnY = -7.4f;
 
     [Header("AirCraft (Uçak) Özel Uçuş Hattı ve Menzili")]
-    [Tooltip("Uçağın gökyüzünde seyredeceği temel Y yüksekliği")]
     [SerializeField] private float aircraftFlightY = 4.5f;
-    [Tooltip("Birden fazla uçak olduğunda irtifa katman farkı")]
     [SerializeField] private float aircraftAltitudeStep = 0.45f;
-    [Tooltip("Uçağın ekranın solunda başlayacağı X koordinatı")]
     [SerializeField] private float aircraftStartX = -8.0f;
-    [Tooltip("Uçağın ekranın sağında ulaşacağı bitiş X koordinatı")]
     [SerializeField] private float aircraftEndX = 8.0f;
-    [Tooltip("Art arda doğan uçaklar arasındaki güvenli yatay tampon mesafe")]
     [SerializeField] private float aircraftSpacingX = 2.2f;
 
     [Header("3. Paraşüt Süzülme Ayarları")]
-    [Tooltip("Paraşütle iniş süresi (saniye)")]
     [SerializeField] private float dropDuration = 1.6f;
-    [Tooltip("İnerken sağa sola salınma miktarı")]
     [SerializeField] private float swayAmount = 0.35f;
-    [Tooltip("Salınma hızı (frekansı)")]
     [SerializeField] private float swayFrequency = 7f;
 
     [Header("4. Paraşüt Yok Olma Ayarları")]
-    [Tooltip("Karakter indikten sonra paraşütün yerde kalma süresi")]
     [SerializeField] private float parachuteStayDuration = 1.0f;
-    [Tooltip("Paraşütün solarak yok olma süresi")]
     [SerializeField] private float parachuteFadeDuration = 0.6f;
 
     public static event Action<string, int> OnAnyCharacterCostChanged;
 
-    // --- Cache'ler (her çağrıda string/lambda/dizi üretmemek için) ---
     private Dictionary<string, CharacterTypeData> _typeLookup;
     private int _typeLookupCount = -1;
     private readonly Dictionary<CharacterTypeData, string> _countKeys = new Dictionary<CharacterTypeData, string>();
@@ -71,7 +60,7 @@ public class CharacterManager : MonoBehaviour
             if (d == null || d.typeId == null) continue;
 
             string key = d.typeId.Trim();
-            if (!_typeLookup.ContainsKey(key)) _typeLookup.Add(key, d); // ilk eşleşme kazanır (eski davranış)
+            if (!_typeLookup.ContainsKey(key)) _typeLookup.Add(key, d); 
         }
     }
 
@@ -153,6 +142,13 @@ public class CharacterManager : MonoBehaviour
         if (data == null) return 150;
 
         int count = PlayerPrefs.GetInt(GetCountKey(data), 0);
+
+        // Kural: Sadece normal karakterin ("Worker") ilk alışı ücretsizdir
+        if (count == 0 && string.Equals(data.typeId?.Trim(), "Worker", StringComparison.OrdinalIgnoreCase))
+        {
+            return 0;
+        }
+
         float multiplier = data.costMultiplier > 1f ? data.costMultiplier : 1.35f;
         int baseC = data.baseCost > 0 ? data.baseCost : 150;
 
@@ -327,7 +323,7 @@ public class CharacterManager : MonoBehaviour
 
             Vector3 airCraftPos = new Vector3(finalStartX, finalFlightY, 0f);
             GameObject airCraftObj = Instantiate(data.prefab, airCraftPos, Quaternion.identity);
-            _throwerCacheFrame = -1; // yeni karakter eklendi, cache geçersiz
+            _throwerCacheFrame = -1; 
             airCraftObj.name = $"{data.typeId}_{Time.time}";
 
             SpriteRenderer[] airRenderers = airCraftObj.GetComponentsInChildren<SpriteRenderer>(true);
@@ -510,8 +506,9 @@ public class CharacterManager : MonoBehaviour
         }
 
         int cost = GetCurrentCost(typeId);
+        bool paid = cost <= 0 || GameManager.Instance.SpendCash(cost);
 
-        if (GameManager.Instance.SpendCash(cost))
+        if (paid)
         {
             int count = PlayerPrefs.GetInt(GetCountKey(data), 0);
             PlayerPrefs.SetInt(GetCountKey(data), count + 1);
@@ -521,10 +518,24 @@ public class CharacterManager : MonoBehaviour
 
             SpawnCharacterInstance(data, shouldDropFromSky: true);
             OnAnyCharacterCostChanged?.Invoke(data.typeId, GetCurrentCost(data.typeId));
+            
+            if (QuestManager.Instance != null)
+            {
+                QuestManager.Instance.NotifyProgress(QuestObjectiveType.HireWorker, 1);
+
+                string id = (data.typeId ?? "").Trim();
+                if (string.Equals(id, "Girl", StringComparison.OrdinalIgnoreCase))
+                    QuestManager.Instance.NotifyProgress(QuestObjectiveType.HireGirl, 1);
+                else if (string.Equals(id, "Baby", StringComparison.OrdinalIgnoreCase))
+                    QuestManager.Instance.NotifyProgress(QuestObjectiveType.HireBaby, 1);
+                else if (string.Equals(id, "Tiger", StringComparison.OrdinalIgnoreCase))
+                    QuestManager.Instance.NotifyProgress(QuestObjectiveType.HireTiger, 1);
+                else if (string.Equals(id, "AirCraft", StringComparison.OrdinalIgnoreCase))
+                    QuestManager.Instance.NotifyProgress(QuestObjectiveType.BuyAircraft, 1);
+            }
         }
     }
 
-    // refreshUI=false ise UI yenilemesi çağıran tarafa bırakılır (açılışta tek seferde yapılır)
     private bool UnlockCharacterLaundriesIfSpecial(CharacterTypeData data, bool refreshUI = true)
     {
         if (data == null || data.laundryPool == null) return false;
@@ -556,48 +567,47 @@ public class CharacterManager : MonoBehaviour
         return false;
     }
 
-   private IEnumerator LoadAndSpawnSavedCharactersRoutine()
-{
-    // Sahne oturana kadar ilk açılış fırtınasının geçmesini bekle
-    yield return new WaitForSeconds(0.5f);
-    if (characterTypes == null) yield break;
-
-    HashSet<string> processedTypeIds = new HashSet<string>();
-    bool needsUIRefresh = false;
-
-    // Karakterler tek tek ritmik insin diye önbelleğe alınmış bekleme
-    WaitForSeconds singleDropWait = new WaitForSeconds(0.4f);
-
-    foreach (var data in characterTypes)
+    private IEnumerator LoadAndSpawnSavedCharactersRoutine()
     {
-        if (data == null) continue;
+        yield return new WaitForSeconds(0.5f);
+        if (characterTypes == null) yield break;
 
-        string key = (data.typeId ?? "").Trim().ToLowerInvariant();
-        if (!processedTypeIds.Add(key)) continue;
+        HashSet<string> processedTypeIds = new HashSet<string>();
+        bool needsUIRefresh = false;
 
-        int count = PlayerPrefs.GetInt(GetCountKey(data), 0);
+        WaitForSeconds singleDropWait = new WaitForSeconds(0.4f);
 
-        if (count > 0)
+        foreach (var data in characterTypes)
         {
-            if (UnlockCharacterLaundriesIfSpecial(data, false)) needsUIRefresh = true;
+            if (data == null) continue;
+
+            string key = (data.typeId ?? "").Trim().ToLowerInvariant();
+            if (!processedTypeIds.Add(key)) continue;
+
+            int count = PlayerPrefs.GetInt(GetCountKey(data), 0);
+
+            if (count > 0)
+            {
+                if (UnlockCharacterLaundriesIfSpecial(data, false)) needsUIRefresh = true;
+            }
+
+            for (int i = 0; i < count; i++)
+            {
+                SpawnCharacterInstance(data, shouldDropFromSky: true);
+                yield return singleDropWait;
+            }
+
+            OnAnyCharacterCostChanged?.Invoke(data.typeId, GetCurrentCost(data.typeId));
+            yield return new WaitForSeconds(0.2f);
         }
 
-        for (int i = 0; i < count; i++)
+        if (needsUIRefresh && SkillTreeGraphBuilder1.Instance != null)
         {
-            SpawnCharacterInstance(data, shouldDropFromSky: true);
-            // HEPSİ AYNI ANDA DÜŞMESİN: Her karakter arasında 0.4 saniye bekle
-            yield return singleDropWait;
+            SkillTreeGraphBuilder1.Instance.RefreshAll();
         }
-
-        OnAnyCharacterCostChanged?.Invoke(data.typeId, GetCurrentCost(data.typeId));
-        yield return new WaitForSeconds(0.2f);
-    }
-
-    if (needsUIRefresh && SkillTreeGraphBuilder1.Instance != null)
-    {
-        SkillTreeGraphBuilder1.Instance.RefreshAll();
-    }
-}    private void OnDrawGizmosSelected()
+    }    
+    
+    private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.cyan;
         Vector3 groundCenter = new Vector3((minSpawnX + maxSpawnX) * 0.5f, (minSpawnY + maxSpawnY) * 0.5f, 0f);

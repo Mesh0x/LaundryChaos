@@ -141,10 +141,10 @@ TextureImporter:
       name: StreetParts_0
       rect:
         serializedVersion: 2
-        x: 321
-        y: 255
-        width: 563
-        height: 559
+        x: 326
+        y: 263
+        width: 556
+        height: 547
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 141, y: 0, z: 170, w: 0}

@@ -43,6 +43,11 @@ public class BasketManager : MonoBehaviour
     [SerializeField] private Color highlightColor = new Color(1f, 1f, 0.5f, 1f);
     [SerializeField] private float outlineWidth = 1.5f;
 
+    // Görev sisteminde "sepeti upgrade et" görevinin enum karşılığı.
+    // Senin QuestObjectiveType enum'unda adı farklıysa SADECE burayı değiştir.
+    private const QuestObjectiveType UpgradeQuestType = QuestObjectiveType.UpgradeBasket;
+    private const int DefaultBasketCapacity = 10;
+
     private static readonly int OutlineSizeProp = Shader.PropertyToID("_OutlineSize");
     private static readonly int OutlineColorProp = Shader.PropertyToID("_OutlineColor");
     private MaterialPropertyBlock _propBlock;
@@ -102,8 +107,23 @@ public class BasketManager : MonoBehaviour
             basketCountText = GetComponentInChildren<TextMeshPro>();
         }
 
-        basketMaxCapacity = PlayerPrefs.GetInt("Saved_BasketCapacity", 10);
+        basketMaxCapacity = PlayerPrefs.GetInt("Saved_BasketCapacity", DefaultBasketCapacity);
         _currentUpgradeCost = PlayerPrefs.GetInt("Saved_BasketUpgradeCost", baseUpgradeCost);
+
+        SeedUpgradeQuestStatIfNeeded();
+    }
+
+    // Görev sistemi eklenmeden önce yapılmış upgrade'ler görev sayacına bir kereliğine yazılır
+    private void SeedUpgradeQuestStatIfNeeded()
+    {
+        string statKey = $"QuestStat_Total_{UpgradeQuestType}";
+        if (PlayerPrefs.HasKey(statKey)) return;
+
+        int step = Mathf.Max(1, capacityIncreaseStep);
+        int pastUpgrades = Mathf.Max(0, (basketMaxCapacity - DefaultBasketCapacity) / step);
+
+        PlayerPrefs.SetInt(statKey, pastUpgrades);
+        PlayerPrefs.Save();
     }
 
     private void Start()
@@ -151,6 +171,12 @@ public class BasketManager : MonoBehaviour
 
             OnBasketUpgraded?.Invoke(basketMaxCapacity, _currentUpgradeCost);
             UpdateBasketCounterDisplay();
+
+            // Görev sistemine bildir: 1 sepet upgrade'i yapıldı
+            if (QuestManager.Instance != null)
+            {
+                QuestManager.Instance.NotifyProgress(UpgradeQuestType, 1);
+            }
         }
     }
 

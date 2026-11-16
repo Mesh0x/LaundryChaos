@@ -165,6 +165,14 @@ GameObject:
   - component: {fileID: 7346389061898015228}
   - component: {fileID: 9084304119375422587}
   - component: {fileID: 4258299942898029394}
+  - component: {fileID: 7002167722107319464}
+  - component: {fileID: 670467207980871846}
+  - component: {fileID: 3798084405488369452}
+  - component: {fileID: 924537718608265975}
+  - component: {fileID: 1970893425981708891}
+  - component: {fileID: 212258416429903965}
+  - component: {fileID: 344366214712528119}
+  - component: {fileID: 5515920786420997941}
   m_Layer: 5
   m_Name: Quest
   m_TagString: Untagged
@@ -304,6 +312,118 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &7002167722107319464
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2093229468413832809}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 847978b374f83694bbfd9c64b00a0f24, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  localizationKey: ui_rewardtext
+  overrideFont: {fileID: 0}
+--- !u!114 &670467207980871846
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2093229468413832809}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 847978b374f83694bbfd9c64b00a0f24, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  localizationKey: ui_rewardtext
+  overrideFont: {fileID: 0}
+--- !u!114 &3798084405488369452
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2093229468413832809}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 847978b374f83694bbfd9c64b00a0f24, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  localizationKey: ui_rewardtext
+  overrideFont: {fileID: 0}
+--- !u!114 &924537718608265975
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2093229468413832809}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 847978b374f83694bbfd9c64b00a0f24, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  localizationKey: ui_rewardtext
+  overrideFont: {fileID: 0}
+--- !u!114 &1970893425981708891
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2093229468413832809}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 847978b374f83694bbfd9c64b00a0f24, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  localizationKey: ui_rewardtext
+  overrideFont: {fileID: 0}
+--- !u!114 &212258416429903965
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2093229468413832809}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 847978b374f83694bbfd9c64b00a0f24, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  localizationKey: ui_rewardtext
+  overrideFont: {fileID: 0}
+--- !u!114 &344366214712528119
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2093229468413832809}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 847978b374f83694bbfd9c64b00a0f24, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  localizationKey: ui_rewardtext
+  overrideFont: {fileID: 0}
+--- !u!114 &5515920786420997941
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2093229468413832809}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 847978b374f83694bbfd9c64b00a0f24, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  localizationKey: ui_rewardtext
+  overrideFont: {fileID: 0}
 --- !u!1 &2222041752870406406
 GameObject:
   m_ObjectHideFlags: 0
@@ -390,6 +510,7 @@ GameObject:
   - component: {fileID: 7160794197761237752}
   - component: {fileID: 5494859530947686203}
   - component: {fileID: 93537723119372707}
+  - component: {fileID: 8108844660204473904}
   m_Layer: 5
   m_Name: RewardText
   m_TagString: Untagged
@@ -515,6 +636,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &8108844660204473904
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3979780344269282430}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 847978b374f83694bbfd9c64b00a0f24, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  localizationKey: ui_rewardtext
+  overrideFont: {fileID: 0}
 --- !u!1 &4233711483862533386
 GameObject:
   m_ObjectHideFlags: 0

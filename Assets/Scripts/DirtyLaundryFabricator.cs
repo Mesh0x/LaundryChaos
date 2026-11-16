@@ -32,7 +32,6 @@ public class DirtyLaundryFabricator : MonoBehaviour
     private Vector3 _origScale;
     private Vector3 _origThrowPos;
 
-    // Skill değerleri cache
     private float _speedBonus = 0f;
     private float _extraDirt = 0f;
     private float _skillTimer = 0f;
@@ -55,7 +54,6 @@ public class DirtyLaundryFabricator : MonoBehaviour
 
     private void OnDisable()
     {
-        // Juice coroutine ortada kesilirse scale/pozisyon bozuk kalmasın
         Transform targetTr = visualTransform != null ? visualTransform : transform;
         targetTr.localScale = _origScale;
         if (throwPoint != null) throwPoint.localPosition = _origThrowPos;
@@ -141,7 +139,6 @@ public class DirtyLaundryFabricator : MonoBehaviour
     {
         if (characterData == null) return;
 
-        // Kilitli olsun olmasın CharacterTypeData havuzundan ağırlığa göre seç
         LaundryData selectedData = characterData.GetRandomLaundryIgnoreLock();
         if (selectedData == null || selectedData.prefab == null) return;
 
@@ -151,11 +148,9 @@ public class DirtyLaundryFabricator : MonoBehaviour
             0f
         );
 
-        // Fırlatma anında güncel değer kullanılsın
         RefreshSkillCache(true);
         float totalDirt = fallbackDirtiness + _extraDirt;
 
-        // Çamaşırı fırlat
         GameObject laundryObj;
         if (usePool && LaundryPool.Instance != null)
         {
@@ -238,6 +233,7 @@ public class DirtyLaundryFabricator : MonoBehaviour
 
         ParticleSystemRenderer burstRend = burstObj.GetComponent<ParticleSystemRenderer>();
         burstRend.sharedMaterial = smoothParticleMat;
+        burstRend.sortingLayerName = "Fx";
         burstRend.sortingOrder = 50;
 
         var bMain = _burstSmokePS.main;
@@ -287,6 +283,7 @@ public class DirtyLaundryFabricator : MonoBehaviour
 
         ParticleSystemRenderer idleRend = idleObj.GetComponent<ParticleSystemRenderer>();
         idleRend.sharedMaterial = smoothParticleMat;
+        idleRend.sortingLayerName = "Fx";
         idleRend.sortingOrder = 49;
 
         var iMain = _idleSteamPS.main;

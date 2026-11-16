@@ -12,18 +12,19 @@ public class GoldenLaundryItem : MonoBehaviour
     [SerializeField] private float flyDuration = 0.8f;
     [SerializeField] private float arcHeight = 2.0f;
 
+    [Header("Ödül Dengesi")]
+    [SerializeField] private int pickupCashBonus = 45;
+
     private bool _isCollected = false;
     private Vector3 _startPos;
     private Vector3 _targetPos;
 
-    // Botların bunu almasını engelleyen bayrak
     public bool IsBotIgnored => true;
 
     private void Awake()
     {
         if (spriteRenderer == null) spriteRenderer = GetComponentInChildren<SpriteRenderer>();
 
-        // Tıklamayı algılamak için BoxCollider2D şart
         if (GetComponent<Collider2D>() == null)
         {
             BoxCollider2D col = gameObject.AddComponent<BoxCollider2D>();
@@ -48,7 +49,6 @@ public class GoldenLaundryItem : MonoBehaviour
             elapsed += Time.deltaTime;
             float t = elapsed / flyDuration;
 
-            // Parabolik yay (Arc)
             Vector3 currentPos = Vector3.Lerp(_startPos, _targetPos, t);
             currentPos.y += Mathf.Sin(t * Mathf.PI) * arcHeight;
 
@@ -61,7 +61,6 @@ public class GoldenLaundryItem : MonoBehaviour
         transform.position = _targetPos;
         transform.rotation = Quaternion.identity;
 
-        // Yere inince hafif nabız gibi parıldama efekti
         StartCoroutine(PulseRoutine());
     }
 
@@ -92,16 +91,14 @@ public class GoldenLaundryItem : MonoBehaviour
             Instantiate(sparkleVfxPrefab, transform.position, Quaternion.identity);
         }
 
-        // Frenzy modunu başlat
         if (GoldenLaundryManager.Instance != null)
         {
             GoldenLaundryManager.Instance.TriggerFrenzy();
         }
 
-        // Ekstra direkt nakit ve XP ödülü patlat
-        if (GameManager.Instance != null)
+        if (GameManager.Instance != null && pickupCashBonus > 0)
         {
-            GameManager.Instance.AddCashOnly(250);
+            GameManager.Instance.AddCashOnly(pickupCashBonus);
         }
 
         Destroy(gameObject);

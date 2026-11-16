@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -44,6 +45,24 @@ public sealed class SkillTreeGraphTooltip1 : MonoBehaviour, IPointerEnterHandler
 
         BindButtonListener();
         Hide();
+    }
+
+    private void OnEnable()
+    {
+        LocalizationManager.OnLanguageChanged += HandleLanguageChanged;
+    }
+
+    private void OnDisable()
+    {
+        LocalizationManager.OnLanguageChanged -= HandleLanguageChanged;
+    }
+
+    private void HandleLanguageChanged()
+    {
+        if (container != null && container.activeInHierarchy && _current != null)
+        {
+            UpdateContent();
+        }
     }
 
     private void BindButtonListener()
@@ -94,9 +113,9 @@ public sealed class SkillTreeGraphTooltip1 : MonoBehaviour, IPointerEnterHandler
         int currentLevel = manager.GetLevel(data);
         int maxLevel = Mathf.Max(1, data.maxLevel);
 
-        if (title != null) title.text = data.skillName;
-        if (description != null) description.text = data.description;
-        if (level != null) level.text = $"Level {currentLevel}/{maxLevel}";
+        if (title != null) title.text = data.LocalizedName;
+        if (description != null) description.text = data.LocalizedDescription;
+        if (level != null) level.text = Loc.Format("code_skilltreegraphtooltip1", currentLevel, maxLevel);
 
         if (skillIcon != null)
         {
@@ -120,29 +139,41 @@ public sealed class SkillTreeGraphTooltip1 : MonoBehaviour, IPointerEnterHandler
 
         if (isMax)
         {
-            if (cost != null) cost.text = "<color=#00FF66>MAX LEVEL</color>";
-            SetButton(false, "MAXED");
+            if (cost != null) cost.text = Loc.Get("code_skilltreegraphtooltip1_2");
+            SetButton(false, Loc.Get("code_gamemanagerui_9"));
         }
         else if (isLocked)
         {
             if (data.IsLaundrySpecificSkill() && data.targetLaundry != null && !data.targetLaundry.isUnlocked)
             {
-                if (cost != null) cost.text = $"<color=#FF3333>Locked: Unlock {data.targetLaundry.laundryName} First!</color>";
+                string localizedLaundry = GetLocalizedLaundryName(data.targetLaundry);
+                if (cost != null) cost.text = Loc.Format("code_skilltreegraphtooltip1_3", localizedLaundry);
             }
             else
             {
-                if (cost != null) cost.text = "<color=#FF3333>LOCKED: PREREQUISITES NOT MET!</color>";
+                if (cost != null) cost.text = Loc.Get("code_skilltreegraphtooltip1_4");
             }
-            SetButton(false, "LOCKED");
+            SetButton(false, Loc.Get("code_gamemanagerui_10"));
         }
         else
         {
             if (cost != null)
             {
-                cost.text = $"Cost: <color={(canAfford ? "#00FFFF" : "#FF4444")}>{price} Detergent</color>";
+                string colorHex = canAfford ? "#00FFFF" : "#FF4444";
+                cost.text = $"<color={colorHex}>{price}</color>";
             }
-            SetButton(canAfford, canAfford ? "UPGRADE" : "NOT ENOUGH");
+            SetButton(canAfford, canAfford ? Loc.Get("ui_text_tmp") : Loc.Get("code_gamemanagerui_10"));
         }
+    }
+
+    private static string GetLocalizedLaundryName(LaundryData laundry)
+    {
+        if (laundry == null) return string.Empty;
+        string clean = Regex.Replace(laundry.name.Trim().ToLowerInvariant(), @"[^a-z0-9]+", "_").Trim('_');
+        if (clean.Length > 32) clean = clean.Substring(0, 32).TrimEnd('_');
+        string key = $"so_laundrydata_{clean}_laundryname";
+        string translated = Loc.Get(key);
+        return translated == key ? laundry.laundryName : translated;
     }
 
     private void SetButton(bool interactable, string btnText)

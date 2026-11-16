@@ -1,0 +1,992 @@
+{
+    "entries": [
+        {
+            "key": "ui_text_tmp_10",
+            "value": "JUGAR"
+        },
+        {
+            "key": "ui_text_tmp_11",
+            "value": "Ajustes"
+        },
+        {
+            "key": "ui_text_tmp_12",
+            "value": "Salir"
+        },
+        {
+            "key": "ui_text_tmp",
+            "value": "COMPRAR"
+        },
+        {
+            "key": "ui_text_tmp_3",
+            "value": "$50"
+        },
+        {
+            "key": "ui_text_tmp_4",
+            "value": "Nueva Prenda"
+        },
+        {
+            "key": "ui_text_tmp_5",
+            "value": "Aleatorio"
+        },
+        {
+            "key": "ui_rewardtext",
+            "value": "+999"
+        },
+        {
+            "key": "world3d_text_tmp_1",
+            "value": "0/20"
+        },
+        {
+            "key": "so_charactertypedata_aircraft_charactername",
+            "value": "Avión de Carga"
+        },
+        {
+            "key": "so_charactertypedata_baby_charactername",
+            "value": "Bebé"
+        },
+        {
+            "key": "so_transfermachineprofile_dryingroom_profilename",
+            "value": "Conducto de Secado"
+        },
+        {
+            "key": "so_charactertypedata_girl_charactername",
+            "value": "Bot Ayudante"
+        },
+        {
+            "key": "so_transfermachineprofile_ironroom_profilename",
+            "value": "Sala de Planchado"
+        },
+        {
+            "key": "so_charactertypedata_laundrythrowermachinedata_charactername",
+            "value": "Generador de Ropa"
+        },
+        {
+            "key": "so_charactertypedata_oldman_charactername",
+            "value": "Anciano"
+        },
+        {
+            "key": "so_transfermachineprofile_washingroom_profilename",
+            "value": "Conducto de Lavado"
+        },
+        {
+            "key": "so_laundrydata_babydiaper_laundryname",
+            "value": "Pañal"
+        },
+        {
+            "key": "so_laundrydata_bikinibottom_laundryname",
+            "value": "Braguita de Bikini"
+        },
+        {
+            "key": "so_laundrydata_bikinitop_laundryname",
+            "value": "Top de Bikini"
+        },
+        {
+            "key": "so_laundrydata_hatdata_laundryname",
+            "value": "Sombrero"
+        },
+        {
+            "key": "so_laundrydata_pant_laundryname",
+            "value": "Pantalón"
+        },
+        {
+            "key": "so_laundrydata_parachute_laundryname",
+            "value": "Paracaídas"
+        },
+        {
+            "key": "so_laundrydata_pillowdata_laundryname",
+            "value": "Almohada"
+        },
+        {
+            "key": "so_laundrydata_pinkbriefs_laundryname",
+            "value": "Ropa Interior"
+        },
+        {
+            "key": "so_laundrydata_shortdata_laundryname",
+            "value": "Pantalón Corto"
+        },
+        {
+            "key": "so_laundrydata_skirtgirl_laundryname",
+            "value": "Falda"
+        },
+        {
+            "key": "so_laundrydata_socksprefab_laundryname",
+            "value": "Calcetines"
+        },
+        {
+            "key": "so_laundrydata_tigerskine_laundryname",
+            "value": "Piel de Tigre"
+        },
+        {
+            "key": "so_laundrydata_tshirt_laundryname",
+            "value": "Camiseta"
+        },
+        {
+            "key": "so_questdata_dyn_01_wash50_questtitle",
+            "value": "Recoge 50 Prendas Sucias"
+        },
+        {
+            "key": "so_questdata_dyn_02_cash2500_questtitle",
+            "value": "Gana $2,500"
+        },
+        {
+            "key": "so_questdata_dyn_03_hire2workers_questtitle",
+            "value": "Contrata 2 Empleados"
+        },
+        {
+            "key": "so_questdata_dyn_04_buymachine_questtitle",
+            "value": "Compra 1 Máquina"
+        },
+        {
+            "key": "so_questdata_dyn_05_unlockroom_questtitle",
+            "value": "Desbloquea una Sala"
+        },
+        {
+            "key": "so_questdata_dyn_06_dry30laundries_questtitle",
+            "value": "Seca 30 Prendas"
+        },
+        {
+            "key": "so_questdata_dyn_07_deliver25clean_questtitle",
+            "value": "Entrega 25 Prendas Limpias"
+        },
+        {
+            "key": "so_questdata_dyn_08_iron20laundries_questtitle",
+            "value": "Plancha 20 Prendas"
+        },
+        {
+            "key": "so_questdata_dyn_09_pack15boxes_questtitle",
+            "value": "Empaca 15 Cajas"
+        },
+        {
+            "key": "so_questdata_dyn_10_send5trucks_questtitle",
+            "value": "Envía 5 Camiones"
+        },
+        {
+            "key": "so_questdata_end_01_iron_questtitle",
+            "value": "Compra una Plancha"
+        },
+        {
+            "key": "so_questdata_end_01_ironroom_questtitle",
+            "value": "Desbloquea Sala de Planchado"
+        },
+        {
+            "key": "so_questdata_end_02_iron1_questtitle",
+            "value": "Plancha 1 Prenda"
+        },
+        {
+            "key": "so_questdata_end_03_autoironskill_questtitle",
+            "value": "Desbloquea Autoplanchado"
+        },
+        {
+            "key": "so_questdata_end_04_iron100_questtitle",
+            "value": "Plancha 100 Prendas"
+        },
+        {
+            "key": "so_questdata_end_04_packmachine_questtitle",
+            "value": "Compra Empacadora"
+        },
+        {
+            "key": "so_questdata_end_05_deliver10_questtitle",
+            "value": "Entrega 10 Paquetes"
+        },
+        {
+            "key": "so_questdata_end_06_pack1_questtitle",
+            "value": "Empaca 1 Caja"
+        },
+        {
+            "key": "so_questdata_end_06_skillmax_questtitle",
+            "value": "Desbloquea 50 Habilidades"
+        },
+        {
+            "key": "so_questdata_end_07_deliver1_questtitle",
+            "value": "Envía 1 Paquete en Camión"
+        },
+        {
+            "key": "so_questdata_end_09_deliver100_questtitle",
+            "value": "Entrega 100 Paquetes"
+        },
+        {
+            "key": "so_questdata_end_10_deliver500_questtitle",
+            "value": "Entrega 500 Paquetes"
+        },
+        {
+            "key": "so_questdata_end_11_deliver1000_questtitle",
+            "value": "Entrega 1,000 Paquetes"
+        },
+        {
+            "key": "so_questdata_end_12_skillmax_questtitle",
+            "value": "Maximiza Todas las Habilidades"
+        },
+        {
+            "key": "so_questdata_inf_01_collect_questtitle",
+            "value": "Recoge Ropa Sucia"
+        },
+        {
+            "key": "so_questdata_inf_01_wash_questtitle",
+            "value": "Lava Ropa"
+        },
+        {
+            "key": "so_questdata_inf_02_earn_questtitle",
+            "value": "Gana Dinero"
+        },
+        {
+            "key": "so_questdata_inf_03_deliver_questtitle",
+            "value": "Entrega Paquetes"
+        },
+        {
+            "key": "so_questdata_intro_01_worker15_questtitle",
+            "value": "Contrata 15 Trabajadores"
+        },
+        {
+            "key": "so_questdata_intro_02_buybot_questtitle",
+            "value": "Compra Bot Recolector"
+        },
+        {
+            "key": "so_questdata_intro_03_hiregirl_questtitle",
+            "value": "Contrata 1 Ayudante"
+        },
+        {
+            "key": "so_questdata_intro_03_skill7_questtitle",
+            "value": "Desbloquea 7 Habilidades"
+        },
+        {
+            "key": "so_questdata_intro_04_hirebaby_questtitle",
+            "value": "Contrata 1 Bebé"
+        },
+        {
+            "key": "so_questdata_intro_05_hiretiger_questtitle",
+            "value": "Contrata 1 Tigre"
+        },
+        {
+            "key": "so_questdata_intro_06_skill1_questtitle",
+            "value": "Mejora 1 Habilidad"
+        },
+        {
+            "key": "so_questdata_intro_08_spendcash500_questtitle",
+            "value": "Gasta $500"
+        },
+        {
+            "key": "so_questdata_intro_09_spenddet20_questtitle",
+            "value": "Gasta 20 Detergente"
+        },
+        {
+            "key": "so_questdata_mid_01_secondmachine_questtitle",
+            "value": "Desbloquea 2ª Lavadora"
+        },
+        {
+            "key": "so_questdata_mid_02_buymachine_questtitle",
+            "value": "Compra Lavadora Nueva"
+        },
+        {
+            "key": "so_questdata_mid_03_buythrower_questtitle",
+            "value": "Compra Lanzador de Ropa"
+        },
+        {
+            "key": "so_questdata_mid_03_dryerroom_questtitle",
+            "value": "Desbloquea Sala de Secado"
+        },
+        {
+            "key": "so_questdata_mid_04_transfermachine_questtitle",
+            "value": "Compra Cinta de Envío"
+        },
+        {
+            "key": "so_questdata_mid_04_worker40_questtitle",
+            "value": "Llega a 40 Trabajadores"
+        },
+        {
+            "key": "so_questdata_mid_05_catapult_questtitle",
+            "value": "Compra una Catapulta"
+        },
+        {
+            "key": "so_questdata_mid_06_fan_questtitle",
+            "value": "Compra un Ventilador"
+        },
+        {
+            "key": "so_questdata_mid_07_skill25_questtitle",
+            "value": "Desbloquea 25 Habilidades"
+        },
+        {
+            "key": "so_questdata_mid_09_startcombi_questtitle",
+            "value": "Enciende la Caldera"
+        },
+        {
+            "key": "so_questdata_mid_10_buyaircraft_questtitle",
+            "value": "Compra Avión de Carga"
+        },
+        {
+            "key": "so_questdata_mid_12_skill40_questtitle",
+            "value": "Desbloquea 40 Habilidades"
+        },
+        {
+            "key": "so_questdata_mid_13_spendcash5000_questtitle",
+            "value": "Gasta $5,000"
+        },
+        {
+            "key": "so_questdata_mid_14_spenddet150_questtitle",
+            "value": "Gasta 150 Detergente"
+        },
+        {
+            "key": "so_questdata_tut_01_collect_questtitle",
+            "value": "Recoge 10 Prendas Sucias"
+        },
+        {
+            "key": "so_questdata_tut_02_earncash_questtitle",
+            "value": "Gana $150"
+        },
+        {
+            "key": "so_questdata_tut_02_wash_questtitle",
+            "value": "Lava 5 Prendas"
+        },
+        {
+            "key": "so_questdata_tut_03_hire_questtitle",
+            "value": "Contrata 1 Trabajador"
+        },
+        {
+            "key": "so_questdata_tut_04_basket_questtitle",
+            "value": "Mejora la Cesta"
+        },
+        {
+            "key": "so_questdata_tut_04_buymachine_questtitle",
+            "value": "Compra una Lavadora"
+        },
+        {
+            "key": "so_questdata_tut_05_cleanfloor_questtitle",
+            "value": "Limpia 3 Charcos"
+        },
+        {
+            "key": "so_questdata_tut_05_unlockfirstroom_questtitle",
+            "value": "Desbloquea una Sala"
+        },
+        {
+            "key": "so_questdata_tut_06_repair_questtitle",
+            "value": "Repara 1 Lavadora"
+        },
+        {
+            "key": "so_questdata_tut_07_tree_questtitle",
+            "value": "Abre Árbol de Habilidades"
+        },
+        {
+            "key": "so_questdata_tut_08_skilldirect_questtitle",
+            "value": "Desbloquea Envío Directo"
+        },
+        {
+            "key": "so_questdata_tut_09_skillauto_questtitle",
+            "value": "Desbloquea Autolavado"
+        },
+        {
+            "key": "so_skilldata_aircraft_skillname",
+            "value": "Caja de Suministros"
+        },
+        {
+            "key": "so_skilldata_aircraft_description",
+            "value": "Aumenta la probabilidad de soltar una caja gigante llena de ropa sucia."
+        },
+        {
+            "key": "so_skilldata_aircraftoilschance_skillname",
+            "value": "Fuga de Aceite"
+        },
+        {
+            "key": "so_skilldata_aircraftoilschance_description",
+            "value": "Los motores gotean aceite negro y manchan la ropa para dar mucho detergente."
+        },
+        {
+            "key": "so_skilldata_aircraftthrowspeed_skillname",
+            "value": "Motores Turbo"
+        },
+        {
+            "key": "so_skilldata_aircraftthrowspeed_description",
+            "value": "Acelera los vuelos para soltar ropa mucho más rápido por todo el local."
+        },
+        {
+            "key": "so_skilldata_autogarage_skillname",
+            "value": "Puerta Automática"
+        },
+        {
+            "key": "so_skilldata_autogarage_description",
+            "value": "Abre la puerta automáticamente al llegar el camión para que no tenga que esperar."
+        },
+        {
+            "key": "so_skilldata_autowash_skillname",
+            "value": "Inicio Automático"
+        },
+        {
+            "key": "so_skilldata_autowash_description",
+            "value": "Inicia el lavado automáticamente en cuanto se llena la máquina."
+        },
+        {
+            "key": "so_skilldata_babythrowerspeed_skillname",
+            "value": "Bebé Hiperactivo"
+        },
+        {
+            "key": "so_skilldata_babythrowerspeed_description",
+            "value": "Hace que los bebés lancen ropa sucia y pañales a un ritmo frenético."
+        },
+        {
+            "key": "so_skilldata_briefincomemultiplier_skillname",
+            "value": "Cuidado de Seda"
+        },
+        {
+            "key": "so_skilldata_briefincomemultiplier_description",
+            "value": "Aumenta mucho el dinero ganado por lavar ropa interior."
+        },
+        {
+            "key": "so_skilldata_catapultspeed_skillname",
+            "value": "Catapulta Turbo"
+        },
+        {
+            "key": "so_skilldata_catapultspeed_description",
+            "value": "Reduce la espera y lanza la ropa por los aires mucho más rápido."
+        },
+        {
+            "key": "so_skilldata_crowpoopcount_skillname",
+            "value": "Bandada de Cuervos"
+        },
+        {
+            "key": "so_skilldata_crowpoopcount_description",
+            "value": "Atrae cuervos sobre el local. ¡Cada nivel suma un cuervo más!"
+        },
+        {
+            "key": "so_skilldata_crowpooppotency_skillname",
+            "value": "Mancha Pesada"
+        },
+        {
+            "key": "so_skilldata_crowpooppotency_description",
+            "value": "Hace que los cuervos manchen mucho más la ropa para dar más detergente."
+        },
+        {
+            "key": "so_skilldata_crowspeed_skillname",
+            "value": "Digestión Rápida"
+        },
+        {
+            "key": "so_skilldata_crowspeed_description",
+            "value": "Los cuervos ensucian el suelo de la lavandería con mucha más frecuencia."
+        },
+        {
+            "key": "so_skilldata_directtomachine_skillname",
+            "value": "Envío Directo"
+        },
+        {
+            "key": "so_skilldata_directtomachine_description",
+            "value": "La ropa recogida vuela directo a las lavadoras libres sin pasar por la cesta."
+        },
+        {
+            "key": "so_skilldata_fanfly_skillname",
+            "value": "Envío por Viento"
+        },
+        {
+            "key": "so_skilldata_fanfly_description",
+            "value": "La ropa seca sale volando automáticamente directo a la zona de recogida."
+        },
+        {
+            "key": "so_skilldata_fanskill_skillname",
+            "value": "Ventiladores Turbo"
+        },
+        {
+            "key": "so_skilldata_fanskill_description",
+            "value": "Gira los ventiladores más rápido para secar la ropa en tiempo récord."
+        },
+        {
+            "key": "so_skilldata_girlthrowspeed_skillname",
+            "value": "Lanzamiento Rápido"
+        },
+        {
+            "key": "so_skilldata_girlthrowspeed_description",
+            "value": "Hace que la ayudante lance ropa por el suelo mucho más rápido."
+        },
+        {
+            "key": "so_skilldata_grounddecay_skillname",
+            "value": "Escudo de Frescura"
+        },
+        {
+            "key": "so_skilldata_grounddecay_description",
+            "value": "La ropa aguanta mucho más tiempo en el suelo antes de desaparecer."
+        },
+        {
+            "key": "so_skilldata_gumfrequency_skillname",
+            "value": "Masticador Veloz"
+        },
+        {
+            "key": "so_skilldata_gumfrequency_description",
+            "value": "Los niños mastican y escupen chicles pegajosos mucho más rápido."
+        },
+        {
+            "key": "so_skilldata_gumpotency_skillname",
+            "value": "Mega Burbuja"
+        },
+        {
+            "key": "so_skilldata_gumpotency_description",
+            "value": "Los chicles más grandes ensucian mucho más la ropa al impactar."
+        },
+        {
+            "key": "so_skilldata_gumthrower_skillname",
+            "value": "Pandilla Traviesa"
+        },
+        {
+            "key": "so_skilldata_gumthrower_description",
+            "value": "Trae niños para escupir chicle en el suelo. ¡Un niño más por nivel!"
+        },
+        {
+            "key": "so_skilldata_hatmultiplier_skillname",
+            "value": "Restauración de Sombreros"
+        },
+        {
+            "key": "so_skilldata_hatmultiplier_description",
+            "value": "Aumenta mucho el dinero ganado por lavar sombreros."
+        },
+        {
+            "key": "so_skilldata_incomemultiplier_skillname",
+            "value": "Espuma Dorada"
+        },
+        {
+            "key": "so_skilldata_incomemultiplier_description",
+            "value": "Multiplica el dinero ganado en cada ciclo de lavado completado."
+        },
+        {
+            "key": "so_skilldata_ironauto_skillname",
+            "value": "Autoplanchado"
+        },
+        {
+            "key": "so_skilldata_ironauto_description",
+            "value": "Las planchas libres se deslizan y planchan la ropa limpia automáticamente."
+        },
+        {
+            "key": "so_skilldata_ironingspeed_skillname",
+            "value": "Planchado Exprés"
+        },
+        {
+            "key": "so_skilldata_ironingspeed_description",
+            "value": "Acorta el planchado en 5 niveles. ¡Al nivel 5 plancha al instante!"
+        },
+        {
+            "key": "so_skilldata_ironquality_skillname",
+            "value": "Acabado Impecable"
+        },
+        {
+            "key": "so_skilldata_ironquality_description",
+            "value": "Aumenta la puntuación de calidad de la ropa en 5 niveles."
+        },
+        {
+            "key": "so_skilldata_ironspeed_skillname",
+            "value": "Plancha Ligera"
+        },
+        {
+            "key": "so_skilldata_ironspeed_description",
+            "value": "Hace que la plancha se deslice mucho más rápido al arrastrarla."
+        },
+        {
+            "key": "so_skilldata_laundryflyspeed_skillname",
+            "value": "Vuelo Rápido"
+        },
+        {
+            "key": "so_skilldata_laundryflyspeed_description",
+            "value": "La ropa recogida vuela mucho más rápido hacia la cesta o lavadora."
+        },
+        {
+            "key": "so_skilldata_laundrythrower_skillname",
+            "value": "Generador de Ropa"
+        },
+        {
+            "key": "so_skilldata_laundrythrower_description",
+            "value": "Construye hasta 3 máquinas que disparan ropa sucia sin parar al suelo."
+        },
+        {
+            "key": "so_skilldata_laundrythrowerdirtiness_skillname",
+            "value": "Inyector de Lodo"
+        },
+        {
+            "key": "so_skilldata_laundrythrowerdirtiness_description",
+            "value": "Ensucia más la ropa generada para dar mayores recompensas de detergente."
+        },
+        {
+            "key": "so_skilldata_laundrythrowerinterval_skillname",
+            "value": "Producción Rápida"
+        },
+        {
+            "key": "so_skilldata_laundrythrowerinterval_description",
+            "value": "Aumenta la cadencia del generador para acumular ropa más rápido."
+        },
+        {
+            "key": "so_skilldata_machinearmor_skillname",
+            "value": "Piezas Reforzadas"
+        },
+        {
+            "key": "so_skilldata_machinearmor_description",
+            "value": "Reduce el riesgo de avería un 20% por nivel. ¡Al nivel 5 NUNCA se rompen!"
+        },
+        {
+            "key": "so_skilldata_machineclone_skillname",
+            "value": "Lavadora Extra"
+        },
+        {
+            "key": "so_skilldata_machineclone_description",
+            "value": "Desbloquea una lavadora adicional para duplicar tu capacidad de lavado."
+        },
+        {
+            "key": "so_skilldata_machinespeed_skillname",
+            "value": "Centrifugado Turbo"
+        },
+        {
+            "key": "so_skilldata_machinespeed_description",
+            "value": "Reduce drásticamente el tiempo de lavado. ¡Vuela al nivel máximo!"
+        },
+        {
+            "key": "so_skilldata_magnet_skillname",
+            "value": "Imán de Ropa"
+        },
+        {
+            "key": "so_skilldata_magnet_description",
+            "value": "Atrae automáticamente la ropa sucia cercana hacia tu cursor."
+        },
+        {
+            "key": "so_skilldata_maxgroundlimit_skillname",
+            "value": "Suelo Ampliado"
+        },
+        {
+            "key": "so_skilldata_maxgroundlimit_description",
+            "value": "Amplía el espacio del suelo hasta 1,000 prendas para que nadie pare."
+        },
+        {
+            "key": "so_skilldata_moneytshirtchance_skillname",
+            "value": "Eficiencia del Local"
+        },
+        {
+            "key": "so_skilldata_moneytshirtchance_description",
+            "value": "Mejora la eficiencia general de la lavandería."
+        },
+        {
+            "key": "so_skilldata_packagingmachinespeed_skillname",
+            "value": "Empaquetado Veloz"
+        },
+        {
+            "key": "so_skilldata_packagingmachinespeed_description",
+            "value": "Acelera la entrada, el prensado y la salida de cajas en la empacadora."
+        },
+        {
+            "key": "so_skilldata_pantincomemultiplier_skillname",
+            "value": "Cuidado de Mezclilla"
+        },
+        {
+            "key": "so_skilldata_pantincomemultiplier_description",
+            "value": "Aumenta mucho el dinero ganado por lavar pantalones."
+        },
+        {
+            "key": "so_skilldata_pillowincomemultiplier_skillname",
+            "value": "Almohadas Esponjosas"
+        },
+        {
+            "key": "so_skilldata_pillowincomemultiplier_description",
+            "value": "Aumenta mucho el dinero ganado por lavar almohadas."
+        },
+        {
+            "key": "so_skilldata_robotcleaning_skillname",
+            "value": "Módulo de Limpieza"
+        },
+        {
+            "key": "so_skilldata_robotcleaning_description",
+            "value": "Los bots limpian los charcos del suelo cuando no hay ropa que recoger."
+        },
+        {
+            "key": "so_skilldata_shortincomemultiplier_1_skillname",
+            "value": "Cuidado de Faldas"
+        },
+        {
+            "key": "so_skilldata_shortincomemultiplier_1_description",
+            "value": "Aumenta mucho el dinero ganado por lavar faldas."
+        },
+        {
+            "key": "so_skilldata_shortincomemultiplier_skillname",
+            "value": "Cuidado de Shorts"
+        },
+        {
+            "key": "so_skilldata_shortincomemultiplier_description",
+            "value": "Aumenta mucho el dinero ganado por lavar pantalones cortos."
+        },
+        {
+            "key": "so_skilldata_skill_critcash_skillname",
+            "value": "Doble Efectivo"
+        },
+        {
+            "key": "so_skilldata_skill_critcash_description",
+            "value": "Otorga probabilidad de ganar el doble de dinero al recoger o lavar ropa."
+        },
+        {
+            "key": "so_skilldata_skill_instantwash_skillname",
+            "value": "Lavado Instantáneo"
+        },
+        {
+            "key": "so_skilldata_skill_instantwash_description",
+            "value": "Da a las lavadoras la probabilidad de terminar su ciclo al instante."
+        },
+        {
+            "key": "so_skilldata_socksmultiplier_skillname",
+            "value": "Cuidado de Calcetines"
+        },
+        {
+            "key": "so_skilldata_socksmultiplier_description",
+            "value": "Aumenta mucho el dinero ganado por lavar calcetines."
+        },
+        {
+            "key": "so_skilldata_tigerpostincomemultiplier_skillname",
+            "value": "Cuidado de Pieles"
+        },
+        {
+            "key": "so_skilldata_tigerpostincomemultiplier_description",
+            "value": "Dispara las ganancias obtenidas por las raras pieles de tigre."
+        },
+        {
+            "key": "so_skilldata_tigerthrowspeed_skillname",
+            "value": "Instinto Salvaje"
+        },
+        {
+            "key": "so_skilldata_tigerthrowspeed_description",
+            "value": "Hace que los tigres suelten pieles raras mucho más rápido."
+        },
+        {
+            "key": "so_skilldata_transfermachinecapacity_skillname",
+            "value": "Tolva Ampliada"
+        },
+        {
+            "key": "so_skilldata_transfermachinecapacity_description",
+            "value": "Amplía la tolva de envío para evitar atascos en horas pico."
+        },
+        {
+            "key": "so_skilldata_transfermachinespeed_skillname",
+            "value": "Conducto Veloz"
+        },
+        {
+            "key": "so_skilldata_transfermachinespeed_description",
+            "value": "Mueve la ropa por los tubos de transferencia mucho más rápido."
+        },
+        {
+            "key": "so_skilldata_truckspeed_skillname",
+            "value": "Camión Exprés"
+        },
+        {
+            "key": "so_skilldata_truckspeed_description",
+            "value": "Aumenta la velocidad del camión hasta un 80% y reduce esperas."
+        },
+        {
+            "key": "so_skilldata_trucpayoutquality_skillname",
+            "value": "Mejores Contratos"
+        },
+        {
+            "key": "so_skilldata_trucpayoutquality_description",
+            "value": "Reduce las comisiones de envío en 5 niveles para maximizar ganancias."
+        },
+        {
+            "key": "so_skilldata_tshirtmultiplier_skillname",
+            "value": "Cuidado de Camisetas"
+        },
+        {
+            "key": "so_skilldata_tshirtmultiplier_description",
+            "value": "Aumenta mucho el dinero ganado por lavar camisetas."
+        },
+        {
+            "key": "so_skilldata_washingmachineupgrade_skillname",
+            "value": "Tambor Gigante"
+        },
+        {
+            "key": "so_skilldata_washingmachineupgrade_description",
+            "value": "Amplía la capacidad de lavado de 5 hasta 150 prendas por carga."
+        },
+        {
+            "key": "so_skilldata_workerthrowspeed_skillname",
+            "value": "Ritmo de Trabajo"
+        },
+        {
+            "key": "so_skilldata_workerthrowspeed_description",
+            "value": "Aumenta mucho la velocidad de lanzamiento de los trabajadores."
+        },
+        {
+            "key": "code_basketmanager",
+            "value": "{0}/{1}"
+        },
+        {
+            "key": "code_dryerroommanager",
+            "value": "Secadora: {0}"
+        },
+        {
+            "key": "code_floordirtmanager",
+            "value": "SUCIEDAD: {0}%"
+        },
+        {
+            "key": "code_gamemanagerui",
+            "value": "{0:00}:{1:00}:{2:00}"
+        },
+        {
+            "key": "code_gamemanagerui_2",
+            "value": "{0:00}:{1:00}"
+        },
+        {
+            "key": "code_gamemanagerui_3",
+            "value": "${0}"
+        },
+        {
+            "key": "code_gamemanagerui_4",
+            "value": "{0}"
+        },
+        {
+            "key": "code_gamemanagerui_5",
+            "value": "Recogido: {0}"
+        },
+        {
+            "key": "code_gamemanagerui_6",
+            "value": "EXP: {0}"
+        },
+        {
+            "key": "code_gamemanagerui_7",
+            "value": "${0}"
+        },
+        {
+            "key": "code_gamemanagerui_8",
+            "value": "¡Todo Abierto!"
+        },
+        {
+            "key": "code_gamemanagerui_9",
+            "value": "MÁX"
+        },
+        {
+            "key": "code_gamemanagerui_10",
+            "value": "BLOQUEADO"
+        },
+        {
+            "key": "code_gamemanagerui_11",
+            "value": "SALA CERRADA"
+        },
+        {
+            "key": "code_gamemanagerui_12",
+            "value": "ADQUIRIDO"
+        },
+        {
+            "key": "code_gamemanagerui_13",
+            "value": "¡Nuevo!\n{0}"
+        },
+        {
+            "key": "code_gamemanagerui_14",
+            "value": "Falta\n${0}"
+        },
+        {
+            "key": "code_goldenlaundrymanager",
+            "value": "¡FRENESÍ! {0:F1}s"
+        },
+        {
+            "key": "code_machinesequentialupgrade",
+            "value": "<b>Lavadora</b>\n<color=yellow>¡MÁX!</color>"
+        },
+        {
+            "key": "code_machinesequentialupgrade_2",
+            "value": "<b>{0}</b>\n<color=yellow>Especial</color>\n<color=green>${1}</color>"
+        },
+        {
+            "key": "code_machinesequentialupgrade_3",
+            "value": "<b>{0}</b>\nNv {1}/{2}\n<color=green>${3}</color>"
+        },
+        {
+            "key": "code_machinesequentialupgrade_4",
+            "value": "<b>{0}</b>\n<color=red>¡FALTA!</color>\n<color=red>${1}</color>"
+        },
+        {
+            "key": "code_newlaundrybutton",
+            "value": "Toda la Ropa\n<color=yellow>¡ABIERTA!</color>"
+        },
+        {
+            "key": "code_newlaundrybutton_2",
+            "value": "Abrir: <b>{0}</b>\n<color=green>${1}</color>"
+        },
+        {
+            "key": "code_newlaundrybutton_3",
+            "value": "<color=green>¡Abierto!</color>\n<b>{0}</b>"
+        },
+        {
+            "key": "code_newlaundrybutton_4",
+            "value": "Falta\n<color=white>${0}</color>"
+        },
+        {
+            "key": "code_packagingmachine",
+            "value": "{0} (CERRADO)"
+        },
+        {
+            "key": "code_packagingmachine_2",
+            "value": "{0}/{1} (LLENO)"
+        },
+        {
+            "key": "code_randomupgrade",
+            "value": "¡TODO AL MÁX!"
+        },
+        {
+            "key": "code_randomupgrade_2",
+            "value": "{0} +1"
+        },
+        {
+            "key": "code_roomunlockzone",
+            "value": "<color=#FF5252>{0}</color>\n{1}"
+        },
+        {
+            "key": "code_washingmachine",
+            "value": "<color=yellow>¡LISTO!</color>"
+        },
+        {
+            "key": "code_washingmachine_2",
+            "value": "{0:F1}s"
+        },
+        {
+            "key": "code_washingmachine_3",
+            "value": "<color=red>ROTO</color>"
+        },
+        {
+            "key": "code_skilltreegraphtooltip1",
+            "value": "Nivel {0}/{1}"
+        },
+        {
+            "key": "code_skilltreegraphtooltip1_2",
+            "value": "<color=#00FF66>NIVEL MÁX</color>"
+        },
+        {
+            "key": "code_skilltreegraphtooltip1_3",
+            "value": "<color=#FF3333>¡Abre {0} Primero!</color>"
+        },
+        {
+            "key": "code_skilltreegraphtooltip1_4",
+            "value": "<color=#FF3333>BLOQUEADO</color>"
+        },
+        {
+            "key": "code_skilltreegraphtooltip1_5",
+            "value": "<color={0}>{1}</color>"
+        },
+        {
+            "key": "ui_quest_claim",
+            "value": "¡COBRAR!"
+        },
+        {
+            "key": "popup_dried",
+            "value": "¡SECO!"
+        },
+        {
+            "key": "popup_instant_wash",
+            "value": "¡AL INSTANTE!"
+        },
+        {
+            "key": "popup_detergent",
+            "value": "+{0} Detergente"
+        },
+        {
+            "key": "room_unlock_first",
+            "value": "Abre {0} Primero"
+        },
+        {
+            "key": "room_cond_machines",
+            "value": "Lavadoras: {0}/{1}"
+        },
+        {
+            "key": "room_cond_workers",
+            "value": "Empleados: {0}/{1}"
+        },
+        {
+            "key": "room_cond_skills",
+            "value": "Habilidades: {0}/{1}"
+        },
+        {
+            "key": "room_cond_washed",
+            "value": "Lavado: {0}/{1}"
+        }
+    ]
+}

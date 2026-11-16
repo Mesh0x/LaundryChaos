@@ -352,6 +352,12 @@ public class PackagingMachine : MonoBehaviour
         int boxScore = Mathf.RoundToInt(_totalIronScore * batchRatio);
 
         GameObject boxObj = Instantiate(boxPrefab, chamberPos, Quaternion.identity);
+
+        // Görev sistemi: 1 koli üretildi
+        if (QuestManager.Instance != null)
+        {
+            QuestManager.Instance.NotifyProgress(QuestObjectiveType.PackBoxes, 1);
+        }
         if (boxObj.TryGetComponent<PackedBox>(out var box))
         {
             int avgQuality = Mathf.RoundToInt((float)boxScore / Mathf.Max(1, clothesUsed));

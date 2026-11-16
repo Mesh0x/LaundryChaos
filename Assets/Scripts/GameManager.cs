@@ -7,8 +7,8 @@ public class GameManager : MonoBehaviour
     public Texture2D cursorTexture;
 
     [Header("Economy & Stats")]
-    [SerializeField] private int currentCash = 0;
-    [SerializeField] private int currentDetergent = 0; // Yeni Para Birimi: Deterjan
+    [SerializeField] private int currentCash = 150;
+    [SerializeField] private int currentDetergent = 0; 
     [SerializeField] private int totalLaundriesWashed = 0;
     [SerializeField] private int totalLaundriesCollected = 0; 
     [SerializeField] private int totalEarnedCash = 0;          
@@ -32,7 +32,7 @@ public class GameManager : MonoBehaviour
     public int MaxGroundLaundryLimit => maxGroundLaundryLimit;
 
     public static event Action<int> OnCashChanged;
-    public static event Action<int> OnDetergentChanged; // UI için deterjan eventi
+    public static event Action<int> OnDetergentChanged; 
     public static event Action<int> OnActiveLaundryCountChanged;
     public static event Action<int, int> OnGroundLaundryCountChanged;
     public static event Action<int> OnTotalCollectedChanged; 
@@ -55,7 +55,6 @@ public class GameManager : MonoBehaviour
     {
         totalPlayTime += Time.deltaTime;
 
-        // BACKSPACE basıldığında test amaçlı parayı ve deterjanı maksimum seviyeye çıkarır
         if (Input.GetKeyDown(KeyCode.Backspace))
         {
             AddCheatResources();
@@ -64,7 +63,6 @@ public class GameManager : MonoBehaviour
 
     private void AddCheatResources()
     {
-        // 32-bit int taşmasını (overflow) önlemek için int.MaxValue (2.147.483.647) sınırına eşitlenir
         currentCash = int.MaxValue;
         currentDetergent = int.MaxValue;
         totalEarnedCash = int.MaxValue;
@@ -76,7 +74,6 @@ public class GameManager : MonoBehaviour
         Debug.Log("<color=green>[CHEAT]</color> Para ve Deterjan maksimum sınıra (int.MaxValue) ayarlandı!");
     }
 
-    // Yıkama bittiğinde Deterjan ödülü ekleme metodu
     public void AddDetergent(int amount)
     {
         currentDetergent += amount;
@@ -93,6 +90,7 @@ public class GameManager : MonoBehaviour
 
         currentDetergent -= amount;
         OnDetergentChanged?.Invoke(currentDetergent);
+        QuestManager.Instance?.NotifyProgress(QuestObjectiveType.SpendDetergent, amount);
         SaveData();
         return true;
     }
@@ -101,12 +99,14 @@ public class GameManager : MonoBehaviour
     {
         totalLaundriesCollected++;
         OnTotalCollectedChanged?.Invoke(totalLaundriesCollected);
+        QuestManager.Instance?.NotifyProgress(QuestObjectiveType.CollectLaundryFromGround, 1);
         SaveData();
     }
 
     public void RegisterWashedLaundryStats()
     {
         totalLaundriesWashed++;
+        QuestManager.Instance?.NotifyProgress(QuestObjectiveType.WashLaundries, 1);
         SaveData();
     }
 
@@ -118,9 +118,12 @@ public class GameManager : MonoBehaviour
 
     public void AddCashOnly(int amount)
     {
+        if (amount <= 0) return;
+
         currentCash += amount;
         totalEarnedCash += amount;
         OnCashChanged?.Invoke(currentCash);
+        QuestManager.Instance?.NotifyProgress(QuestObjectiveType.EarnCash, amount);
         SaveData();
     }
 
@@ -179,6 +182,7 @@ public class GameManager : MonoBehaviour
 
         currentCash -= amount; 
         OnCashChanged?.Invoke(currentCash); 
+        QuestManager.Instance?.NotifyProgress(QuestObjectiveType.SpendCash, amount);
         SaveData(); 
         return true;
     }

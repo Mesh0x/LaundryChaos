@@ -1,0 +1,992 @@
+{
+    "entries": [
+        {
+            "key": "ui_text_tmp_10",
+            "value": "プレイ"
+        },
+        {
+            "key": "ui_text_tmp_11",
+            "value": "設定"
+        },
+        {
+            "key": "ui_text_tmp_12",
+            "value": "終了"
+        },
+        {
+            "key": "ui_text_tmp",
+            "value": "購入"
+        },
+        {
+            "key": "ui_text_tmp_3",
+            "value": "$50"
+        },
+        {
+            "key": "ui_text_tmp_4",
+            "value": "新アイテム"
+        },
+        {
+            "key": "ui_text_tmp_5",
+            "value": "ランダム"
+        },
+        {
+            "key": "ui_rewardtext",
+            "value": "+999"
+        },
+        {
+            "key": "world3d_text_tmp_1",
+            "value": "0/20"
+        },
+        {
+            "key": "so_charactertypedata_aircraft_charactername",
+            "value": "貨物機"
+        },
+        {
+            "key": "so_charactertypedata_baby_charactername",
+            "value": "赤ちゃん"
+        },
+        {
+            "key": "so_transfermachineprofile_dryingroom_profilename",
+            "value": "乾燥シュート"
+        },
+        {
+            "key": "so_charactertypedata_girl_charactername",
+            "value": "お助けボット"
+        },
+        {
+            "key": "so_transfermachineprofile_ironroom_profilename",
+            "value": "アイロン室"
+        },
+        {
+            "key": "so_charactertypedata_laundrythrowermachinedata_charactername",
+            "value": "洗濯物メーカー"
+        },
+        {
+            "key": "so_charactertypedata_oldman_charactername",
+            "value": "おじいさん"
+        },
+        {
+            "key": "so_transfermachineprofile_washingroom_profilename",
+            "value": "洗濯シュート"
+        },
+        {
+            "key": "so_laundrydata_babydiaper_laundryname",
+            "value": "おむつ"
+        },
+        {
+            "key": "so_laundrydata_bikinibottom_laundryname",
+            "value": "ビキニボトム"
+        },
+        {
+            "key": "so_laundrydata_bikinitop_laundryname",
+            "value": "ビキニトップ"
+        },
+        {
+            "key": "so_laundrydata_hatdata_laundryname",
+            "value": "帽子"
+        },
+        {
+            "key": "so_laundrydata_pant_laundryname",
+            "value": "ズボン"
+        },
+        {
+            "key": "so_laundrydata_parachute_laundryname",
+            "value": "パラシュート"
+        },
+        {
+            "key": "so_laundrydata_pillowdata_laundryname",
+            "value": "枕"
+        },
+        {
+            "key": "so_laundrydata_pinkbriefs_laundryname",
+            "value": "下着"
+        },
+        {
+            "key": "so_laundrydata_shortdata_laundryname",
+            "value": "ショートパンツ"
+        },
+        {
+            "key": "so_laundrydata_skirtgirl_laundryname",
+            "value": "スカート"
+        },
+        {
+            "key": "so_laundrydata_socksprefab_laundryname",
+            "value": "靴下"
+        },
+        {
+            "key": "so_laundrydata_tigerskine_laundryname",
+            "value": "トラの毛皮"
+        },
+        {
+            "key": "so_laundrydata_tshirt_laundryname",
+            "value": "Tシャツ"
+        },
+        {
+            "key": "so_questdata_dyn_01_wash50_questtitle",
+            "value": "汚れ物を50個集めよう"
+        },
+        {
+            "key": "so_questdata_dyn_02_cash2500_questtitle",
+            "value": "$2,500稼ごう"
+        },
+        {
+            "key": "so_questdata_dyn_03_hire2workers_questtitle",
+            "value": "スタッフを2人雇おう"
+        },
+        {
+            "key": "so_questdata_dyn_04_buymachine_questtitle",
+            "value": "洗濯機を1台買おう"
+        },
+        {
+            "key": "so_questdata_dyn_05_unlockroom_questtitle",
+            "value": "新しい部屋を解放しよう"
+        },
+        {
+            "key": "so_questdata_dyn_06_dry30laundries_questtitle",
+            "value": "洗濯物を30個乾かそう"
+        },
+        {
+            "key": "so_questdata_dyn_07_deliver25clean_questtitle",
+            "value": "きれいな服を25個届けよう"
+        },
+        {
+            "key": "so_questdata_dyn_08_iron20laundries_questtitle",
+            "value": "洗濯物を20個アイロンがけ"
+        },
+        {
+            "key": "so_questdata_dyn_09_pack15boxes_questtitle",
+            "value": "15箱梱包しよう"
+        },
+        {
+            "key": "so_questdata_dyn_10_send5trucks_questtitle",
+            "value": "トラックを5台出荷しよう"
+        },
+        {
+            "key": "so_questdata_end_01_iron_questtitle",
+            "value": "アイロンを買おう"
+        },
+        {
+            "key": "so_questdata_end_01_ironroom_questtitle",
+            "value": "アイロン室を解放しよう"
+        },
+        {
+            "key": "so_questdata_end_02_iron1_questtitle",
+            "value": "1個アイロンがけしよう"
+        },
+        {
+            "key": "so_questdata_end_03_autoironskill_questtitle",
+            "value": "自動アイロンを解放しよう"
+        },
+        {
+            "key": "so_questdata_end_04_iron100_questtitle",
+            "value": "100個アイロンがけしよう"
+        },
+        {
+            "key": "so_questdata_end_04_packmachine_questtitle",
+            "value": "梱包機を買おう"
+        },
+        {
+            "key": "so_questdata_end_05_deliver10_questtitle",
+            "value": "荷物を10個届けよう"
+        },
+        {
+            "key": "so_questdata_end_06_pack1_questtitle",
+            "value": "1箱梱包しよう"
+        },
+        {
+            "key": "so_questdata_end_06_skillmax_questtitle",
+            "value": "スキルを50個解放しよう"
+        },
+        {
+            "key": "so_questdata_end_07_deliver1_questtitle",
+            "value": "トラックで1個出荷しよう"
+        },
+        {
+            "key": "so_questdata_end_09_deliver100_questtitle",
+            "value": "荷物を100個届けよう"
+        },
+        {
+            "key": "so_questdata_end_10_deliver500_questtitle",
+            "value": "荷物を500個届けよう"
+        },
+        {
+            "key": "so_questdata_end_11_deliver1000_questtitle",
+            "value": "荷物を1,000個届けよう"
+        },
+        {
+            "key": "so_questdata_end_12_skillmax_questtitle",
+            "value": "全スキルを最大強化しよう"
+        },
+        {
+            "key": "so_questdata_inf_01_collect_questtitle",
+            "value": "汚れ物を集めよう"
+        },
+        {
+            "key": "so_questdata_inf_01_wash_questtitle",
+            "value": "洗濯物を洗おう"
+        },
+        {
+            "key": "so_questdata_inf_02_earn_questtitle",
+            "value": "お金を稼ごう"
+        },
+        {
+            "key": "so_questdata_inf_03_deliver_questtitle",
+            "value": "荷物を届けよう"
+        },
+        {
+            "key": "so_questdata_intro_01_worker15_questtitle",
+            "value": "スタッフを15人雇おう"
+        },
+        {
+            "key": "so_questdata_intro_02_buybot_questtitle",
+            "value": "回収ボットを買おう"
+        },
+        {
+            "key": "so_questdata_intro_03_hiregirl_questtitle",
+            "value": "アシスタントを1人雇おう"
+        },
+        {
+            "key": "so_questdata_intro_03_skill7_questtitle",
+            "value": "スキルを7個解放しよう"
+        },
+        {
+            "key": "so_questdata_intro_04_hirebaby_questtitle",
+            "value": "赤ちゃんを1人雇おう"
+        },
+        {
+            "key": "so_questdata_intro_05_hiretiger_questtitle",
+            "value": "トラを1頭雇おう"
+        },
+        {
+            "key": "so_questdata_intro_06_skill1_questtitle",
+            "value": "スキルを1つ強化しよう"
+        },
+        {
+            "key": "so_questdata_intro_08_spendcash500_questtitle",
+            "value": "$500使おう"
+        },
+        {
+            "key": "so_questdata_intro_09_spenddet20_questtitle",
+            "value": "洗剤を20個使おう"
+        },
+        {
+            "key": "so_questdata_mid_01_secondmachine_questtitle",
+            "value": "2台目の枠を解放しよう"
+        },
+        {
+            "key": "so_questdata_mid_02_buymachine_questtitle",
+            "value": "新しい洗濯機を買おう"
+        },
+        {
+            "key": "so_questdata_mid_03_buythrower_questtitle",
+            "value": "洗濯物ランチャーを買おう"
+        },
+        {
+            "key": "so_questdata_mid_03_dryerroom_questtitle",
+            "value": "乾燥室を解放しよう"
+        },
+        {
+            "key": "so_questdata_mid_04_transfermachine_questtitle",
+            "value": "転送機を買おう"
+        },
+        {
+            "key": "so_questdata_mid_04_worker40_questtitle",
+            "value": "スタッフ40人を達成しよう"
+        },
+        {
+            "key": "so_questdata_mid_05_catapult_questtitle",
+            "value": "カタパルトを買おう"
+        },
+        {
+            "key": "so_questdata_mid_06_fan_questtitle",
+            "value": "ファンを買おう"
+        },
+        {
+            "key": "so_questdata_mid_07_skill25_questtitle",
+            "value": "スキルを25個解放しよう"
+        },
+        {
+            "key": "so_questdata_mid_09_startcombi_questtitle",
+            "value": "ボイラーを起動しよう"
+        },
+        {
+            "key": "so_questdata_mid_10_buyaircraft_questtitle",
+            "value": "貨物機を買おう"
+        },
+        {
+            "key": "so_questdata_mid_12_skill40_questtitle",
+            "value": "スキルを40個解放しよう"
+        },
+        {
+            "key": "so_questdata_mid_13_spendcash5000_questtitle",
+            "value": "$5,000使おう"
+        },
+        {
+            "key": "so_questdata_mid_14_spenddet150_questtitle",
+            "value": "洗剤を150個使おう"
+        },
+        {
+            "key": "so_questdata_tut_01_collect_questtitle",
+            "value": "汚れ物を10個集めよう"
+        },
+        {
+            "key": "so_questdata_tut_02_earncash_questtitle",
+            "value": "$150稼ごう"
+        },
+        {
+            "key": "so_questdata_tut_02_wash_questtitle",
+            "value": "洗濯物を5個洗おう"
+        },
+        {
+            "key": "so_questdata_tut_03_hire_questtitle",
+            "value": "スタッフを1人雇おう"
+        },
+        {
+            "key": "so_questdata_tut_04_basket_questtitle",
+            "value": "カゴを拡張しよう"
+        },
+        {
+            "key": "so_questdata_tut_04_buymachine_questtitle",
+            "value": "洗濯機を買おう"
+        },
+        {
+            "key": "so_questdata_tut_05_cleanfloor_questtitle",
+            "value": "水たまりを3つ拭こう"
+        },
+        {
+            "key": "so_questdata_tut_05_unlockfirstroom_questtitle",
+            "value": "新しい部屋を解放しよう"
+        },
+        {
+            "key": "so_questdata_tut_06_repair_questtitle",
+            "value": "壊れた洗濯機を1台修理"
+        },
+        {
+            "key": "so_questdata_tut_07_tree_questtitle",
+            "value": "スキルツリーを開こう"
+        },
+        {
+            "key": "so_questdata_tut_08_skilldirect_questtitle",
+            "value": "洗濯機直送を解放しよう"
+        },
+        {
+            "key": "so_questdata_tut_09_skillauto_questtitle",
+            "value": "自動洗濯を解放しよう"
+        },
+        {
+            "key": "so_skilldata_aircraft_skillname",
+            "value": "補給物資ドロップ"
+        },
+        {
+            "key": "so_skilldata_aircraft_description",
+            "value": "大量の洗濯物が詰まった巨大補給箱の投下率がアップします。"
+        },
+        {
+            "key": "so_skilldata_aircraftoilschance_skillname",
+            "value": "オイル漏れ"
+        },
+        {
+            "key": "so_skilldata_aircraftoilschance_description",
+            "value": "エンジンから滴るオイルで服が真っ黒になり、洗濯時の洗剤報酬が激増します。"
+        },
+        {
+            "key": "so_skilldata_aircraftthrowspeed_skillname",
+            "value": "ターボエンジン"
+        },
+        {
+            "key": "so_skilldata_aircraftthrowspeed_description",
+            "value": "飛行ペースが上がり、店内へより素早く洗濯物を投下します。"
+        },
+        {
+            "key": "so_skilldata_autogarage_skillname",
+            "value": "自動ガレージドア"
+        },
+        {
+            "key": "so_skilldata_autogarage_description",
+            "value": "トラックが到着すると自動でドアが開き、待ち時間がゼロになります。"
+        },
+        {
+            "key": "so_skilldata_autowash_skillname",
+            "value": "自動スタート"
+        },
+        {
+            "key": "so_skilldata_autowash_description",
+            "value": "洗濯機がいっぱいになった瞬間に自動で洗濯を開始します。"
+        },
+        {
+            "key": "so_skilldata_babythrowerspeed_skillname",
+            "value": "わんぱくダッシュ"
+        },
+        {
+            "key": "so_skilldata_babythrowerspeed_description",
+            "value": "赤ちゃんが猛スピードで汚れた服やおむつを投げ散らかします。"
+        },
+        {
+            "key": "so_skilldata_briefincomemultiplier_skillname",
+            "value": "シルクケア"
+        },
+        {
+            "key": "so_skilldata_briefincomemultiplier_description",
+            "value": "洗濯した下着の獲得金額が大幅にアップします。"
+        },
+        {
+            "key": "so_skilldata_catapultspeed_skillname",
+            "value": "カタパルト強化"
+        },
+        {
+            "key": "so_skilldata_catapultspeed_description",
+            "value": "発射間隔を短縮し、洗濯物をより高速で飛ばします。"
+        },
+        {
+            "key": "so_skilldata_crowpoopcount_skillname",
+            "value": "カラス軍団"
+        },
+        {
+            "key": "so_skilldata_crowpoopcount_description",
+            "value": "店の上空にカラスを呼び寄せます。レベルごとに1羽増加！"
+        },
+        {
+            "key": "so_skilldata_crowpooppotency_skillname",
+            "value": "ヘビースプラット"
+        },
+        {
+            "key": "so_skilldata_crowpooppotency_description",
+            "value": "カラスのフンによる汚れ量が大幅に増え、洗剤稼ぎが捗ります。"
+        },
+        {
+            "key": "so_skilldata_crowspeed_skillname",
+            "value": "高速代謝"
+        },
+        {
+            "key": "so_skilldata_crowspeed_description",
+            "value": "カラスが床の洗濯物を汚す頻度が大幅にアップします。"
+        },
+        {
+            "key": "so_skilldata_directtomachine_skillname",
+            "value": "洗濯機ダイレクト"
+        },
+        {
+            "key": "so_skilldata_directtomachine_description",
+            "value": "集めた洗濯物がカゴを通らず、空いている洗濯機へ直接飛び込みます。"
+        },
+        {
+            "key": "so_skilldata_fanfly_skillname",
+            "value": "ウィンド配送"
+        },
+        {
+            "key": "so_skilldata_fanfly_description",
+            "value": "乾いた服がファンの風で自動的に回収エリアへ飛んでいきます。"
+        },
+        {
+            "key": "so_skilldata_fanskill_skillname",
+            "value": "ターボファン"
+        },
+        {
+            "key": "so_skilldata_fanskill_description",
+            "value": "ファンの回転速度が上がり、濡れた洗濯物を素早く乾かします。"
+        },
+        {
+            "key": "so_skilldata_girlthrowspeed_skillname",
+            "value": "クイックトス"
+        },
+        {
+            "key": "so_skilldata_girlthrowspeed_description",
+            "value": "アシスタントが床へ服を投げるスピードが大幅にアップします。"
+        },
+        {
+            "key": "so_skilldata_grounddecay_skillname",
+            "value": "鮮度キープ"
+        },
+        {
+            "key": "so_skilldata_grounddecay_description",
+            "value": "床に落ちた服が消えるまでの時間が大幅に延びます。"
+        },
+        {
+            "key": "so_skilldata_gumfrequency_skillname",
+            "value": "高速ガム噛み"
+        },
+        {
+            "key": "so_skilldata_gumfrequency_description",
+            "value": "悪ガキたちが粘着ガムをハイペースで吐き散らかします。"
+        },
+        {
+            "key": "so_skilldata_gumpotency_skillname",
+            "value": "メガバブル"
+        },
+        {
+            "key": "so_skilldata_gumpotency_description",
+            "value": "巨大なガムが命中時の汚れ量を大幅にアップさせます。"
+        },
+        {
+            "key": "so_skilldata_gumthrower_skillname",
+            "value": "いたずらキッズ"
+        },
+        {
+            "key": "so_skilldata_gumthrower_description",
+            "value": "床にガムを吐き散らす子供を呼びます。レベルごとに人数増加！"
+        },
+        {
+            "key": "so_skilldata_hatmultiplier_skillname",
+            "value": "ハットケア"
+        },
+        {
+            "key": "so_skilldata_hatmultiplier_description",
+            "value": "洗濯した帽子の獲得金額が大幅にアップします。"
+        },
+        {
+            "key": "so_skilldata_incomemultiplier_skillname",
+            "value": "ゴールデン泡"
+        },
+        {
+            "key": "so_skilldata_incomemultiplier_description",
+            "value": "洗濯完了時に得られる合計金額に倍率がかかります。"
+        },
+        {
+            "key": "so_skilldata_ironauto_skillname",
+            "value": "オートアイロン"
+        },
+        {
+            "key": "so_skilldata_ironauto_description",
+            "value": "空いているアイロンが自動で服の上を滑ってプレスします。"
+        },
+        {
+            "key": "so_skilldata_ironingspeed_skillname",
+            "value": "クイックプレス"
+        },
+        {
+            "key": "so_skilldata_ironingspeed_description",
+            "value": "5段階でアイロン時間を短縮。レベル5では一瞬で完了！"
+        },
+        {
+            "key": "so_skilldata_ironquality_skillname",
+            "value": "パリッと仕上げ"
+        },
+        {
+            "key": "so_skilldata_ironquality_description",
+            "value": "5段階でプレスした衣類の品質スコアを引き上げます。"
+        },
+        {
+            "key": "so_skilldata_ironspeed_skillname",
+            "value": "軽量アイロン"
+        },
+        {
+            "key": "so_skilldata_ironspeed_description",
+            "value": "マウス操作時のアイロンの滑りが大幅に軽くなります。"
+        },
+        {
+            "key": "so_skilldata_laundryflyspeed_skillname",
+            "value": "エアエクスプレス"
+        },
+        {
+            "key": "so_skilldata_laundryflyspeed_description",
+            "value": "回収された洗濯物がカゴや洗濯機へ飛ぶスピードが上がります。"
+        },
+        {
+            "key": "so_skilldata_laundrythrower_skillname",
+            "value": "洗濯物メーカー"
+        },
+        {
+            "key": "so_skilldata_laundrythrower_description",
+            "value": "床に無限の汚れ物を射出するマシンを最大3台まで設置します。"
+        },
+        {
+            "key": "so_skilldata_laundrythrowerdirtiness_skillname",
+            "value": "ヘドロ注入"
+        },
+        {
+            "key": "so_skilldata_laundrythrowerdirtiness_description",
+            "value": "生成される洗濯物の汚れ度を高め、洗剤報酬を増やします。"
+        },
+        {
+            "key": "so_skilldata_laundrythrowerinterval_skillname",
+            "value": "高速生産"
+        },
+        {
+            "key": "so_skilldata_laundrythrowerinterval_description",
+            "value": "製造機の射出ペースを上げ、洗濯物がより速く溜まります。"
+        },
+        {
+            "key": "so_skilldata_machinearmor_skillname",
+            "value": "強化パーツ"
+        },
+        {
+            "key": "so_skilldata_machinearmor_description",
+            "value": "レベルごとに故障率を20%軽減。レベル5で一切故障しなくなります！"
+        },
+        {
+            "key": "so_skilldata_machineclone_skillname",
+            "value": "追加洗濯機"
+        },
+        {
+            "key": "so_skilldata_machineclone_description",
+            "value": "追加の洗濯機を1台解放し、処理能力が2倍になります。"
+        },
+        {
+            "key": "so_skilldata_machinespeed_skillname",
+            "value": "ターボスピン"
+        },
+        {
+            "key": "so_skilldata_machinespeed_description",
+            "value": "洗濯時間を大幅に短縮。最大レベルでは爆速で洗い上げます！"
+        },
+        {
+            "key": "so_skilldata_magnet_skillname",
+            "value": "洗濯物マグネット"
+        },
+        {
+            "key": "so_skilldata_magnet_description",
+            "value": "近くの汚れた洗濯物をカーソルへ自動的に引き寄せます。"
+        },
+        {
+            "key": "so_skilldata_maxgroundlimit_skillname",
+            "value": "フロア拡張"
+        },
+        {
+            "key": "so_skilldata_maxgroundlimit_description",
+            "value": "床の許容量を最大1,000個まで広げ、スタッフが詰まらないようにします。"
+        },
+        {
+            "key": "so_skilldata_moneytshirtchance_skillname",
+            "value": "ショップ効率アップ"
+        },
+        {
+            "key": "so_skilldata_moneytshirtchance_description",
+            "value": "ランドリー全体の作業効率を引き上げます。"
+        },
+        {
+            "key": "so_skilldata_packagingmachinespeed_skillname",
+            "value": "高速梱包"
+        },
+        {
+            "key": "so_skilldata_packagingmachinespeed_description",
+            "value": "梱包ラインの取り込み・プレス・箱出しのすべてを高速化します。"
+        },
+        {
+            "key": "so_skilldata_pantincomemultiplier_skillname",
+            "value": "デニムケア"
+        },
+        {
+            "key": "so_skilldata_pantincomemultiplier_description",
+            "value": "洗濯したズボンの獲得金額が大幅にアップします。"
+        },
+        {
+            "key": "so_skilldata_pillowincomemultiplier_skillname",
+            "value": "ふわふわ枕ケア"
+        },
+        {
+            "key": "so_skilldata_pillowincomemultiplier_description",
+            "value": "洗濯した枕の獲得金額が大幅にアップします。"
+        },
+        {
+            "key": "so_skilldata_robotcleaning_skillname",
+            "value": "お掃除モジュール"
+        },
+        {
+            "key": "so_skilldata_robotcleaning_description",
+            "value": "洗濯物がない間、ボットが床の水たまりを自動で拭き掃除します。"
+        },
+        {
+            "key": "so_skilldata_shortincomemultiplier_1_skillname",
+            "value": "スカートケア"
+        },
+        {
+            "key": "so_skilldata_shortincomemultiplier_1_description",
+            "value": "洗濯したスカートの獲得金額が大幅にアップします。"
+        },
+        {
+            "key": "so_skilldata_shortincomemultiplier_skillname",
+            "value": "ショーツケア"
+        },
+        {
+            "key": "so_skilldata_shortincomemultiplier_description",
+            "value": "洗濯したショートパンツの獲得金額が大幅にアップします。"
+        },
+        {
+            "key": "so_skilldata_skill_critcash_skillname",
+            "value": "ダブルキャッシュ"
+        },
+        {
+            "key": "so_skilldata_skill_critcash_description",
+            "value": "洗濯物の回収時や洗濯時に2倍のお金を獲得するチャンスが生まれます。"
+        },
+        {
+            "key": "so_skilldata_skill_instantwash_skillname",
+            "value": "瞬間ウォッシュ"
+        },
+        {
+            "key": "so_skilldata_skill_instantwash_description",
+            "value": "洗濯機が待機時間ゼロで洗濯を完了させるチャンスが生まれます。"
+        },
+        {
+            "key": "so_skilldata_socksmultiplier_skillname",
+            "value": "ソックスケア"
+        },
+        {
+            "key": "so_skilldata_socksmultiplier_description",
+            "value": "洗濯した靴下の獲得金額が大幅にアップします。"
+        },
+        {
+            "key": "so_skilldata_tigerpostincomemultiplier_skillname",
+            "value": "高級毛皮ケア"
+        },
+        {
+            "key": "so_skilldata_tigerpostincomemultiplier_description",
+            "value": "レアなトラの毛皮の獲得金額が跳ね上がります。"
+        },
+        {
+            "key": "so_skilldata_tigerthrowspeed_skillname",
+            "value": "ワイルド本能"
+        },
+        {
+            "key": "so_skilldata_tigerthrowspeed_description",
+            "value": "トラがレアな毛皮を落とすペースが大幅にアップします。"
+        },
+        {
+            "key": "so_skilldata_transfermachinecapacity_skillname",
+            "value": "大容量ホッパー"
+        },
+        {
+            "key": "so_skilldata_transfermachinecapacity_description",
+            "value": "転送ホッパーの容量を増やし、混雑時の詰まりを防ぎます。"
+        },
+        {
+            "key": "so_skilldata_transfermachinespeed_skillname",
+            "value": "高速シュート"
+        },
+        {
+            "key": "so_skilldata_transfermachinespeed_description",
+            "value": "転送チューブ内の衣類移動スピードが大幅に上がります。"
+        },
+        {
+            "key": "so_skilldata_truckspeed_skillname",
+            "value": "エクスプレス便"
+        },
+        {
+            "key": "so_skilldata_truckspeed_description",
+            "value": "トラックの移動速度が最大80%上昇し、待機時間を短縮します。"
+        },
+        {
+            "key": "so_skilldata_trucpayoutquality_skillname",
+            "value": "優良配送契約"
+        },
+        {
+            "key": "so_skilldata_trucpayoutquality_description",
+            "value": "5段階で配送手数料を削減し、トラック出荷の報酬を最大化します。"
+        },
+        {
+            "key": "so_skilldata_tshirtmultiplier_skillname",
+            "value": "Tシャツケア"
+        },
+        {
+            "key": "so_skilldata_tshirtmultiplier_description",
+            "value": "洗濯したTシャツの獲得金額が大幅にアップします。"
+        },
+        {
+            "key": "so_skilldata_washingmachineupgrade_skillname",
+            "value": "メガドラム"
+        },
+        {
+            "key": "so_skilldata_washingmachineupgrade_description",
+            "value": "1回に洗える容量を5個から最大150個まで拡張します。"
+        },
+        {
+            "key": "so_skilldata_workerthrowspeed_skillname",
+            "value": "スタッフ加速"
+        },
+        {
+            "key": "so_skilldata_workerthrowspeed_description",
+            "value": "スタッフの洗濯物投げスピードが大幅にアップします。"
+        },
+        {
+            "key": "code_basketmanager",
+            "value": "{0}/{1}"
+        },
+        {
+            "key": "code_dryerroommanager",
+            "value": "乾燥保管: {0}"
+        },
+        {
+            "key": "code_floordirtmanager",
+            "value": "汚れ: {0}%"
+        },
+        {
+            "key": "code_gamemanagerui",
+            "value": "{0:00}:{1:00}:{2:00}"
+        },
+        {
+            "key": "code_gamemanagerui_2",
+            "value": "{0:00}:{1:00}"
+        },
+        {
+            "key": "code_gamemanagerui_3",
+            "value": "${0}"
+        },
+        {
+            "key": "code_gamemanagerui_4",
+            "value": "{0}"
+        },
+        {
+            "key": "code_gamemanagerui_5",
+            "value": "回収数: {0}"
+        },
+        {
+            "key": "code_gamemanagerui_6",
+            "value": "XP: {0}"
+        },
+        {
+            "key": "code_gamemanagerui_7",
+            "value": "${0}"
+        },
+        {
+            "key": "code_gamemanagerui_8",
+            "value": "すべて解放！"
+        },
+        {
+            "key": "code_gamemanagerui_9",
+            "value": "MAX"
+        },
+        {
+            "key": "code_gamemanagerui_10",
+            "value": "ロック"
+        },
+        {
+            "key": "code_gamemanagerui_11",
+            "value": "部屋未解放"
+        },
+        {
+            "key": "code_gamemanagerui_12",
+            "value": "取得済"
+        },
+        {
+            "key": "code_gamemanagerui_13",
+            "value": "新着！\n{0}"
+        },
+        {
+            "key": "code_gamemanagerui_14",
+            "value": "不足\n${0}"
+        },
+        {
+            "key": "code_goldenlaundrymanager",
+            "value": "フィーバー！ {0:F1}秒"
+        },
+        {
+            "key": "code_machinesequentialupgrade",
+            "value": "<b>洗濯機</b>\n<color=yellow>MAX！</color>"
+        },
+        {
+            "key": "code_machinesequentialupgrade_2",
+            "value": "<b>{0}</b>\n<color=yellow>特殊</color>\n<color=green>${1}</color>"
+        },
+        {
+            "key": "code_machinesequentialupgrade_3",
+            "value": "<b>{0}</b>\nLv {1}/{2}\n<color=green>${3}</color>"
+        },
+        {
+            "key": "code_machinesequentialupgrade_4",
+            "value": "<b>{0}</b>\n<color=red>資金不足！</color>\n<color=red>${1}</color>"
+        },
+        {
+            "key": "code_newlaundrybutton",
+            "value": "全アイテム\n<color=yellow>解放済！</color>"
+        },
+        {
+            "key": "code_newlaundrybutton_2",
+            "value": "解放: <b>{0}</b>\n<color=green>${1}</color>"
+        },
+        {
+            "key": "code_newlaundrybutton_3",
+            "value": "<color=green>解放済！</color>\n<b>{0}</b>"
+        },
+        {
+            "key": "code_newlaundrybutton_4",
+            "value": "不足\n<color=white>${0}</color>"
+        },
+        {
+            "key": "code_packagingmachine",
+            "value": "{0} (ロック中)"
+        },
+        {
+            "key": "code_packagingmachine_2",
+            "value": "{0}/{1} (満杯)"
+        },
+        {
+            "key": "code_randomupgrade",
+            "value": "すべてMAX！"
+        },
+        {
+            "key": "code_randomupgrade_2",
+            "value": "{0} +1"
+        },
+        {
+            "key": "code_roomunlockzone",
+            "value": "<color=#FF5252>{0}</color>\n{1}"
+        },
+        {
+            "key": "code_washingmachine",
+            "value": "<color=yellow>完了！</color>"
+        },
+        {
+            "key": "code_washingmachine_2",
+            "value": "{0:F1}秒"
+        },
+        {
+            "key": "code_washingmachine_3",
+            "value": "<color=red>故障</color>"
+        },
+        {
+            "key": "code_skilltreegraphtooltip1",
+            "value": "レベル {0}/{1}"
+        },
+        {
+            "key": "code_skilltreegraphtooltip1_2",
+            "value": "<color=#00FF66>最大レベル</color>"
+        },
+        {
+            "key": "code_skilltreegraphtooltip1_3",
+            "value": "<color=#FF3333>先に{0}を解放！</color>"
+        },
+        {
+            "key": "code_skilltreegraphtooltip1_4",
+            "value": "<color=#FF3333>ロック中</color>"
+        },
+        {
+            "key": "code_skilltreegraphtooltip1_5",
+            "value": "<color={0}>{1}</color>"
+        },
+        {
+            "key": "ui_quest_claim",
+            "value": "受取！"
+        },
+        {
+            "key": "popup_dried",
+            "value": "乾燥！"
+        },
+        {
+            "key": "popup_instant_wash",
+            "value": "瞬間完了！"
+        },
+        {
+            "key": "popup_detergent",
+            "value": "+{0} 洗剤"
+        },
+        {
+            "key": "room_unlock_first",
+            "value": "先に{0}を解放"
+        },
+        {
+            "key": "room_cond_machines",
+            "value": "洗濯機: {0}/{1}"
+        },
+        {
+            "key": "room_cond_workers",
+            "value": "スタッフ: {0}/{1}"
+        },
+        {
+            "key": "room_cond_skills",
+            "value": "スキル: {0}/{1}"
+        },
+        {
+            "key": "room_cond_washed",
+            "value": "洗濯数: {0}/{1}"
+        }
+    ]
+}

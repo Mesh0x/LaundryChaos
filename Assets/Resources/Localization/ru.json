@@ -1,0 +1,992 @@
+{
+    "entries": [
+        {
+            "key": "ui_text_tmp_10",
+            "value": "ИГРАТЬ"
+        },
+        {
+            "key": "ui_text_tmp_11",
+            "value": "Настройки"
+        },
+        {
+            "key": "ui_text_tmp_12",
+            "value": "Выход"
+        },
+        {
+            "key": "ui_text_tmp",
+            "value": "КУПИТЬ"
+        },
+        {
+            "key": "ui_text_tmp_3",
+            "value": "$50"
+        },
+        {
+            "key": "ui_text_tmp_4",
+            "value": "Новая вещь"
+        },
+        {
+            "key": "ui_text_tmp_5",
+            "value": "Случайно"
+        },
+        {
+            "key": "ui_rewardtext",
+            "value": "+999"
+        },
+        {
+            "key": "world3d_text_tmp_1",
+            "value": "0/20"
+        },
+        {
+            "key": "so_charactertypedata_aircraft_charactername",
+            "value": "Грузовой самолёт"
+        },
+        {
+            "key": "so_charactertypedata_baby_charactername",
+            "value": "Малыш"
+        },
+        {
+            "key": "so_transfermachineprofile_dryingroom_profilename",
+            "value": "Линия сушки"
+        },
+        {
+            "key": "so_charactertypedata_girl_charactername",
+            "value": "Бот-помощник"
+        },
+        {
+            "key": "so_transfermachineprofile_ironroom_profilename",
+            "value": "Гладильная"
+        },
+        {
+            "key": "so_charactertypedata_laundrythrowermachinedata_charactername",
+            "value": "Генератор белья"
+        },
+        {
+            "key": "so_charactertypedata_oldman_charactername",
+            "value": "Старик"
+        },
+        {
+            "key": "so_transfermachineprofile_washingroom_profilename",
+            "value": "Линия стирки"
+        },
+        {
+            "key": "so_laundrydata_babydiaper_laundryname",
+            "value": "Подгузник"
+        },
+        {
+            "key": "so_laundrydata_bikinibottom_laundryname",
+            "value": "Плавки"
+        },
+        {
+            "key": "so_laundrydata_bikinitop_laundryname",
+            "value": "Лиф бикини"
+        },
+        {
+            "key": "so_laundrydata_hatdata_laundryname",
+            "value": "Шляпа"
+        },
+        {
+            "key": "so_laundrydata_pant_laundryname",
+            "value": "Брюки"
+        },
+        {
+            "key": "so_laundrydata_parachute_laundryname",
+            "value": "Парашют"
+        },
+        {
+            "key": "so_laundrydata_pillowdata_laundryname",
+            "value": "Подушка"
+        },
+        {
+            "key": "so_laundrydata_pinkbriefs_laundryname",
+            "value": "Нижнее бельё"
+        },
+        {
+            "key": "so_laundrydata_shortdata_laundryname",
+            "value": "Шорты"
+        },
+        {
+            "key": "so_laundrydata_skirtgirl_laundryname",
+            "value": "Юбка"
+        },
+        {
+            "key": "so_laundrydata_socksprefab_laundryname",
+            "value": "Носки"
+        },
+        {
+            "key": "so_laundrydata_tigerskine_laundryname",
+            "value": "Шкура тигра"
+        },
+        {
+            "key": "so_laundrydata_tshirt_laundryname",
+            "value": "Футболка"
+        },
+        {
+            "key": "so_questdata_dyn_01_wash50_questtitle",
+            "value": "Соберите 50 грязных вещей"
+        },
+        {
+            "key": "so_questdata_dyn_02_cash2500_questtitle",
+            "value": "Заработайте $2,500"
+        },
+        {
+            "key": "so_questdata_dyn_03_hire2workers_questtitle",
+            "value": "Наймите 2 работников"
+        },
+        {
+            "key": "so_questdata_dyn_04_buymachine_questtitle",
+            "value": "Купите 1 машину"
+        },
+        {
+            "key": "so_questdata_dyn_05_unlockroom_questtitle",
+            "value": "Откройте новую комнату"
+        },
+        {
+            "key": "so_questdata_dyn_06_dry30laundries_questtitle",
+            "value": "Высушите 30 вещей"
+        },
+        {
+            "key": "so_questdata_dyn_07_deliver25clean_questtitle",
+            "value": "Доставьте 25 чистых вещей"
+        },
+        {
+            "key": "so_questdata_dyn_08_iron20laundries_questtitle",
+            "value": "Погладьте 20 вещей"
+        },
+        {
+            "key": "so_questdata_dyn_09_pack15boxes_questtitle",
+            "value": "Упакуйте 15 коробок"
+        },
+        {
+            "key": "so_questdata_dyn_10_send5trucks_questtitle",
+            "value": "Отправьте 5 грузовиков"
+        },
+        {
+            "key": "so_questdata_end_01_iron_questtitle",
+            "value": "Купите утюг"
+        },
+        {
+            "key": "so_questdata_end_01_ironroom_questtitle",
+            "value": "Откройте гладильную"
+        },
+        {
+            "key": "so_questdata_end_02_iron1_questtitle",
+            "value": "Погладьте 1 вещь"
+        },
+        {
+            "key": "so_questdata_end_03_autoironskill_questtitle",
+            "value": "Откройте автоглажку"
+        },
+        {
+            "key": "so_questdata_end_04_iron100_questtitle",
+            "value": "Погладьте 100 вещей"
+        },
+        {
+            "key": "so_questdata_end_04_packmachine_questtitle",
+            "value": "Купите упаковщик"
+        },
+        {
+            "key": "so_questdata_end_05_deliver10_questtitle",
+            "value": "Доставьте 10 посылок"
+        },
+        {
+            "key": "so_questdata_end_06_pack1_questtitle",
+            "value": "Упакуйте 1 коробку"
+        },
+        {
+            "key": "so_questdata_end_06_skillmax_questtitle",
+            "value": "Откройте 50 навыков"
+        },
+        {
+            "key": "so_questdata_end_07_deliver1_questtitle",
+            "value": "Отправьте 1 груз машиной"
+        },
+        {
+            "key": "so_questdata_end_09_deliver100_questtitle",
+            "value": "Доставьте 100 посылок"
+        },
+        {
+            "key": "so_questdata_end_10_deliver500_questtitle",
+            "value": "Доставьте 500 посылок"
+        },
+        {
+            "key": "so_questdata_end_11_deliver1000_questtitle",
+            "value": "Доставьте 1,000 посылок"
+        },
+        {
+            "key": "so_questdata_end_12_skillmax_questtitle",
+            "value": "Прокачайте все навыки"
+        },
+        {
+            "key": "so_questdata_inf_01_collect_questtitle",
+            "value": "Собирайте грязное бельё"
+        },
+        {
+            "key": "so_questdata_inf_01_wash_questtitle",
+            "value": "Стирайте бельё"
+        },
+        {
+            "key": "so_questdata_inf_02_earn_questtitle",
+            "value": "Зарабатывайте деньги"
+        },
+        {
+            "key": "so_questdata_inf_03_deliver_questtitle",
+            "value": "Доставляйте посылки"
+        },
+        {
+            "key": "so_questdata_intro_01_worker15_questtitle",
+            "value": "Наймите 15 работников"
+        },
+        {
+            "key": "so_questdata_intro_02_buybot_questtitle",
+            "value": "Купите бота-сборщика"
+        },
+        {
+            "key": "so_questdata_intro_03_hiregirl_questtitle",
+            "value": "Наймите 1 помощницу"
+        },
+        {
+            "key": "so_questdata_intro_03_skill7_questtitle",
+            "value": "Откройте 7 навыков"
+        },
+        {
+            "key": "so_questdata_intro_04_hirebaby_questtitle",
+            "value": "Наймите 1 малыша"
+        },
+        {
+            "key": "so_questdata_intro_05_hiretiger_questtitle",
+            "value": "Наймите 1 тигра"
+        },
+        {
+            "key": "so_questdata_intro_06_skill1_questtitle",
+            "value": "Улучшите 1 навык"
+        },
+        {
+            "key": "so_questdata_intro_08_spendcash500_questtitle",
+            "value": "Потратьте $500"
+        },
+        {
+            "key": "so_questdata_intro_09_spenddet20_questtitle",
+            "value": "Потратьте 20 порошка"
+        },
+        {
+            "key": "so_questdata_mid_01_secondmachine_questtitle",
+            "value": "Откройте 2-е место машины"
+        },
+        {
+            "key": "so_questdata_mid_02_buymachine_questtitle",
+            "value": "Купите новую машину"
+        },
+        {
+            "key": "so_questdata_mid_03_buythrower_questtitle",
+            "value": "Купите пушку белья"
+        },
+        {
+            "key": "so_questdata_mid_03_dryerroom_questtitle",
+            "value": "Откройте сушильную"
+        },
+        {
+            "key": "so_questdata_mid_04_transfermachine_questtitle",
+            "value": "Купите конвейер"
+        },
+        {
+            "key": "so_questdata_mid_04_worker40_questtitle",
+            "value": "Наймите 40 работников"
+        },
+        {
+            "key": "so_questdata_mid_05_catapult_questtitle",
+            "value": "Купите катапульту"
+        },
+        {
+            "key": "so_questdata_mid_06_fan_questtitle",
+            "value": "Купите вентилятор"
+        },
+        {
+            "key": "so_questdata_mid_07_skill25_questtitle",
+            "value": "Откройте 25 навыков"
+        },
+        {
+            "key": "so_questdata_mid_09_startcombi_questtitle",
+            "value": "Включите бойлер"
+        },
+        {
+            "key": "so_questdata_mid_10_buyaircraft_questtitle",
+            "value": "Купите самолёт"
+        },
+        {
+            "key": "so_questdata_mid_12_skill40_questtitle",
+            "value": "Откройте 40 навыков"
+        },
+        {
+            "key": "so_questdata_mid_13_spendcash5000_questtitle",
+            "value": "Потратьте $5,000"
+        },
+        {
+            "key": "so_questdata_mid_14_spenddet150_questtitle",
+            "value": "Потратьте 150 порошка"
+        },
+        {
+            "key": "so_questdata_tut_01_collect_questtitle",
+            "value": "Соберите 10 вещей"
+        },
+        {
+            "key": "so_questdata_tut_02_earncash_questtitle",
+            "value": "Заработайте $150"
+        },
+        {
+            "key": "so_questdata_tut_02_wash_questtitle",
+            "value": "Постирайте 5 вещей"
+        },
+        {
+            "key": "so_questdata_tut_03_hire_questtitle",
+            "value": "Наймите 1 работника"
+        },
+        {
+            "key": "so_questdata_tut_04_basket_questtitle",
+            "value": "Улучшите корзину"
+        },
+        {
+            "key": "so_questdata_tut_04_buymachine_questtitle",
+            "value": "Купите стиральную машину"
+        },
+        {
+            "key": "so_questdata_tut_05_cleanfloor_questtitle",
+            "value": "Вытрите 3 лужи"
+        },
+        {
+            "key": "so_questdata_tut_05_unlockfirstroom_questtitle",
+            "value": "Откройте новую комнату"
+        },
+        {
+            "key": "so_questdata_tut_06_repair_questtitle",
+            "value": "Почините 1 машину"
+        },
+        {
+            "key": "so_questdata_tut_07_tree_questtitle",
+            "value": "Откройте древо навыков"
+        },
+        {
+            "key": "so_questdata_tut_08_skilldirect_questtitle",
+            "value": "Откройте прямой заброс"
+        },
+        {
+            "key": "so_questdata_tut_09_skillauto_questtitle",
+            "value": "Откройте автостирку"
+        },
+        {
+            "key": "so_skilldata_aircraft_skillname",
+            "value": "Груз с парашютом"
+        },
+        {
+            "key": "so_skilldata_aircraft_description",
+            "value": "Повышает шанс сброса огромного ящика с кучей грязного белья."
+        },
+        {
+            "key": "so_skilldata_aircraftoilschance_skillname",
+            "value": "Утечка масла"
+        },
+        {
+            "key": "so_skilldata_aircraftoilschance_description",
+            "value": "Двигатели капают маслом, сильно пачкая вещи ради щедрых наград порошка."
+        },
+        {
+            "key": "so_skilldata_aircraftthrowspeed_skillname",
+            "value": "Турбо-двигатели"
+        },
+        {
+            "key": "so_skilldata_aircraftthrowspeed_description",
+            "value": "Ускоряет полёты самолёта, чтобы бельё сыпалось гораздо быстрее."
+        },
+        {
+            "key": "so_skilldata_autogarage_skillname",
+            "value": "Автоворота гаража"
+        },
+        {
+            "key": "so_skilldata_autogarage_description",
+            "value": "Автоматически открывает ворота при подъезде грузовика."
+        },
+        {
+            "key": "so_skilldata_autowash_skillname",
+            "value": "Автостарт стирки"
+        },
+        {
+            "key": "so_skilldata_autowash_description",
+            "value": "Запускает стирку автоматически, как только машина заполнится."
+        },
+        {
+            "key": "so_skilldata_babythrowerspeed_skillname",
+            "value": "Гиперактивный малыш"
+        },
+        {
+            "key": "so_skilldata_babythrowerspeed_description",
+            "value": "Заставляет малышей швырять грязную одежду и подгузники в бешеном темпе."
+        },
+        {
+            "key": "so_skilldata_briefincomemultiplier_skillname",
+            "value": "Шёлковый уход"
+        },
+        {
+            "key": "so_skilldata_briefincomemultiplier_description",
+            "value": "Значительно увеличивает доход от стирки нижнего белья."
+        },
+        {
+            "key": "so_skilldata_catapultspeed_skillname",
+            "value": "Разгон катапульты"
+        },
+        {
+            "key": "so_skilldata_catapultspeed_description",
+            "value": "Сокращает задержку и гораздо быстрее перебрасывает бельё."
+        },
+        {
+            "key": "so_skilldata_crowpoopcount_skillname",
+            "value": "Стая ворон"
+        },
+        {
+            "key": "so_skilldata_crowpoopcount_description",
+            "value": "Привлекает ворон над прачечной. Каждый уровень добавляет ещё одну!"
+        },
+        {
+            "key": "so_skilldata_crowpooppotency_skillname",
+            "value": "Мощный шлепок"
+        },
+        {
+            "key": "so_skilldata_crowpooppotency_description",
+            "value": "Вороны пачкают одежду гораздо сильнее, принося больше порошка."
+        },
+        {
+            "key": "so_skilldata_crowspeed_skillname",
+            "value": "Быстрый обмен"
+        },
+        {
+            "key": "so_skilldata_crowspeed_description",
+            "value": "Вороны гадят на пол прачечной гораздо чаще."
+        },
+        {
+            "key": "so_skilldata_directtomachine_skillname",
+            "value": "Прямая подача"
+        },
+        {
+            "key": "so_skilldata_directtomachine_description",
+            "value": "Собранные вещи летят прямо в свободные машины, минуя корзину."
+        },
+        {
+            "key": "so_skilldata_fanfly_skillname",
+            "value": "Ветряная доставка"
+        },
+        {
+            "key": "so_skilldata_fanfly_description",
+            "value": "Высохшая одежда автоматически сдувается прямо в зону сбора."
+        },
+        {
+            "key": "so_skilldata_fanskill_skillname",
+            "value": "Турбо-вентиляторы"
+        },
+        {
+            "key": "so_skilldata_fanskill_description",
+            "value": "Ускоряет вентиляторы, позволяя сушить бельё в рекордные сроки."
+        },
+        {
+            "key": "so_skilldata_girlthrowspeed_skillname",
+            "value": "Быстрый бросок"
+        },
+        {
+            "key": "so_skilldata_girlthrowspeed_description",
+            "value": "Помощница раскидывает одежду по полу гораздо быстрее."
+        },
+        {
+            "key": "so_skilldata_grounddecay_skillname",
+            "value": "Защита свежести"
+        },
+        {
+            "key": "so_skilldata_grounddecay_description",
+            "value": "Одежда лежит на полу гораздо дольше и не пропадает."
+        },
+        {
+            "key": "so_skilldata_gumfrequency_skillname",
+            "value": "Скоростной жеватель"
+        },
+        {
+            "key": "so_skilldata_gumfrequency_description",
+            "value": "Ребята жуют и выплёвывают липкую жвачку гораздо быстрее."
+        },
+        {
+            "key": "so_skilldata_gumpotency_skillname",
+            "value": "Мега-жвачка"
+        },
+        {
+            "key": "so_skilldata_gumpotency_description",
+            "value": "Большая жвачка сильнее пачкает одежду при попадании."
+        },
+        {
+            "key": "so_skilldata_gumthrower_skillname",
+            "value": "Уличная банда"
+        },
+        {
+            "key": "so_skilldata_gumthrower_description",
+            "value": "Приводит ребят плевать жвачкой на пол. Больше детей с каждым уровнем!"
+        },
+        {
+            "key": "so_skilldata_hatmultiplier_skillname",
+            "value": "Реставрация шляп"
+        },
+        {
+            "key": "so_skilldata_hatmultiplier_description",
+            "value": "Значительно увеличивает доход от стирки шляп."
+        },
+        {
+            "key": "so_skilldata_incomemultiplier_skillname",
+            "value": "Золотая пена"
+        },
+        {
+            "key": "so_skilldata_incomemultiplier_description",
+            "value": "Умножает денежный доход от каждого завершённого цикла стирки."
+        },
+        {
+            "key": "so_skilldata_ironauto_skillname",
+            "value": "Автоглажка"
+        },
+        {
+            "key": "so_skilldata_ironauto_description",
+            "value": "Свободные утюги сами находят и гладят чистое бельё."
+        },
+        {
+            "key": "so_skilldata_ironingspeed_skillname",
+            "value": "Быстрая глажка"
+        },
+        {
+            "key": "so_skilldata_ironingspeed_description",
+            "value": "Сокращает время глажки на 5 уровнях. На 5-м уровне — мгновенно!"
+        },
+        {
+            "key": "so_skilldata_ironquality_skillname",
+            "value": "Идеальная стрелка"
+        },
+        {
+            "key": "so_skilldata_ironquality_description",
+            "value": "Повышает оценку качества одежды на 5 уровнях."
+        },
+        {
+            "key": "so_skilldata_ironspeed_skillname",
+            "value": "Лёгкий утюг"
+        },
+        {
+            "key": "so_skilldata_ironspeed_description",
+            "value": "Утюг скользит гораздо быстрее при перетаскивании мышью."
+        },
+        {
+            "key": "so_skilldata_laundryflyspeed_skillname",
+            "value": "Быстрый полёт"
+        },
+        {
+            "key": "so_skilldata_laundryflyspeed_description",
+            "value": "Собранное бельё летит в корзину или машину гораздо быстрее."
+        },
+        {
+            "key": "so_skilldata_laundrythrower_skillname",
+            "value": "Генератор белья"
+        },
+        {
+            "key": "so_skilldata_laundrythrower_description",
+            "value": "Строит до 3 машин, бесконечно выстреливающих грязное бельё на пол."
+        },
+        {
+            "key": "so_skilldata_laundrythrowerdirtiness_skillname",
+            "value": "Грязевой инжектор"
+        },
+        {
+            "key": "so_skilldata_laundrythrowerdirtiness_description",
+            "value": "Делает создаваемое бельё грязнее ради крупных наград порошка."
+        },
+        {
+            "key": "so_skilldata_laundrythrowerinterval_skillname",
+            "value": "Быстрый выпуск"
+        },
+        {
+            "key": "so_skilldata_laundrythrowerinterval_description",
+            "value": "Увеличивает темп выброса, чтобы бельё копилось быстрее."
+        },
+        {
+            "key": "so_skilldata_machinearmor_skillname",
+            "value": "Усиленные детали"
+        },
+        {
+            "key": "so_skilldata_machinearmor_description",
+            "value": "Снижает шанс поломки на 20% за уровень. На 5-м уровне машины НЕ ломаются!"
+        },
+        {
+            "key": "so_skilldata_machineclone_skillname",
+            "value": "Вторая машина"
+        },
+        {
+            "key": "so_skilldata_machineclone_description",
+            "value": "Открывает дополнительную стиральную машину, удваивая мощность."
+        },
+        {
+            "key": "so_skilldata_machinespeed_skillname",
+            "value": "Турбо-отжим"
+        },
+        {
+            "key": "so_skilldata_machinespeed_description",
+            "value": "Резко сокращает время стирки. На макс. уровне работает как турбина!"
+        },
+        {
+            "key": "so_skilldata_magnet_skillname",
+            "value": "Магнит для белья"
+        },
+        {
+            "key": "so_skilldata_magnet_description",
+            "value": "Автоматически притягивает ближайшее грязное бельё к курсору."
+        },
+        {
+            "key": "so_skilldata_maxgroundlimit_skillname",
+            "value": "Больше места"
+        },
+        {
+            "key": "so_skilldata_maxgroundlimit_description",
+            "value": "Расширяет вместимость пола до 1,000 вещей, чтобы работа не вставала."
+        },
+        {
+            "key": "so_skilldata_moneytshirtchance_skillname",
+            "value": "Эффективность прачечной"
+        },
+        {
+            "key": "so_skilldata_moneytshirtchance_description",
+            "value": "Повышает общую эффективность прачечной."
+        },
+        {
+            "key": "so_skilldata_packagingmachinespeed_skillname",
+            "value": "Быстрая упаковка"
+        },
+        {
+            "key": "so_skilldata_packagingmachinespeed_description",
+            "value": "Ускоряет приём, прессование и выдачу коробок на линии упаковки."
+        },
+        {
+            "key": "so_skilldata_pantincomemultiplier_skillname",
+            "value": "Уход за джинсами"
+        },
+        {
+            "key": "so_skilldata_pantincomemultiplier_description",
+            "value": "Значительно увеличивает доход от стирки брюк."
+        },
+        {
+            "key": "so_skilldata_pillowincomemultiplier_skillname",
+            "value": "Пышные подушки"
+        },
+        {
+            "key": "so_skilldata_pillowincomemultiplier_description",
+            "value": "Значительно увеличивает доход от стирки подушек."
+        },
+        {
+            "key": "so_skilldata_robotcleaning_skillname",
+            "value": "Модуль уборки"
+        },
+        {
+            "key": "so_skilldata_robotcleaning_description",
+            "value": "Боты вытирают лужи на полу, когда вокруг нет белья."
+        },
+        {
+            "key": "so_skilldata_shortincomemultiplier_1_skillname",
+            "value": "Уход за юбками"
+        },
+        {
+            "key": "so_skilldata_shortincomemultiplier_1_description",
+            "value": "Значительно увеличивает доход от стирки юбок."
+        },
+        {
+            "key": "so_skilldata_shortincomemultiplier_skillname",
+            "value": "Уход за шортами"
+        },
+        {
+            "key": "so_skilldata_shortincomemultiplier_description",
+            "value": "Значительно увеличивает доход от стирки шорт."
+        },
+        {
+            "key": "so_skilldata_skill_critcash_skillname",
+            "value": "Двойной куш"
+        },
+        {
+            "key": "so_skilldata_skill_critcash_description",
+            "value": "Даёт шанс получить двойные деньги при сборе или стирке белья."
+        },
+        {
+            "key": "so_skilldata_skill_instantwash_skillname",
+            "value": "Мгновенная стирка"
+        },
+        {
+            "key": "so_skilldata_skill_instantwash_description",
+            "value": "Даёт стиральным машинам шанс завершить стирку мгновенно."
+        },
+        {
+            "key": "so_skilldata_socksmultiplier_skillname",
+            "value": "Уход за носками"
+        },
+        {
+            "key": "so_skilldata_socksmultiplier_description",
+            "value": "Значительно увеличивает доход от стирки носков."
+        },
+        {
+            "key": "so_skilldata_tigerpostincomemultiplier_skillname",
+            "value": "Уход за мехом"
+        },
+        {
+            "key": "so_skilldata_tigerpostincomemultiplier_description",
+            "value": "Взвинчивает доход от редких тигровых шкур."
+        },
+        {
+            "key": "so_skilldata_tigerthrowspeed_skillname",
+            "value": "Дикий инстинкт"
+        },
+        {
+            "key": "so_skilldata_tigerthrowspeed_description",
+            "value": "Заставляет тигров сбрасывать редкие шкуры гораздо чаще."
+        },
+        {
+            "key": "so_skilldata_transfermachinecapacity_skillname",
+            "value": "Большой бункер"
+        },
+        {
+            "key": "so_skilldata_transfermachinecapacity_description",
+            "value": "Расширяет бункер передачи, предотвращая заторы в пик нагрузки."
+        },
+        {
+            "key": "so_skilldata_transfermachinespeed_skillname",
+            "value": "Скоростной жёлоб"
+        },
+        {
+            "key": "so_skilldata_transfermachinespeed_description",
+            "value": "Гораздо быстрее переправляет бельё по трубам."
+        },
+        {
+            "key": "so_skilldata_truckspeed_skillname",
+            "value": "Быстрый грузовик"
+        },
+        {
+            "key": "so_skilldata_truckspeed_description",
+            "value": "Ускоряет грузовик до 80% и сокращает время погрузки."
+        },
+        {
+            "key": "so_skilldata_trucpayoutquality_skillname",
+            "value": "Выгодные контракты"
+        },
+        {
+            "key": "so_skilldata_trucpayoutquality_description",
+            "value": "Снижает комиссию за доставку на 5 уровнях, повышая прибыль."
+        },
+        {
+            "key": "so_skilldata_tshirtmultiplier_skillname",
+            "value": "Уход за футболками"
+        },
+        {
+            "key": "so_skilldata_tshirtmultiplier_description",
+            "value": "Значительно увеличивает доход от стирки футболок."
+        },
+        {
+            "key": "so_skilldata_washingmachineupgrade_skillname",
+            "value": "Мега-барабан"
+        },
+        {
+            "key": "so_skilldata_washingmachineupgrade_description",
+            "value": "Увеличивает вместимость машины с 5 до 150 вещей за загрузку."
+        },
+        {
+            "key": "so_skilldata_workerthrowspeed_skillname",
+            "value": "Бодрый темп"
+        },
+        {
+            "key": "so_skilldata_workerthrowspeed_description",
+            "value": "Значительно повышает скорость бросков работников."
+        },
+        {
+            "key": "code_basketmanager",
+            "value": "{0}/{1}"
+        },
+        {
+            "key": "code_dryerroommanager",
+            "value": "Сушилка: {0}"
+        },
+        {
+            "key": "code_floordirtmanager",
+            "value": "ГРЯЗЬ: {0}%"
+        },
+        {
+            "key": "code_gamemanagerui",
+            "value": "{0:00}:{1:00}:{2:00}"
+        },
+        {
+            "key": "code_gamemanagerui_2",
+            "value": "{0:00}:{1:00}"
+        },
+        {
+            "key": "code_gamemanagerui_3",
+            "value": "${0}"
+        },
+        {
+            "key": "code_gamemanagerui_4",
+            "value": "{0}"
+        },
+        {
+            "key": "code_gamemanagerui_5",
+            "value": "Собрано: {0}"
+        },
+        {
+            "key": "code_gamemanagerui_6",
+            "value": "ОПЫТ: {0}"
+        },
+        {
+            "key": "code_gamemanagerui_7",
+            "value": "${0}"
+        },
+        {
+            "key": "code_gamemanagerui_8",
+            "value": "Всё открыто!"
+        },
+        {
+            "key": "code_gamemanagerui_9",
+            "value": "МАКС"
+        },
+        {
+            "key": "code_gamemanagerui_10",
+            "value": "ЗАКРЫТО"
+        },
+        {
+            "key": "code_gamemanagerui_11",
+            "value": "ЗАКРЫТО"
+        },
+        {
+            "key": "code_gamemanagerui_12",
+            "value": "КУПЛЕНО"
+        },
+        {
+            "key": "code_gamemanagerui_13",
+            "value": "Новое!\n{0}"
+        },
+        {
+            "key": "code_gamemanagerui_14",
+            "value": "Нужно\n${0}"
+        },
+        {
+            "key": "code_goldenlaundrymanager",
+            "value": "БЕЗУМИЕ! {0:F1}с"
+        },
+        {
+            "key": "code_machinesequentialupgrade",
+            "value": "<b>Машина</b>\n<color=yellow>МАКС!</color>"
+        },
+        {
+            "key": "code_machinesequentialupgrade_2",
+            "value": "<b>{0}</b>\n<color=yellow>Особое</color>\n<color=green>${1}</color>"
+        },
+        {
+            "key": "code_machinesequentialupgrade_3",
+            "value": "<b>{0}</b>\nУр {1}/{2}\n<color=green>${3}</color>"
+        },
+        {
+            "key": "code_machinesequentialupgrade_4",
+            "value": "<b>{0}</b>\n<color=red>МАЛО!</color>\n<color=red>${1}</color>"
+        },
+        {
+            "key": "code_newlaundrybutton",
+            "value": "Всё бельё\n<color=yellow>ОТКРЫТО!</color>"
+        },
+        {
+            "key": "code_newlaundrybutton_2",
+            "value": "Открыть: <b>{0}</b>\n<color=green>${1}</color>"
+        },
+        {
+            "key": "code_newlaundrybutton_3",
+            "value": "<color=green>Открыто!</color>\n<b>{0}</b>"
+        },
+        {
+            "key": "code_newlaundrybutton_4",
+            "value": "Нужно\n<color=white>${0}</color>"
+        },
+        {
+            "key": "code_packagingmachine",
+            "value": "{0} (ЗАКРЫТО)"
+        },
+        {
+            "key": "code_packagingmachine_2",
+            "value": "{0}/{1} (ПОЛНО)"
+        },
+        {
+            "key": "code_randomupgrade",
+            "value": "ВСЁ МАКС!"
+        },
+        {
+            "key": "code_randomupgrade_2",
+            "value": "{0} +1"
+        },
+        {
+            "key": "code_roomunlockzone",
+            "value": "<color=#FF5252>{0}</color>\n{1}"
+        },
+        {
+            "key": "code_washingmachine",
+            "value": "<color=yellow>ГОТОВО!</color>"
+        },
+        {
+            "key": "code_washingmachine_2",
+            "value": "{0:F1}с"
+        },
+        {
+            "key": "code_washingmachine_3",
+            "value": "<color=red>СЛОМАНО</color>"
+        },
+        {
+            "key": "code_skilltreegraphtooltip1",
+            "value": "Уровень {0}/{1}"
+        },
+        {
+            "key": "code_skilltreegraphtooltip1_2",
+            "value": "<color=#00FF66>МАКС. УРОВЕНЬ</color>"
+        },
+        {
+            "key": "code_skilltreegraphtooltip1_3",
+            "value": "<color=#FF3333>Сначала откройте {0}!</color>"
+        },
+        {
+            "key": "code_skilltreegraphtooltip1_4",
+            "value": "<color=#FF3333>ЗАКРЫТО</color>"
+        },
+        {
+            "key": "code_skilltreegraphtooltip1_5",
+            "value": "<color={0}>{1}</color>"
+        },
+        {
+            "key": "ui_quest_claim",
+            "value": "ЗАБРАТЬ!"
+        },
+        {
+            "key": "popup_dried",
+            "value": "СУХО!"
+        },
+        {
+            "key": "popup_instant_wash",
+            "value": "МГНОВЕННО!"
+        },
+        {
+            "key": "popup_detergent",
+            "value": "+{0} Порошок"
+        },
+        {
+            "key": "room_unlock_first",
+            "value": "Сначала откройте {0}"
+        },
+        {
+            "key": "room_cond_machines",
+            "value": "Машины: {0}/{1}"
+        },
+        {
+            "key": "room_cond_workers",
+            "value": "Работники: {0}/{1}"
+        },
+        {
+            "key": "room_cond_skills",
+            "value": "Навыки: {0}/{1}"
+        },
+        {
+            "key": "room_cond_washed",
+            "value": "Выстирано: {0}/{1}"
+        }
+    ]
+}

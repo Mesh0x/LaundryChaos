@@ -33,6 +33,11 @@ public class LaundryBomb : MonoBehaviour
     [Header("Hedefe Uçuş Hızı")]
     [SerializeField] private float flyToTargetSpeed = 10f;
 
+    [Header("Ekonomi Dengesi")]
+    [Tooltip("Yerden toplandığında temel değerin yüzde kaçı kadar anlık para versin")]
+    [Range(0.05f, 1f)]
+    [SerializeField] private float groundCollectCashRatio = 0.15f;
+
     [Header("Debug")]
     [Tooltip("Açıksa bant seçerken Console'a her bandın durumunu yazar")]
     [SerializeField] private bool debugBeltSelection = false;
@@ -71,13 +76,12 @@ public class LaundryBomb : MonoBehaviour
 
     private Coroutine _decayCoroutine;
     private Coroutine _flightCoroutine;
-    [SerializeField] private float BASE_GROUND_WAIT_DURATION = 5.0f;
-    private const float FADE_OUT_DURATION = 0.8f;
+    [SerializeField] private float BASE_GROUND_WAIT_DURATION = 8.5f;
+    private const float FADE_OUT_DURATION = 1.2f;
 
     private float _currentDirtiness = 2f; 
     private float _groundDropTime = 0f;
 
-    // Ortak cache'ler
     private static GameManagerUI _cachedUI;
     private static float _nextUISearchTime;
     private static float _cachedFlyBonus;
@@ -216,6 +220,14 @@ public class LaundryBomb : MonoBehaviour
         UpdateSpriteByState();
     }
 
+    private void RestoreFullOpacity()
+    {
+        if (_spriteRenderer == null) return;
+        Color c = _spriteRenderer.color;
+        c.a = 1f;
+        _spriteRenderer.color = c;
+    }
+
     public void SetState(LaundryState state)
     {
         currentState = state;
@@ -223,6 +235,7 @@ public class LaundryBomb : MonoBehaviour
         {
             _currentDirtiness = 0f;
         }
+        RestoreFullOpacity();
         UpdateSpriteByState();
     }
 
@@ -245,18 +258,19 @@ public class LaundryBomb : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// IronTool tarafından çağrılarak ütü kalite puanını atar ve kendine en yakın müsait banta otomatik uçurur.
-    /// </summary>
     public void ApplyIronQuality(int quality)
     {
+        bool firstIroning = ironQualityScore <= 0;
         ironQualityScore = quality;
+
+        if (firstIroning && quality > 0 && QuestManager.Instance != null)
+        {
+            QuestManager.Instance.NotifyProgress(QuestObjectiveType.IronLaundries, 1);
+        }
+
         TryAutoFlyToAvailableBelt();
     }
 
-    /// <summary>
-    /// Tek bant seçim noktası. Önce IronedDeliveryZone, yoksa statik en yakın bant.
-    /// </summary>
     private ConveyorBeltMachine FindClosestBelt()
     {
         ConveyorBeltMachine belt = IronedDeliveryZone.Instance != null
@@ -278,7 +292,8 @@ public class LaundryBomb : MonoBehaviour
 
         return belt;
     }
-private void Update()
+
+    private void Update()
     {
         if (_isFlyingToDryerTarget || _isFlyingToBelt) return;
 
@@ -350,7 +365,7 @@ private void Update()
                 if ((transform.position - destinationPos).sqrMagnitude < 0.0625f)
                 {
                     int itemValue = _myInventoryData != null ? _myInventoryData.cashValue : 5;
-                    bool added = false; // BAŞLANGIÇ DURUMU (BUG FIX)
+                    bool added = false;
 
                     if (_isHeadingToMachine)
                     {
@@ -364,7 +379,6 @@ private void Update()
                         if (BasketManager.Instance != null) added = BasketManager.Instance.TryAddLaundryToBasket(itemValue, _currentDirtiness, _myInventoryData, gameObject);
                     }
 
-                    // BUG FIX: Makine de sepet de aynı salise dolduysa ve reddedildiyse Arafta kalma, parayı bas ve yok ol!
                     if (!added)
                     {
                         if (GameManager.Instance != null) GameManager.Instance.AddCashOnly(itemValue);
@@ -426,15 +440,12 @@ private void Update()
             }
             else
             {
-                // BUG FIX: Kargo alanı da kilitliyse Arafta kalma, parayı bas ve yok ol!
                 if (GameManager.Instance != null) GameManager.Instance.AddCashOnly(_myInventoryData != null ? _myInventoryData.cashValue : 10);
                 if (LaundryPool.Instance != null) LaundryPool.Instance.Despawn(gameObject); else Destroy(gameObject);
             }
         }
     }
-    /// <summary>
-    /// Ütülenmiş kıyafeti kendine en yakın, açık ve kapasitesi müsait konveyör bandına uçurur.
-    /// </summary>
+
     public bool TryAutoFlyToAvailableBelt()
     {
         if (_isFlyingToBelt || _isFlyingToDryerTarget || _isCollected || _isBasketDump) return false;
@@ -457,14 +468,13 @@ private void Update()
         enabled = true;
 
         if (_decayCoroutine != null) { StopCoroutine(_decayCoroutine); _decayCoroutine = null; }
+        RestoreFullOpacity();
         if (_myCollider != null) _myCollider.enabled = false;
 
         _isFlyingToBelt = true;
         if (_flightCoroutine != null) StopCoroutine(_flightCoroutine);
         _flightCoroutine = StartCoroutine(FlyToBeltRoutine(belt));
     }
-
-   
 
     public void ApplyDrying(float dryAmount)
     {
@@ -477,6 +487,12 @@ private void Update()
         {
             _currentWetness = 0f;
             SetState(LaundryState.Clean);
+
+            if (QuestManager.Instance != null)
+            {
+                QuestManager.Instance.NotifyProgress(QuestObjectiveType.DryLaundries, 1);
+            }
+
             OnAnyLaundryDried?.Invoke();
 
             if (floatingPopupPrefab != null && gameObject.activeInHierarchy)
@@ -599,24 +615,42 @@ private void Update()
         _rotationSpeed = Random.Range(720f, 1080f) * (Random.value > 0.5f ? 1f : -1f);
     }
 
-   
-
     private IEnumerator GroundDecayRoutine()
     {
         float extraWait = SkillTreeManager.Instance != null ? SkillTreeManager.Instance.GetTotalEffectValue(SkillData.SkillEffectType.GroundDecayDuration) : 0f;
         yield return GetGroundWait(BASE_GROUND_WAIT_DURATION + extraWait);
-        
-        if (_myCollider != null) _myCollider.enabled = false;
 
         float elapsed = 0f;
         Color startCol = _spriteRenderer != null ? _spriteRenderer.color : Color.white;
 
         while (elapsed < FADE_OUT_DURATION)
         {
+            if (_isCollected || _isFlyingToDryerTarget || _isFlyingToBelt)
+            {
+                RestoreFullOpacity();
+                _decayCoroutine = null;
+                yield break;
+            }
+
             elapsed += Time.deltaTime;
-            if (_spriteRenderer != null) _spriteRenderer.color = new Color(startCol.r, startCol.g, startCol.b, Mathf.Lerp(1f, 0f, elapsed / FADE_OUT_DURATION));
+            float t = Mathf.Clamp01(elapsed / FADE_OUT_DURATION);
+            float alpha = Mathf.Lerp(1f, 0f, t);
+
+            // Opaklık çok azalana kadar (son %12'ye kadar) mouse ile toplanabilsin
+            if (alpha <= 0.12f && _myCollider != null && _myCollider.enabled)
+            {
+                _myCollider.enabled = false;
+            }
+
+            if (_spriteRenderer != null)
+            {
+                _spriteRenderer.color = new Color(startCol.r, startCol.g, startCol.b, alpha);
+            }
             yield return null;
         }
+
+        if (_myCollider != null) _myCollider.enabled = false;
+        _decayCoroutine = null;
 
         if (GameManager.Instance != null) GameManager.Instance.DecreaseGroundLaundry();
         if (LaundryPool.Instance != null) LaundryPool.Instance.Despawn(gameObject); else Destroy(gameObject);
@@ -673,6 +707,8 @@ private void Update()
         }
 
         if (_decayCoroutine != null) { StopCoroutine(_decayCoroutine); _decayCoroutine = null; }
+        RestoreFullOpacity();
+
         if (SoundManager.Instance != null) SoundManager.Instance.PlayCollectSound();
         
         _isCollected = true;
@@ -681,7 +717,8 @@ private void Update()
         _jumpStartPos = transform.position; 
         _rotationSpeed = Random.Range(500f, 900f) * (Random.value > 0.5f ? 1f : -1f);
 
-        int earnedCash = _myInventoryData != null ? _myInventoryData.cashValue : 5;
+        int rawCash = _myInventoryData != null ? _myInventoryData.cashValue : 5;
+        int earnedCash = Mathf.Max(1, Mathf.RoundToInt(rawCash * groundCollectCashRatio));
 
         if (GameManager.Instance != null)
         {
@@ -713,6 +750,7 @@ private void Update()
         enabled = true;
 
         if (_decayCoroutine != null) { StopCoroutine(_decayCoroutine); _decayCoroutine = null; }
+        RestoreFullOpacity();
         if (_myCollider != null) _myCollider.enabled = false;
 
         _isFlyingToDryerTarget = true;

@@ -1,0 +1,992 @@
+{
+    "entries": [
+        {
+            "key": "ui_text_tmp_10",
+            "value": "OYNA"
+        },
+        {
+            "key": "ui_text_tmp_11",
+            "value": "Ayarlar"
+        },
+        {
+            "key": "ui_text_tmp_12",
+            "value": "Çıkış"
+        },
+        {
+            "key": "ui_text_tmp",
+            "value": "SATIN AL"
+        },
+        {
+            "key": "ui_text_tmp_3",
+            "value": "$50"
+        },
+        {
+            "key": "ui_text_tmp_4",
+            "value": "Yeni Çamaşır"
+        },
+        {
+            "key": "ui_text_tmp_5",
+            "value": "Rastgele"
+        },
+        {
+            "key": "ui_rewardtext",
+            "value": "+999"
+        },
+        {
+            "key": "world3d_text_tmp_1",
+            "value": "0/20"
+        },
+        {
+            "key": "so_charactertypedata_aircraft_charactername",
+            "value": "Kargo Uçağı"
+        },
+        {
+            "key": "so_charactertypedata_baby_charactername",
+            "value": "Bebek"
+        },
+        {
+            "key": "so_transfermachineprofile_dryingroom_profilename",
+            "value": "Kurutma Hattı"
+        },
+        {
+            "key": "so_charactertypedata_girl_charactername",
+            "value": "Yardımcı Bot"
+        },
+        {
+            "key": "so_transfermachineprofile_ironroom_profilename",
+            "value": "Ütü Odası"
+        },
+        {
+            "key": "so_charactertypedata_laundrythrowermachinedata_charactername",
+            "value": "Çamaşır Üreteci"
+        },
+        {
+            "key": "so_charactertypedata_oldman_charactername",
+            "value": "Yaşlı Amca"
+        },
+        {
+            "key": "so_transfermachineprofile_washingroom_profilename",
+            "value": "Yıkama Hattı"
+        },
+        {
+            "key": "so_laundrydata_babydiaper_laundryname",
+            "value": "Bebek Bezi"
+        },
+        {
+            "key": "so_laundrydata_bikinibottom_laundryname",
+            "value": "Bikini Altı"
+        },
+        {
+            "key": "so_laundrydata_bikinitop_laundryname",
+            "value": "Bikini Üstü"
+        },
+        {
+            "key": "so_laundrydata_hatdata_laundryname",
+            "value": "Şapka"
+        },
+        {
+            "key": "so_laundrydata_pant_laundryname",
+            "value": "Pantolon"
+        },
+        {
+            "key": "so_laundrydata_parachute_laundryname",
+            "value": "Paraşüt"
+        },
+        {
+            "key": "so_laundrydata_pillowdata_laundryname",
+            "value": "Yastık"
+        },
+        {
+            "key": "so_laundrydata_pinkbriefs_laundryname",
+            "value": "İç Çamaşırı"
+        },
+        {
+            "key": "so_laundrydata_shortdata_laundryname",
+            "value": "Şort"
+        },
+        {
+            "key": "so_laundrydata_skirtgirl_laundryname",
+            "value": "Etek"
+        },
+        {
+            "key": "so_laundrydata_socksprefab_laundryname",
+            "value": "Çorap"
+        },
+        {
+            "key": "so_laundrydata_tigerskine_laundryname",
+            "value": "Kaplan Postu"
+        },
+        {
+            "key": "so_laundrydata_tshirt_laundryname",
+            "value": "Tişört"
+        },
+        {
+            "key": "so_questdata_dyn_01_wash50_questtitle",
+            "value": "50 Kirli Çamaşır Topla"
+        },
+        {
+            "key": "so_questdata_dyn_02_cash2500_questtitle",
+            "value": "$2,500 Kazan"
+        },
+        {
+            "key": "so_questdata_dyn_03_hire2workers_questtitle",
+            "value": "2 Çalışan Al"
+        },
+        {
+            "key": "so_questdata_dyn_04_buymachine_questtitle",
+            "value": "1 Makine Al"
+        },
+        {
+            "key": "so_questdata_dyn_05_unlockroom_questtitle",
+            "value": "Yeni Oda Aç"
+        },
+        {
+            "key": "so_questdata_dyn_06_dry30laundries_questtitle",
+            "value": "30 Çamaşır Kurut"
+        },
+        {
+            "key": "so_questdata_dyn_07_deliver25clean_questtitle",
+            "value": "25 Temiz Çamaşır Teslim Et"
+        },
+        {
+            "key": "so_questdata_dyn_08_iron20laundries_questtitle",
+            "value": "20 Çamaşır Ütüle"
+        },
+        {
+            "key": "so_questdata_dyn_09_pack15boxes_questtitle",
+            "value": "15 Kutu Paketle"
+        },
+        {
+            "key": "so_questdata_dyn_10_send5trucks_questtitle",
+            "value": "5 Kargo Aracı Gönder"
+        },
+        {
+            "key": "so_questdata_end_01_iron_questtitle",
+            "value": "Ütü Satın Al"
+        },
+        {
+            "key": "so_questdata_end_01_ironroom_questtitle",
+            "value": "Ütü Odasını Aç"
+        },
+        {
+            "key": "so_questdata_end_02_iron1_questtitle",
+            "value": "1 Çamaşır Ütüle"
+        },
+        {
+            "key": "so_questdata_end_03_autoironskill_questtitle",
+            "value": "Otomatik Ütüyü Aç"
+        },
+        {
+            "key": "so_questdata_end_04_iron100_questtitle",
+            "value": "100 Çamaşır Ütüle"
+        },
+        {
+            "key": "so_questdata_end_04_packmachine_questtitle",
+            "value": "Paketleme Makinesi Al"
+        },
+        {
+            "key": "so_questdata_end_05_deliver10_questtitle",
+            "value": "10 Paket Teslim Et"
+        },
+        {
+            "key": "so_questdata_end_06_pack1_questtitle",
+            "value": "1 Kutu Paketle"
+        },
+        {
+            "key": "so_questdata_end_06_skillmax_questtitle",
+            "value": "50 Yetenek Aç"
+        },
+        {
+            "key": "so_questdata_end_07_deliver1_questtitle",
+            "value": "Kamyonla 1 Paket Gönder"
+        },
+        {
+            "key": "so_questdata_end_09_deliver100_questtitle",
+            "value": "100 Paket Teslim Et"
+        },
+        {
+            "key": "so_questdata_end_10_deliver500_questtitle",
+            "value": "500 Paket Teslim Et"
+        },
+        {
+            "key": "so_questdata_end_11_deliver1000_questtitle",
+            "value": "1.000 Paket Teslim Et"
+        },
+        {
+            "key": "so_questdata_end_12_skillmax_questtitle",
+            "value": "Tüm Yetenekleri Fullet"
+        },
+        {
+            "key": "so_questdata_inf_01_collect_questtitle",
+            "value": "Kirli Çamaşır Topla"
+        },
+        {
+            "key": "so_questdata_inf_01_wash_questtitle",
+            "value": "Çamaşır Yıka"
+        },
+        {
+            "key": "so_questdata_inf_02_earn_questtitle",
+            "value": "Para Kazan"
+        },
+        {
+            "key": "so_questdata_inf_03_deliver_questtitle",
+            "value": "Paket Teslim Et"
+        },
+        {
+            "key": "so_questdata_intro_01_worker15_questtitle",
+            "value": "15 Çalışan Al"
+        },
+        {
+            "key": "so_questdata_intro_02_buybot_questtitle",
+            "value": "Toplayıcı Bot Al"
+        },
+        {
+            "key": "so_questdata_intro_03_hiregirl_questtitle",
+            "value": "1 Yardımcı Kız Al"
+        },
+        {
+            "key": "so_questdata_intro_03_skill7_questtitle",
+            "value": "7 Yetenek Aç"
+        },
+        {
+            "key": "so_questdata_intro_04_hirebaby_questtitle",
+            "value": "1 Bebek Al"
+        },
+        {
+            "key": "so_questdata_intro_05_hiretiger_questtitle",
+            "value": "1 Kaplan Al"
+        },
+        {
+            "key": "so_questdata_intro_06_skill1_questtitle",
+            "value": "1 Yetenek Geliştir"
+        },
+        {
+            "key": "so_questdata_intro_08_spendcash500_questtitle",
+            "value": "$500 Harca"
+        },
+        {
+            "key": "so_questdata_intro_09_spenddet20_questtitle",
+            "value": "20 Deterjan Harca"
+        },
+        {
+            "key": "so_questdata_mid_01_secondmachine_questtitle",
+            "value": "2. Makine Yerini Aç"
+        },
+        {
+            "key": "so_questdata_mid_02_buymachine_questtitle",
+            "value": "Yeni Makine Al"
+        },
+        {
+            "key": "so_questdata_mid_03_buythrower_questtitle",
+            "value": "Çamaşır Fırlatıcı Al"
+        },
+        {
+            "key": "so_questdata_mid_03_dryerroom_questtitle",
+            "value": "Kurutma Odasını Aç"
+        },
+        {
+            "key": "so_questdata_mid_04_transfermachine_questtitle",
+            "value": "Aktarma Hattı Al"
+        },
+        {
+            "key": "so_questdata_mid_04_worker40_questtitle",
+            "value": "40 Çalışana Ulaş"
+        },
+        {
+            "key": "so_questdata_mid_05_catapult_questtitle",
+            "value": "Mancınık Al"
+        },
+        {
+            "key": "so_questdata_mid_06_fan_questtitle",
+            "value": "Vantilatör Al"
+        },
+        {
+            "key": "so_questdata_mid_07_skill25_questtitle",
+            "value": "25 Yetenek Aç"
+        },
+        {
+            "key": "so_questdata_mid_09_startcombi_questtitle",
+            "value": "Kombiyi Çalıştır"
+        },
+        {
+            "key": "so_questdata_mid_10_buyaircraft_questtitle",
+            "value": "Kargo Uçağı Al"
+        },
+        {
+            "key": "so_questdata_mid_12_skill40_questtitle",
+            "value": "40 Yetenek Aç"
+        },
+        {
+            "key": "so_questdata_mid_13_spendcash5000_questtitle",
+            "value": "$5.000 Harca"
+        },
+        {
+            "key": "so_questdata_mid_14_spenddet150_questtitle",
+            "value": "150 Deterjan Harca"
+        },
+        {
+            "key": "so_questdata_tut_01_collect_questtitle",
+            "value": "10 Kirli Çamaşır Topla"
+        },
+        {
+            "key": "so_questdata_tut_02_earncash_questtitle",
+            "value": "$150 Kazan"
+        },
+        {
+            "key": "so_questdata_tut_02_wash_questtitle",
+            "value": "5 Çamaşır Yıka"
+        },
+        {
+            "key": "so_questdata_tut_03_hire_questtitle",
+            "value": "1 Çalışan Al"
+        },
+        {
+            "key": "so_questdata_tut_04_basket_questtitle",
+            "value": "Sepeti Büyüt"
+        },
+        {
+            "key": "so_questdata_tut_04_buymachine_questtitle",
+            "value": "Çamaşır Makinesi Al"
+        },
+        {
+            "key": "so_questdata_tut_05_cleanfloor_questtitle",
+            "value": "3 Su Birikintisi Sil"
+        },
+        {
+            "key": "so_questdata_tut_05_unlockfirstroom_questtitle",
+            "value": "Yeni Oda Aç"
+        },
+        {
+            "key": "so_questdata_tut_06_repair_questtitle",
+            "value": "1 Bozuk Makine Onar"
+        },
+        {
+            "key": "so_questdata_tut_07_tree_questtitle",
+            "value": "Yetenek Ağacını Aç"
+        },
+        {
+            "key": "so_questdata_tut_08_skilldirect_questtitle",
+            "value": "Doğrudan Aktarmayı Aç"
+        },
+        {
+            "key": "so_questdata_tut_09_skillauto_questtitle",
+            "value": "Otomatik Yıkamayı Aç"
+        },
+        {
+            "key": "so_skilldata_aircraft_skillname",
+            "value": "İkmal Paketi"
+        },
+        {
+            "key": "so_skilldata_aircraft_description",
+            "value": "Ağzına kadar kirli çamaşır dolu dev paraşüt sandığı düşme şansını artırır."
+        },
+        {
+            "key": "so_skilldata_aircraftoilschance_skillname",
+            "value": "Motor Yağı"
+        },
+        {
+            "key": "so_skilldata_aircraftoilschance_description",
+            "value": "Uçak motorlarından damlayan yağ kıyafetleri fena kirletir; yıkayınca bol deterjan kazandırır."
+        },
+        {
+            "key": "so_skilldata_aircraftthrowspeed_skillname",
+            "value": "Turbo Motorlar"
+        },
+        {
+            "key": "so_skilldata_aircraftthrowspeed_description",
+            "value": "Uçuşları hızlandırarak dükkana çok daha sık çamaşır yağmasını sağlar."
+        },
+        {
+            "key": "so_skilldata_autogarage_skillname",
+            "value": "Otomatik Garaj Kapısı"
+        },
+        {
+            "key": "so_skilldata_autogarage_description",
+            "value": "Kargo aracı geldiğinde garaj kapısını otomatik açar; araç hiç beklemez."
+        },
+        {
+            "key": "so_skilldata_autowash_skillname",
+            "value": "Otomatik Başlatma"
+        },
+        {
+            "key": "so_skilldata_autowash_description",
+            "value": "Makine dolduğu anda bekletmeden yıkamayı kendi başlatır."
+        },
+        {
+            "key": "so_skilldata_babythrowerspeed_skillname",
+            "value": "Hiperaktif Bebek"
+        },
+        {
+            "key": "so_skilldata_babythrowerspeed_description",
+            "value": "Bebeklerin etrafa çılgın bir hızla kirli çamaşır ve bez fırlatmasını sağlar."
+        },
+        {
+            "key": "so_skilldata_briefincomemultiplier_skillname",
+            "value": "İpek Dokunuş"
+        },
+        {
+            "key": "so_skilldata_briefincomemultiplier_description",
+            "value": "Yıkanan iç çamaşırlarından kazanılan parayı ciddi oranda artırır."
+        },
+        {
+            "key": "so_skilldata_catapultspeed_skillname",
+            "value": "Seri Mancınık"
+        },
+        {
+            "key": "so_skilldata_catapultspeed_description",
+            "value": "Mancınığın bekleme süresini kısaltır ve çamaşırları çok daha hızlı fırlatır."
+        },
+        {
+            "key": "so_skilldata_crowpoopcount_skillname",
+            "value": "Karga Çetesi"
+        },
+        {
+            "key": "so_skilldata_crowpoopcount_description",
+            "value": "Dükkanın tepesine kargalar çeker. Her seviyede bir karga daha gelir!"
+        },
+        {
+            "key": "so_skilldata_crowpooppotency_skillname",
+            "value": "Süper Leke"
+        },
+        {
+            "key": "so_skilldata_crowpooppotency_description",
+            "value": "Karga pisliğinin kıyafetleri çok daha fazla kirletmesini sağlar."
+        },
+        {
+            "key": "so_skilldata_crowspeed_skillname",
+            "value": "Hızlı Sindirim"
+        },
+        {
+            "key": "so_skilldata_crowspeed_description",
+            "value": "Kargaların yerdeki çamaşırlara çok daha sık isabet ettirmesini sağlar."
+        },
+        {
+            "key": "so_skilldata_directtomachine_skillname",
+            "value": "Doğrudan Makineye"
+        },
+        {
+            "key": "so_skilldata_directtomachine_description",
+            "value": "Topladığın çamaşırlar sepete uğramadan doğrudan boş makinelere uçar."
+        },
+        {
+            "key": "so_skilldata_fanfly_skillname",
+            "value": "Rüzgar Sevkiyatı"
+        },
+        {
+            "key": "so_skilldata_fanfly_description",
+            "value": "Kuruyan kıyafetler rüzgarla otomatik olarak toplama alanına uçurulur."
+        },
+        {
+            "key": "so_skilldata_fanskill_skillname",
+            "value": "Güçlü Pervane"
+        },
+        {
+            "key": "so_skilldata_fanskill_description",
+            "value": "Vantilatörleri hızlandırarak ıslak çamaşırları çok daha çabuk kurutur."
+        },
+        {
+            "key": "so_skilldata_girlthrowspeed_skillname",
+            "value": "Seri Atış"
+        },
+        {
+            "key": "so_skilldata_girlthrowspeed_description",
+            "value": "Yardımcı kızın zemine çok daha hızlı kıyafet fırlatmasını sağlar."
+        },
+        {
+            "key": "so_skilldata_grounddecay_skillname",
+            "value": "Tazelik Kalkanı"
+        },
+        {
+            "key": "so_skilldata_grounddecay_description",
+            "value": "Yerdeki çamaşırların kaybolmadan çok daha uzun süre kalmasını sağlar."
+        },
+        {
+            "key": "so_skilldata_gumfrequency_skillname",
+            "value": "Seri Sakızcı"
+        },
+        {
+            "key": "so_skilldata_gumfrequency_description",
+            "value": "Çocuklar yapışkan sakızları çok daha seri şişirip fırlatır."
+        },
+        {
+            "key": "so_skilldata_gumpotency_skillname",
+            "value": "Dev Balon"
+        },
+        {
+            "key": "so_skilldata_gumpotency_description",
+            "value": "Daha büyük sakızlar isabet ettiği çamaşırı çok daha fazla kirletir."
+        },
+        {
+            "key": "so_skilldata_gumthrower_skillname",
+            "value": "Sokak Çetesi"
+        },
+        {
+            "key": "so_skilldata_gumthrower_description",
+            "value": "Yere sakız yapıştırmaları için çocuklar çağırır. Her seviyede bir çocuk daha!"
+        },
+        {
+            "key": "so_skilldata_hatmultiplier_skillname",
+            "value": "Şapka Bakımı"
+        },
+        {
+            "key": "so_skilldata_hatmultiplier_description",
+            "value": "Yıkanan şapkalardan kazanılan parayı ciddi oranda artırır."
+        },
+        {
+            "key": "so_skilldata_incomemultiplier_skillname",
+            "value": "Altın Köpük"
+        },
+        {
+            "key": "so_skilldata_incomemultiplier_description",
+            "value": "Tamamlanan her yıkamadan kazanılan toplam parayı katlar."
+        },
+        {
+            "key": "so_skilldata_ironauto_skillname",
+            "value": "Otomatik Ütü"
+        },
+        {
+            "key": "so_skilldata_ironauto_description",
+            "value": "Boştaki ütüler temiz çamaşırların üzerine kayıp kendiliğinden ütüler."
+        },
+        {
+            "key": "so_skilldata_ironingspeed_skillname",
+            "value": "Hızlı Ütüleme"
+        },
+        {
+            "key": "so_skilldata_ironingspeed_description",
+            "value": "5 seviyede ütüleme süresini kısaltır. Seviye 5'te tek dokunuşta ütüler!"
+        },
+        {
+            "key": "so_skilldata_ironquality_skillname",
+            "value": "Kusursuz Ütü"
+        },
+        {
+            "key": "so_skilldata_ironquality_description",
+            "value": "5 seviye boyunca ütülenen kıyafetlerin kalite puanını artırır."
+        },
+        {
+            "key": "so_skilldata_ironspeed_skillname",
+            "value": "Hafif Ütü"
+        },
+        {
+            "key": "so_skilldata_ironspeed_description",
+            "value": "Fareyle sürüklerken ütünün çok daha akıcı ve hızlı kaymasını sağlar."
+        },
+        {
+            "key": "so_skilldata_laundryflyspeed_skillname",
+            "value": "Hava Kargo"
+        },
+        {
+            "key": "so_skilldata_laundryflyspeed_description",
+            "value": "Toplanan çamaşırların sepete veya makineye uçuş hızını artırır."
+        },
+        {
+            "key": "so_skilldata_laundrythrower_skillname",
+            "value": "Çamaşır Üreteci"
+        },
+        {
+            "key": "so_skilldata_laundrythrower_description",
+            "value": "Zemine durmadan kirli çamaşır fırlatan 3 adede kadar makine kurar."
+        },
+        {
+            "key": "so_skilldata_laundrythrowerdirtiness_skillname",
+            "value": "Ekstra Kirletici"
+        },
+        {
+            "key": "so_skilldata_laundrythrowerdirtiness_description",
+            "value": "Üretilen çamaşırları ekstra kirleterek yıkama başına daha çok deterjan verir."
+        },
+        {
+            "key": "so_skilldata_laundrythrowerinterval_skillname",
+            "value": "Seri Üretim"
+        },
+        {
+            "key": "so_skilldata_laundrythrowerinterval_description",
+            "value": "Üreticinin atış sıklığını artırarak çamaşırların daha hızlı birikmesini sağlar."
+        },
+        {
+            "key": "so_skilldata_machinearmor_skillname",
+            "value": "Sağlam Parçalar"
+        },
+        {
+            "key": "so_skilldata_machinearmor_description",
+            "value": "Seviye başına arıza riskini %20 azaltır. Seviye 5'te makineler ASLA bozulmaz!"
+        },
+        {
+            "key": "so_skilldata_machineclone_skillname",
+            "value": "İkinci Makine"
+        },
+        {
+            "key": "so_skilldata_machineclone_description",
+            "value": "Yıkama kapasiteni ikiye katlamak için ek bir çamaşır makinesi açar."
+        },
+        {
+            "key": "so_skilldata_machinespeed_skillname",
+            "value": "Turbo Sıkma"
+        },
+        {
+            "key": "so_skilldata_machinespeed_description",
+            "value": "Yıkama süresini ciddi oranda kısaltır. Son seviyede makineyi uçurur!"
+        },
+        {
+            "key": "so_skilldata_magnet_skillname",
+            "value": "Çamaşır Mıknatısı"
+        },
+        {
+            "key": "so_skilldata_magnet_description",
+            "value": "Yakındaki kirli çamaşırları otomatik olarak imlecine doğru çeker."
+        },
+        {
+            "key": "so_skilldata_maxgroundlimit_skillname",
+            "value": "Geniş Zemin"
+        },
+        {
+            "key": "so_skilldata_maxgroundlimit_description",
+            "value": "Zemin kapasitesini 1.000 eşyaya çıkararak çalışanların durmasını önler."
+        },
+        {
+            "key": "so_skilldata_moneytshirtchance_skillname",
+            "value": "Dükkan Verimi"
+        },
+        {
+            "key": "so_skilldata_moneytshirtchance_description",
+            "value": "Dükkanın genel çalışma verimini artırır."
+        },
+        {
+            "key": "so_skilldata_packagingmachinespeed_skillname",
+            "value": "Seri Paketleme"
+        },
+        {
+            "key": "so_skilldata_packagingmachinespeed_description",
+            "value": "Paketleme hattında kıyafet alımını, preslemeyi ve kutu çıkışını hızlandırır."
+        },
+        {
+            "key": "so_skilldata_pantincomemultiplier_skillname",
+            "value": "Kot Bakımı"
+        },
+        {
+            "key": "so_skilldata_pantincomemultiplier_description",
+            "value": "Yıkanan pantolonlardan kazanılan parayı ciddi oranda artırır."
+        },
+        {
+            "key": "so_skilldata_pillowincomemultiplier_skillname",
+            "value": "Yumuşak Yastık"
+        },
+        {
+            "key": "so_skilldata_pillowincomemultiplier_description",
+            "value": "Yıkanan yastıklardan kazanılan parayı ciddi oranda artırır."
+        },
+        {
+            "key": "so_skilldata_robotcleaning_skillname",
+            "value": "Paspas Modülü"
+        },
+        {
+            "key": "so_skilldata_robotcleaning_description",
+            "value": "Toplanacak çamaşır yokken yardımcı botlar yerdeki su birikintilerini siler."
+        },
+        {
+            "key": "so_skilldata_shortincomemultiplier_1_skillname",
+            "value": "Etek Bakımı"
+        },
+        {
+            "key": "so_skilldata_shortincomemultiplier_1_description",
+            "value": "Yıkanan eteklerden kazanılan parayı ciddi oranda artırır."
+        },
+        {
+            "key": "so_skilldata_shortincomemultiplier_skillname",
+            "value": "Şort Bakımı"
+        },
+        {
+            "key": "so_skilldata_shortincomemultiplier_description",
+            "value": "Yıkanan şortlardan kazanılan parayı ciddi oranda artırır."
+        },
+        {
+            "key": "so_skilldata_skill_critcash_skillname",
+            "value": "Çifte Kazanç"
+        },
+        {
+            "key": "so_skilldata_skill_critcash_description",
+            "value": "Çamaşır toplarken veya yıkarken iki kat para kazanma şansı verir."
+        },
+        {
+            "key": "so_skilldata_skill_instantwash_skillname",
+            "value": "Anında Yıkama"
+        },
+        {
+            "key": "so_skilldata_skill_instantwash_description",
+            "value": "Makinelere yıkama işlemini beklemeden anında bitirme şansı verir."
+        },
+        {
+            "key": "so_skilldata_socksmultiplier_skillname",
+            "value": "Çorap Bakımı"
+        },
+        {
+            "key": "so_skilldata_socksmultiplier_description",
+            "value": "Yıkanan çoraplardan kazanılan parayı ciddi oranda artırır."
+        },
+        {
+            "key": "so_skilldata_tigerpostincomemultiplier_skillname",
+            "value": "Özel Kürk Bakımı"
+        },
+        {
+            "key": "so_skilldata_tigerpostincomemultiplier_description",
+            "value": "Nadir kaplan postlarından kazanılan parayı zirveye taşır."
+        },
+        {
+            "key": "so_skilldata_tigerthrowspeed_skillname",
+            "value": "Vahşi İçgüdü"
+        },
+        {
+            "key": "so_skilldata_tigerthrowspeed_description",
+            "value": "Kaplanların çok daha sık nadir post bırakmasını sağlar."
+        },
+        {
+            "key": "so_skilldata_transfermachinecapacity_skillname",
+            "value": "Geniş Hazne"
+        },
+        {
+            "key": "so_skilldata_transfermachinecapacity_description",
+            "value": "Aktarma haznesini büyüterek yoğun anlarda tıkanmayı önler."
+        },
+        {
+            "key": "so_skilldata_transfermachinespeed_skillname",
+            "value": "Hızlı Aktarma"
+        },
+        {
+            "key": "so_skilldata_transfermachinespeed_description",
+            "value": "Çamaşırların aktarma borularından çok daha hızlı geçmesini sağlar."
+        },
+        {
+            "key": "so_skilldata_truckspeed_skillname",
+            "value": "Hızlı Kargo"
+        },
+        {
+            "key": "so_skilldata_truckspeed_description",
+            "value": "Kargo aracını %80'e kadar hızlandırır ve bekleme sürelerini kısaltır."
+        },
+        {
+            "key": "so_skilldata_trucpayoutquality_skillname",
+            "value": "Kârlı Sözleşme"
+        },
+        {
+            "key": "so_skilldata_trucpayoutquality_description",
+            "value": "5 seviyede nakliye kesintilerini azaltarak teslimat kazancını artırır."
+        },
+        {
+            "key": "so_skilldata_tshirtmultiplier_skillname",
+            "value": "Tişört Bakımı"
+        },
+        {
+            "key": "so_skilldata_tshirtmultiplier_description",
+            "value": "Yıkanan tişörtlerden kazanılan parayı ciddi oranda artırır."
+        },
+        {
+            "key": "so_skilldata_washingmachineupgrade_skillname",
+            "value": "Dev Kazan"
+        },
+        {
+            "key": "so_skilldata_washingmachineupgrade_description",
+            "value": "Tek seferde yıkanan çamaşır kapasitesini 150'ye kadar çıkarır."
+        },
+        {
+            "key": "so_skilldata_workerthrowspeed_skillname",
+            "value": "Çalışan Hızı"
+        },
+        {
+            "key": "so_skilldata_workerthrowspeed_description",
+            "value": "Çalışanların çamaşır atış hızını ciddi oranda artırır."
+        },
+        {
+            "key": "code_basketmanager",
+            "value": "{0}/{1}"
+        },
+        {
+            "key": "code_dryerroommanager",
+            "value": "Kurutma Deposu: {0}"
+        },
+        {
+            "key": "code_floordirtmanager",
+            "value": "KİR: %{0}"
+        },
+        {
+            "key": "code_gamemanagerui",
+            "value": "{0:00}:{1:00}:{2:00}"
+        },
+        {
+            "key": "code_gamemanagerui_2",
+            "value": "{0:00}:{1:00}"
+        },
+        {
+            "key": "code_gamemanagerui_3",
+            "value": "${0}"
+        },
+        {
+            "key": "code_gamemanagerui_4",
+            "value": "{0}"
+        },
+        {
+            "key": "code_gamemanagerui_5",
+            "value": "Toplanan: {0}"
+        },
+        {
+            "key": "code_gamemanagerui_6",
+            "value": "TP: {0}"
+        },
+        {
+            "key": "code_gamemanagerui_7",
+            "value": "${0}"
+        },
+        {
+            "key": "code_gamemanagerui_8",
+            "value": "Hepsi Açık!"
+        },
+        {
+            "key": "code_gamemanagerui_9",
+            "value": "MAKS"
+        },
+        {
+            "key": "code_gamemanagerui_10",
+            "value": "KİLİTLİ"
+        },
+        {
+            "key": "code_gamemanagerui_11",
+            "value": "ODA KİLİTLİ"
+        },
+        {
+            "key": "code_gamemanagerui_12",
+            "value": "ALINDI"
+        },
+        {
+            "key": "code_gamemanagerui_13",
+            "value": "Yeni!\n{0}"
+        },
+        {
+            "key": "code_gamemanagerui_14",
+            "value": "Gereken\n${0}"
+        },
+        {
+            "key": "code_goldenlaundrymanager",
+            "value": "ÇILGINLIK! {0:F1}sn"
+        },
+        {
+            "key": "code_machinesequentialupgrade",
+            "value": "<b>Makine</b>\n<color=yellow>MAKS!</color>"
+        },
+        {
+            "key": "code_machinesequentialupgrade_2",
+            "value": "<b>{0}</b>\n<color=yellow>Özel</color>\n<color=green>${1}</color>"
+        },
+        {
+            "key": "code_machinesequentialupgrade_3",
+            "value": "<b>{0}</b>\nSv {1}/{2}\n<color=green>${3}</color>"
+        },
+        {
+            "key": "code_machinesequentialupgrade_4",
+            "value": "<b>{0}</b>\n<color=red>YETERSİZ!</color>\n<color=red>${1}</color>"
+        },
+        {
+            "key": "code_newlaundrybutton",
+            "value": "Tüm Çamaşırlar\n<color=yellow>AÇIK!</color>"
+        },
+        {
+            "key": "code_newlaundrybutton_2",
+            "value": "Aç: <b>{0}</b>\n<color=green>${1}</color>"
+        },
+        {
+            "key": "code_newlaundrybutton_3",
+            "value": "<color=green>Açıldı!</color>\n<b>{0}</b>"
+        },
+        {
+            "key": "code_newlaundrybutton_4",
+            "value": "Gereken\n<color=white>${0}</color>"
+        },
+        {
+            "key": "code_packagingmachine",
+            "value": "{0} (KİLİTLİ)"
+        },
+        {
+            "key": "code_packagingmachine_2",
+            "value": "{0}/{1} (DOLU)"
+        },
+        {
+            "key": "code_randomupgrade",
+            "value": "HEPSİ MAKS!"
+        },
+        {
+            "key": "code_randomupgrade_2",
+            "value": "{0} +1"
+        },
+        {
+            "key": "code_roomunlockzone",
+            "value": "<color=#FF5252>{0}</color>\n{1}"
+        },
+        {
+            "key": "code_washingmachine",
+            "value": "<color=yellow>HAZIR!</color>"
+        },
+        {
+            "key": "code_washingmachine_2",
+            "value": "{0:F1}sn"
+        },
+        {
+            "key": "code_washingmachine_3",
+            "value": "<color=red>BOZUK</color>"
+        },
+        {
+            "key": "code_skilltreegraphtooltip1",
+            "value": "Seviye {0}/{1}"
+        },
+        {
+            "key": "code_skilltreegraphtooltip1_2",
+            "value": "<color=#00FF66>MAKS SEVİYE</color>"
+        },
+        {
+            "key": "code_skilltreegraphtooltip1_3",
+            "value": "<color=#FF3333>Önce {0} Aç!</color>"
+        },
+        {
+            "key": "code_skilltreegraphtooltip1_4",
+            "value": "<color=#FF3333>KİLİTLİ</color>"
+        },
+        {
+            "key": "code_skilltreegraphtooltip1_5",
+            "value": "<color={0}>{1}</color>"
+        },
+        {
+            "key": "ui_quest_claim",
+            "value": "AL!"
+        },
+        {
+            "key": "popup_dried",
+            "value": "KURUDU!"
+        },
+        {
+            "key": "popup_instant_wash",
+            "value": "ANINDA!"
+        },
+        {
+            "key": "popup_detergent",
+            "value": "+{0} Deterjan"
+        },
+        {
+            "key": "room_unlock_first",
+            "value": "Önce {0} Aç"
+        },
+        {
+            "key": "room_cond_machines",
+            "value": "Makineler: {0}/{1}"
+        },
+        {
+            "key": "room_cond_workers",
+            "value": "Çalışanlar: {0}/{1}"
+        },
+        {
+            "key": "room_cond_skills",
+            "value": "Yetenekler: {0}/{1}"
+        },
+        {
+            "key": "room_cond_washed",
+            "value": "Yıkanan: {0}/{1}"
+        }
+    ]
+}

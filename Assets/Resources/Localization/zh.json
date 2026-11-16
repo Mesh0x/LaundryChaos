@@ -1,0 +1,992 @@
+{
+    "entries": [
+        {
+            "key": "ui_text_tmp_10",
+            "value": "开始游戏"
+        },
+        {
+            "key": "ui_text_tmp_11",
+            "value": "设置"
+        },
+        {
+            "key": "ui_text_tmp_12",
+            "value": "退出"
+        },
+        {
+            "key": "ui_text_tmp",
+            "value": "购买"
+        },
+        {
+            "key": "ui_text_tmp_3",
+            "value": "$50"
+        },
+        {
+            "key": "ui_text_tmp_4",
+            "value": "新衣物"
+        },
+        {
+            "key": "ui_text_tmp_5",
+            "value": "随机"
+        },
+        {
+            "key": "ui_rewardtext",
+            "value": "+999"
+        },
+        {
+            "key": "world3d_text_tmp_1",
+            "value": "0/20"
+        },
+        {
+            "key": "so_charactertypedata_aircraft_charactername",
+            "value": "货运飞机"
+        },
+        {
+            "key": "so_charactertypedata_baby_charactername",
+            "value": "宝宝"
+        },
+        {
+            "key": "so_transfermachineprofile_dryingroom_profilename",
+            "value": "烘干通道"
+        },
+        {
+            "key": "so_charactertypedata_girl_charactername",
+            "value": "助手机器人"
+        },
+        {
+            "key": "so_transfermachineprofile_ironroom_profilename",
+            "value": "熨烫间"
+        },
+        {
+            "key": "so_charactertypedata_laundrythrowermachinedata_charactername",
+            "value": "衣物制造机"
+        },
+        {
+            "key": "so_charactertypedata_oldman_charactername",
+            "value": "老爷爷"
+        },
+        {
+            "key": "so_transfermachineprofile_washingroom_profilename",
+            "value": "洗衣通道"
+        },
+        {
+            "key": "so_laundrydata_babydiaper_laundryname",
+            "value": "纸尿裤"
+        },
+        {
+            "key": "so_laundrydata_bikinibottom_laundryname",
+            "value": "比基尼下装"
+        },
+        {
+            "key": "so_laundrydata_bikinitop_laundryname",
+            "value": "比基尼上装"
+        },
+        {
+            "key": "so_laundrydata_hatdata_laundryname",
+            "value": "帽子"
+        },
+        {
+            "key": "so_laundrydata_pant_laundryname",
+            "value": "长裤"
+        },
+        {
+            "key": "so_laundrydata_parachute_laundryname",
+            "value": "降落伞"
+        },
+        {
+            "key": "so_laundrydata_pillowdata_laundryname",
+            "value": "枕头"
+        },
+        {
+            "key": "so_laundrydata_pinkbriefs_laundryname",
+            "value": "内裤"
+        },
+        {
+            "key": "so_laundrydata_shortdata_laundryname",
+            "value": "短裤"
+        },
+        {
+            "key": "so_laundrydata_skirtgirl_laundryname",
+            "value": "短裙"
+        },
+        {
+            "key": "so_laundrydata_socksprefab_laundryname",
+            "value": "袜子"
+        },
+        {
+            "key": "so_laundrydata_tigerskine_laundryname",
+            "value": "虎皮"
+        },
+        {
+            "key": "so_laundrydata_tshirt_laundryname",
+            "value": "T恤"
+        },
+        {
+            "key": "so_questdata_dyn_01_wash50_questtitle",
+            "value": "收集50件脏衣服"
+        },
+        {
+            "key": "so_questdata_dyn_02_cash2500_questtitle",
+            "value": "赚取 $2,500"
+        },
+        {
+            "key": "so_questdata_dyn_03_hire2workers_questtitle",
+            "value": "雇佣2名员工"
+        },
+        {
+            "key": "so_questdata_dyn_04_buymachine_questtitle",
+            "value": "购买1台机器"
+        },
+        {
+            "key": "so_questdata_dyn_05_unlockroom_questtitle",
+            "value": "解锁新房间"
+        },
+        {
+            "key": "so_questdata_dyn_06_dry30laundries_questtitle",
+            "value": "烘干30件衣物"
+        },
+        {
+            "key": "so_questdata_dyn_07_deliver25clean_questtitle",
+            "value": "交付25件干净衣物"
+        },
+        {
+            "key": "so_questdata_dyn_08_iron20laundries_questtitle",
+            "value": "熨烫20件衣物"
+        },
+        {
+            "key": "so_questdata_dyn_09_pack15boxes_questtitle",
+            "value": "打包15个箱子"
+        },
+        {
+            "key": "so_questdata_dyn_10_send5trucks_questtitle",
+            "value": "派出5辆货车"
+        },
+        {
+            "key": "so_questdata_end_01_iron_questtitle",
+            "value": "购买熨斗"
+        },
+        {
+            "key": "so_questdata_end_01_ironroom_questtitle",
+            "value": "解锁熨烫间"
+        },
+        {
+            "key": "so_questdata_end_02_iron1_questtitle",
+            "value": "熨烫1件衣物"
+        },
+        {
+            "key": "so_questdata_end_03_autoironskill_questtitle",
+            "value": "解锁自动熨烫"
+        },
+        {
+            "key": "so_questdata_end_04_iron100_questtitle",
+            "value": "熨烫100件衣物"
+        },
+        {
+            "key": "so_questdata_end_04_packmachine_questtitle",
+            "value": "购买打包机"
+        },
+        {
+            "key": "so_questdata_end_05_deliver10_questtitle",
+            "value": "交付10个包裹"
+        },
+        {
+            "key": "so_questdata_end_06_pack1_questtitle",
+            "value": "打包1个箱子"
+        },
+        {
+            "key": "so_questdata_end_06_skillmax_questtitle",
+            "value": "解锁50个技能"
+        },
+        {
+            "key": "so_questdata_end_07_deliver1_questtitle",
+            "value": "用货车运送1个包裹"
+        },
+        {
+            "key": "so_questdata_end_09_deliver100_questtitle",
+            "value": "交付100个包裹"
+        },
+        {
+            "key": "so_questdata_end_10_deliver500_questtitle",
+            "value": "交付500个包裹"
+        },
+        {
+            "key": "so_questdata_end_11_deliver1000_questtitle",
+            "value": "交付1,000个包裹"
+        },
+        {
+            "key": "so_questdata_end_12_skillmax_questtitle",
+            "value": "升满所有技能"
+        },
+        {
+            "key": "so_questdata_inf_01_collect_questtitle",
+            "value": "收集脏衣服"
+        },
+        {
+            "key": "so_questdata_inf_01_wash_questtitle",
+            "value": "清洗衣物"
+        },
+        {
+            "key": "so_questdata_inf_02_earn_questtitle",
+            "value": "赚取现金"
+        },
+        {
+            "key": "so_questdata_inf_03_deliver_questtitle",
+            "value": "交付包裹"
+        },
+        {
+            "key": "so_questdata_intro_01_worker15_questtitle",
+            "value": "雇佣15名员工"
+        },
+        {
+            "key": "so_questdata_intro_02_buybot_questtitle",
+            "value": "购买收集机器人"
+        },
+        {
+            "key": "so_questdata_intro_03_hiregirl_questtitle",
+            "value": "雇佣1名女助手"
+        },
+        {
+            "key": "so_questdata_intro_03_skill7_questtitle",
+            "value": "解锁7个技能"
+        },
+        {
+            "key": "so_questdata_intro_04_hirebaby_questtitle",
+            "value": "雇佣1名宝宝"
+        },
+        {
+            "key": "so_questdata_intro_05_hiretiger_questtitle",
+            "value": "雇佣1只老虎"
+        },
+        {
+            "key": "so_questdata_intro_06_skill1_questtitle",
+            "value": "升级1个技能"
+        },
+        {
+            "key": "so_questdata_intro_08_spendcash500_questtitle",
+            "value": "花费 $500"
+        },
+        {
+            "key": "so_questdata_intro_09_spenddet20_questtitle",
+            "value": "消耗20份洗衣液"
+        },
+        {
+            "key": "so_questdata_mid_01_secondmachine_questtitle",
+            "value": "解锁第2个洗衣机槽"
+        },
+        {
+            "key": "so_questdata_mid_02_buymachine_questtitle",
+            "value": "购买新洗衣机"
+        },
+        {
+            "key": "so_questdata_mid_03_buythrower_questtitle",
+            "value": "购买抛衣机"
+        },
+        {
+            "key": "so_questdata_mid_03_dryerroom_questtitle",
+            "value": "解锁烘干室"
+        },
+        {
+            "key": "so_questdata_mid_04_transfermachine_questtitle",
+            "value": "购买传输机"
+        },
+        {
+            "key": "so_questdata_mid_04_worker40_questtitle",
+            "value": "拥有40名员工"
+        },
+        {
+            "key": "so_questdata_mid_05_catapult_questtitle",
+            "value": "购买弹射器"
+        },
+        {
+            "key": "so_questdata_mid_06_fan_questtitle",
+            "value": "购买风扇"
+        },
+        {
+            "key": "so_questdata_mid_07_skill25_questtitle",
+            "value": "解锁25个技能"
+        },
+        {
+            "key": "so_questdata_mid_09_startcombi_questtitle",
+            "value": "开启锅炉"
+        },
+        {
+            "key": "so_questdata_mid_10_buyaircraft_questtitle",
+            "value": "购买货机"
+        },
+        {
+            "key": "so_questdata_mid_12_skill40_questtitle",
+            "value": "解锁40个技能"
+        },
+        {
+            "key": "so_questdata_mid_13_spendcash5000_questtitle",
+            "value": "花费 $5,000"
+        },
+        {
+            "key": "so_questdata_mid_14_spenddet150_questtitle",
+            "value": "消耗150份洗衣液"
+        },
+        {
+            "key": "so_questdata_tut_01_collect_questtitle",
+            "value": "收集10件脏衣服"
+        },
+        {
+            "key": "so_questdata_tut_02_earncash_questtitle",
+            "value": "赚取 $150"
+        },
+        {
+            "key": "so_questdata_tut_02_wash_questtitle",
+            "value": "清洗5件衣物"
+        },
+        {
+            "key": "so_questdata_tut_03_hire_questtitle",
+            "value": "雇佣1名员工"
+        },
+        {
+            "key": "so_questdata_tut_04_basket_questtitle",
+            "value": "升级洗衣篮"
+        },
+        {
+            "key": "so_questdata_tut_04_buymachine_questtitle",
+            "value": "购买洗衣机"
+        },
+        {
+            "key": "so_questdata_tut_05_cleanfloor_questtitle",
+            "value": "清理3处水渍"
+        },
+        {
+            "key": "so_questdata_tut_05_unlockfirstroom_questtitle",
+            "value": "解锁新房间"
+        },
+        {
+            "key": "so_questdata_tut_06_repair_questtitle",
+            "value": "修理1台故障洗衣机"
+        },
+        {
+            "key": "so_questdata_tut_07_tree_questtitle",
+            "value": "打开技能树"
+        },
+        {
+            "key": "so_questdata_tut_08_skilldirect_questtitle",
+            "value": "解锁直达洗衣机"
+        },
+        {
+            "key": "so_questdata_tut_09_skillauto_questtitle",
+            "value": "解锁自动洗涤"
+        },
+        {
+            "key": "so_skilldata_aircraft_skillname",
+            "value": "空投补给箱"
+        },
+        {
+            "key": "so_skilldata_aircraft_description",
+            "value": "提高空投装满大量脏衣物的巨型补给箱的概率。"
+        },
+        {
+            "key": "so_skilldata_aircraftoilschance_skillname",
+            "value": "机油泄漏"
+        },
+        {
+            "key": "so_skilldata_aircraftoilschance_description",
+            "value": "飞机引擎滴落黑机油重度弄脏衣物，清洗时可获得海量洗衣液。"
+        },
+        {
+            "key": "so_skilldata_aircraftthrowspeed_skillname",
+            "value": "涡轮加速"
+        },
+        {
+            "key": "so_skilldata_aircraftthrowspeed_description",
+            "value": "加快飞机航速与频率，更快地向店内投放衣物。"
+        },
+        {
+            "key": "so_skilldata_autogarage_skillname",
+            "value": "自动车库门"
+        },
+        {
+            "key": "so_skilldata_autogarage_description",
+            "value": "货车抵达时自动开启车库门，无需手动等待。"
+        },
+        {
+            "key": "so_skilldata_autowash_skillname",
+            "value": "自动启动"
+        },
+        {
+            "key": "so_skilldata_autowash_description",
+            "value": "洗衣机装满后立即自动开始洗涤。"
+        },
+        {
+            "key": "so_skilldata_babythrowerspeed_skillname",
+            "value": "淘气宝宝速投"
+        },
+        {
+            "key": "so_skilldata_babythrowerspeed_description",
+            "value": "让宝宝以狂热的速度四处抛扔脏衣服和尿布。"
+        },
+        {
+            "key": "so_skilldata_briefincomemultiplier_skillname",
+            "value": "真丝护理"
+        },
+        {
+            "key": "so_skilldata_briefincomemultiplier_description",
+            "value": "大幅提升洗净内衣的现金收益。"
+        },
+        {
+            "key": "so_skilldata_catapultspeed_skillname",
+            "value": "弹射器超频"
+        },
+        {
+            "key": "so_skilldata_catapultspeed_description",
+            "value": "缩短装填延迟，让衣物以更快速度飞向目标。"
+        },
+        {
+            "key": "so_skilldata_crowpoopcount_skillname",
+            "value": "乌鸦帮"
+        },
+        {
+            "key": "so_skilldata_crowpoopcount_description",
+            "value": "吸引乌鸦在店上空盘旋。每升一级增加一只乌鸦！"
+        },
+        {
+            "key": "so_skilldata_crowpooppotency_skillname",
+            "value": "强力污渍"
+        },
+        {
+            "key": "so_skilldata_crowpooppotency_description",
+            "value": "乌鸦排泄物会更严重地弄脏衣物，带来更多洗衣液收益。"
+        },
+        {
+            "key": "so_skilldata_crowspeed_skillname",
+            "value": "极速消化"
+        },
+        {
+            "key": "so_skilldata_crowspeed_description",
+            "value": "乌鸦更频繁地弄脏店里的衣物。"
+        },
+        {
+            "key": "so_skilldata_directtomachine_skillname",
+            "value": "直达洗衣机"
+        },
+        {
+            "key": "so_skilldata_directtomachine_description",
+            "value": "收集的衣物跳过洗衣篮，直接飞入空闲洗衣机。"
+        },
+        {
+            "key": "so_skilldata_fanfly_skillname",
+            "value": "强风自动传送"
+        },
+        {
+            "key": "so_skilldata_fanfly_description",
+            "value": "衣物一烘干便由强风自动吹入收集区。"
+        },
+        {
+            "key": "so_skilldata_fanskill_skillname",
+            "value": "强力风扇"
+        },
+        {
+            "key": "so_skilldata_fanskill_description",
+            "value": "提高风扇转速，以创纪录的速度烘干湿衣物。"
+        },
+        {
+            "key": "so_skilldata_girlthrowspeed_skillname",
+            "value": "疾速抛投"
+        },
+        {
+            "key": "so_skilldata_girlthrowspeed_description",
+            "value": "让女助手以更快的速度向地面抛扔衣物。"
+        },
+        {
+            "key": "so_skilldata_grounddecay_skillname",
+            "value": "防消散保护"
+        },
+        {
+            "key": "so_skilldata_grounddecay_description",
+            "value": "延长衣物在地面留存的时间，防止过快消失。"
+        },
+        {
+            "key": "so_skilldata_gumfrequency_skillname",
+            "value": "连环吐泡泡糖"
+        },
+        {
+            "key": "so_skilldata_gumfrequency_description",
+            "value": "小孩们更快地嚼吹并吐出粘性泡泡糖。"
+        },
+        {
+            "key": "so_skilldata_gumpotency_skillname",
+            "value": "巨型泡泡糖"
+        },
+        {
+            "key": "so_skilldata_gumpotency_description",
+            "value": "更大的泡泡糖击中衣物时会大幅增加脏污值。"
+        },
+        {
+            "key": "so_skilldata_gumthrower_skillname",
+            "value": "捣蛋小队"
+        },
+        {
+            "key": "so_skilldata_gumthrower_description",
+            "value": "吸引小孩在地板上吐粘性泡泡糖。每升一级增加一人！"
+        },
+        {
+            "key": "so_skilldata_hatmultiplier_skillname",
+            "value": "礼帽翻新"
+        },
+        {
+            "key": "so_skilldata_hatmultiplier_description",
+            "value": "大幅提升洗净帽子的现金收益。"
+        },
+        {
+            "key": "so_skilldata_incomemultiplier_skillname",
+            "value": "黄金泡沫"
+        },
+        {
+            "key": "so_skilldata_incomemultiplier_description",
+            "value": "使每次完成洗涤赚取的总现金成倍增加。"
+        },
+        {
+            "key": "so_skilldata_ironauto_skillname",
+            "value": "自动熨烫"
+        },
+        {
+            "key": "so_skilldata_ironauto_description",
+            "value": "空闲熨斗会自动滑向干净衣物进行熨烫。"
+        },
+        {
+            "key": "so_skilldata_ironingspeed_skillname",
+            "value": "急速熨烫"
+        },
+        {
+            "key": "so_skilldata_ironingspeed_description",
+            "value": "在5个等级内缩短熨烫时间，5级即可瞬间熨平！"
+        },
+        {
+            "key": "so_skilldata_ironquality_skillname",
+            "value": "精工熨烫"
+        },
+        {
+            "key": "so_skilldata_ironquality_description",
+            "value": "在5个等级内提升熨烫衣物的品质评分。"
+        },
+        {
+            "key": "so_skilldata_ironspeed_skillname",
+            "value": "轻巧熨斗"
+        },
+        {
+            "key": "so_skilldata_ironspeed_description",
+            "value": "降低阻力，让鼠标拖动熨斗滑行得更快。"
+        },
+        {
+            "key": "so_skilldata_laundryflyspeed_skillname",
+            "value": "疾风飞送"
+        },
+        {
+            "key": "so_skilldata_laundryflyspeed_description",
+            "value": "收集的衣物以更快的速度飞向洗衣篮或洗衣机。"
+        },
+        {
+            "key": "so_skilldata_laundrythrower_skillname",
+            "value": "衣物制造机"
+        },
+        {
+            "key": "so_skilldata_laundrythrower_description",
+            "value": "建造最多3台机器，源源不断地向地面发射脏衣服。"
+        },
+        {
+            "key": "so_skilldata_laundrythrowerdirtiness_skillname",
+            "value": "重污染色器"
+        },
+        {
+            "key": "so_skilldata_laundrythrowerdirtiness_description",
+            "value": "让制造出的衣物更脏，清洗时产出更多洗衣液。"
+        },
+        {
+            "key": "so_skilldata_laundrythrowerinterval_skillname",
+            "value": "极速产出"
+        },
+        {
+            "key": "so_skilldata_laundrythrowerinterval_description",
+            "value": "提升制造机发射频率，让脏衣服更快堆积。"
+        },
+        {
+            "key": "so_skilldata_machinearmor_skillname",
+            "value": "加固零件"
+        },
+        {
+            "key": "so_skilldata_machinearmor_description",
+            "value": "每级降低20%故障率，5级时洗衣机永不损坏！"
+        },
+        {
+            "key": "so_skilldata_machineclone_skillname",
+            "value": "双倍洗衣机"
+        },
+        {
+            "key": "so_skilldata_machineclone_description",
+            "value": "解锁一台额外的洗衣机，使洗涤吞吐量翻倍。"
+        },
+        {
+            "key": "so_skilldata_machinespeed_skillname",
+            "value": "涡轮快洗"
+        },
+        {
+            "key": "so_skilldata_machinespeed_description",
+            "value": "大幅缩短洗涤时间，满级时如喷气引擎般飞速运转！"
+        },
+        {
+            "key": "so_skilldata_magnet_skillname",
+            "value": "衣物磁铁"
+        },
+        {
+            "key": "so_skilldata_magnet_description",
+            "value": "自动将附近的脏衣服吸附到鼠标光标处。"
+        },
+        {
+            "key": "so_skilldata_maxgroundlimit_skillname",
+            "value": "地面扩容"
+        },
+        {
+            "key": "so_skilldata_maxgroundlimit_description",
+            "value": "将地面容量扩展至1,000件，确保工人永不停歇。"
+        },
+        {
+            "key": "so_skilldata_moneytshirtchance_skillname",
+            "value": "店铺效率提升"
+        },
+        {
+            "key": "so_skilldata_moneytshirtchance_description",
+            "value": "提升洗衣店整体运营效率。"
+        },
+        {
+            "key": "so_skilldata_packagingmachinespeed_skillname",
+            "value": "极速打包"
+        },
+        {
+            "key": "so_skilldata_packagingmachinespeed_description",
+            "value": "加快打包线的接收、压制与出箱速度。"
+        },
+        {
+            "key": "so_skilldata_pantincomemultiplier_skillname",
+            "value": "牛仔精洗"
+        },
+        {
+            "key": "so_skilldata_pantincomemultiplier_description",
+            "value": "大幅提升洗净裤子的现金收益。"
+        },
+        {
+            "key": "so_skilldata_pillowincomemultiplier_skillname",
+            "value": "蓬松枕头护理"
+        },
+        {
+            "key": "so_skilldata_pillowincomemultiplier_description",
+            "value": "大幅提升洗净枕头的现金收益。"
+        },
+        {
+            "key": "so_skilldata_robotcleaning_skillname",
+            "value": "拖地模块"
+        },
+        {
+            "key": "so_skilldata_robotcleaning_description",
+            "value": "没有衣物可收集时，机器人会主动清理地面水渍。"
+        },
+        {
+            "key": "so_skilldata_shortincomemultiplier_1_skillname",
+            "value": "裙装护理"
+        },
+        {
+            "key": "so_skilldata_shortincomemultiplier_1_description",
+            "value": "大幅提升洗净裙子的现金收益。"
+        },
+        {
+            "key": "so_skilldata_shortincomemultiplier_skillname",
+            "value": "短裤护理"
+        },
+        {
+            "key": "so_skilldata_shortincomemultiplier_description",
+            "value": "大幅提升洗净短裤的现金收益。"
+        },
+        {
+            "key": "so_skilldata_skill_critcash_skillname",
+            "value": "双倍暴击"
+        },
+        {
+            "key": "so_skilldata_skill_critcash_description",
+            "value": "收集或清洗衣物时有几率获得双倍现金。"
+        },
+        {
+            "key": "so_skilldata_skill_instantwash_skillname",
+            "value": "瞬间洗涤"
+        },
+        {
+            "key": "so_skilldata_skill_instantwash_description",
+            "value": "使洗衣机有几率瞬间完成洗涤循环。"
+        },
+        {
+            "key": "so_skilldata_socksmultiplier_skillname",
+            "value": "袜品护理"
+        },
+        {
+            "key": "so_skilldata_socksmultiplier_description",
+            "value": "大幅提升洗净袜子的现金收益。"
+        },
+        {
+            "key": "so_skilldata_tigerpostincomemultiplier_skillname",
+            "value": "珍稀毛皮护理"
+        },
+        {
+            "key": "so_skilldata_tigerpostincomemultiplier_description",
+            "value": "让稀有虎皮的现金收益大幅飙升。"
+        },
+        {
+            "key": "so_skilldata_tigerthrowspeed_skillname",
+            "value": "野性本能"
+        },
+        {
+            "key": "so_skilldata_tigerthrowspeed_description",
+            "value": "让老虎更频繁地掉落稀有虎皮。"
+        },
+        {
+            "key": "so_skilldata_transfermachinecapacity_skillname",
+            "value": "大容量储料斗"
+        },
+        {
+            "key": "so_skilldata_transfermachinecapacity_description",
+            "value": "扩大传输储料斗容量，防止高峰期堵塞。"
+        },
+        {
+            "key": "so_skilldata_transfermachinespeed_skillname",
+            "value": "高速传输管道"
+        },
+        {
+            "key": "so_skilldata_transfermachinespeed_description",
+            "value": "大幅提升衣物在传输管道中的输送速度。"
+        },
+        {
+            "key": "so_skilldata_truckspeed_skillname",
+            "value": "特快货车"
+        },
+        {
+            "key": "so_skilldata_truckspeed_description",
+            "value": "最高提升货车80%速度并大幅减少装卸等待时间。"
+        },
+        {
+            "key": "so_skilldata_trucpayoutquality_skillname",
+            "value": "高额货运合同"
+        },
+        {
+            "key": "so_skilldata_trucpayoutquality_description",
+            "value": "在5个等级内逐步减免运费扣成，最大化货车交付收益。"
+        },
+        {
+            "key": "so_skilldata_tshirtmultiplier_skillname",
+            "value": "T恤护理"
+        },
+        {
+            "key": "so_skilldata_tshirtmultiplier_description",
+            "value": "大幅提升洗净T恤的现金收益。"
+        },
+        {
+            "key": "so_skilldata_washingmachineupgrade_skillname",
+            "value": "超大容量滚筒"
+        },
+        {
+            "key": "so_skilldata_washingmachineupgrade_description",
+            "value": "将单次洗涤容量从5件扩展至最多150件。"
+        },
+        {
+            "key": "so_skilldata_workerthrowspeed_skillname",
+            "value": "工人干劲"
+        },
+        {
+            "key": "so_skilldata_workerthrowspeed_description",
+            "value": "大幅提升工人的抛扔速度。"
+        },
+        {
+            "key": "code_basketmanager",
+            "value": "{0}/{1}"
+        },
+        {
+            "key": "code_dryerroommanager",
+            "value": "烘干库存: {0}"
+        },
+        {
+            "key": "code_floordirtmanager",
+            "value": "脏污: {0}%"
+        },
+        {
+            "key": "code_gamemanagerui",
+            "value": "{0:00}:{1:00}:{2:00}"
+        },
+        {
+            "key": "code_gamemanagerui_2",
+            "value": "{0:00}:{1:00}"
+        },
+        {
+            "key": "code_gamemanagerui_3",
+            "value": "${0}"
+        },
+        {
+            "key": "code_gamemanagerui_4",
+            "value": "{0}"
+        },
+        {
+            "key": "code_gamemanagerui_5",
+            "value": "已收集: {0}"
+        },
+        {
+            "key": "code_gamemanagerui_6",
+            "value": "经验: {0}"
+        },
+        {
+            "key": "code_gamemanagerui_7",
+            "value": "${0}"
+        },
+        {
+            "key": "code_gamemanagerui_8",
+            "value": "已全解锁！"
+        },
+        {
+            "key": "code_gamemanagerui_9",
+            "value": "满级"
+        },
+        {
+            "key": "code_gamemanagerui_10",
+            "value": "未解锁"
+        },
+        {
+            "key": "code_gamemanagerui_11",
+            "value": "房间未解锁"
+        },
+        {
+            "key": "code_gamemanagerui_12",
+            "value": "已拥有"
+        },
+        {
+            "key": "code_gamemanagerui_13",
+            "value": "新解锁！\n{0}"
+        },
+        {
+            "key": "code_gamemanagerui_14",
+            "value": "需要\n${0}"
+        },
+        {
+            "key": "code_goldenlaundrymanager",
+            "value": "狂热时刻！ {0:F1}秒"
+        },
+        {
+            "key": "code_machinesequentialupgrade",
+            "value": "<b>洗衣机</b>\n<color=yellow>已满级！</color>"
+        },
+        {
+            "key": "code_machinesequentialupgrade_2",
+            "value": "<b>{0}</b>\n<color=yellow>特殊</color>\n<color=green>${1}</color>"
+        },
+        {
+            "key": "code_machinesequentialupgrade_3",
+            "value": "<b>{0}</b>\nLv {1}/{2}\n<color=green>${3}</color>"
+        },
+        {
+            "key": "code_machinesequentialupgrade_4",
+            "value": "<b>{0}</b>\n<color=red>资金不足！</color>\n<color=red>${1}</color>"
+        },
+        {
+            "key": "code_newlaundrybutton",
+            "value": "所有衣物\n<color=yellow>已解锁！</color>"
+        },
+        {
+            "key": "code_newlaundrybutton_2",
+            "value": "解锁: <b>{0}</b>\n<color=green>${1}</color>"
+        },
+        {
+            "key": "code_newlaundrybutton_3",
+            "value": "<color=green>已解锁！</color>\n<b>{0}</b>"
+        },
+        {
+            "key": "code_newlaundrybutton_4",
+            "value": "需要\n<color=white>${0}</color>"
+        },
+        {
+            "key": "code_packagingmachine",
+            "value": "{0} (未解锁)"
+        },
+        {
+            "key": "code_packagingmachine_2",
+            "value": "{0}/{1} (已满)"
+        },
+        {
+            "key": "code_randomupgrade",
+            "value": "全部满级！"
+        },
+        {
+            "key": "code_randomupgrade_2",
+            "value": "{0} +1"
+        },
+        {
+            "key": "code_roomunlockzone",
+            "value": "<color=#FF5252>{0}</color>\n{1}"
+        },
+        {
+            "key": "code_washingmachine",
+            "value": "<color=yellow>完成！</color>"
+        },
+        {
+            "key": "code_washingmachine_2",
+            "value": "{0:F1}秒"
+        },
+        {
+            "key": "code_washingmachine_3",
+            "value": "<color=red>损坏</color>"
+        },
+        {
+            "key": "code_skilltreegraphtooltip1",
+            "value": "等级 {0}/{1}"
+        },
+        {
+            "key": "code_skilltreegraphtooltip1_2",
+            "value": "<color=#00FF66>已满级</color>"
+        },
+        {
+            "key": "code_skilltreegraphtooltip1_3",
+            "value": "<color=#FF3333>请先解锁 {0}！</color>"
+        },
+        {
+            "key": "code_skilltreegraphtooltip1_4",
+            "value": "<color=#FF3333>未解锁</color>"
+        },
+        {
+            "key": "code_skilltreegraphtooltip1_5",
+            "value": "<color={0}>{1}</color>"
+        },
+        {
+            "key": "ui_quest_claim",
+            "value": "领取！"
+        },
+        {
+            "key": "popup_dried",
+            "value": "已烘干！"
+        },
+        {
+            "key": "popup_instant_wash",
+            "value": "瞬间完成！"
+        },
+        {
+            "key": "popup_detergent",
+            "value": "+{0} 洗衣液"
+        },
+        {
+            "key": "room_unlock_first",
+            "value": "请先解锁 {0}"
+        },
+        {
+            "key": "room_cond_machines",
+            "value": "洗衣机: {0}/{1}"
+        },
+        {
+            "key": "room_cond_workers",
+            "value": "员工: {0}/{1}"
+        },
+        {
+            "key": "room_cond_skills",
+            "value": "技能: {0}/{1}"
+        },
+        {
+            "key": "room_cond_washed",
+            "value": "已清洗: {0}/{1}"
+        }
+    ]
+}

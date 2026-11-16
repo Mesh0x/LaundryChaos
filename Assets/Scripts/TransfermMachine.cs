@@ -44,7 +44,6 @@ public class WallTransferMachine : MonoBehaviour
     private ParticleSystem _burstSmokePS;
     private ParticleSystem _idleSteamPS;
 
-    // Slottan enjekte edilen profil ve mancınık hedefi
     private TransferMachineProfile _currentProfile;
     private CatapultManager _assignedCatapultGroup;
 
@@ -197,9 +196,6 @@ public class WallTransferMachine : MonoBehaviour
         return _intervalWait;
     }
 
-    /// <summary>
-    /// Mancınık yöneticisini çözer (Doğrudan atanmışsa onu alır, yoksa kanal adından bulur, o da yoksa sahnede arar)
-    /// </summary>
     private CatapultManager ResolveTargetCatapult()
     {
         if (_assignedCatapultGroup != null) return _assignedCatapultGroup;
@@ -209,7 +205,6 @@ public class WallTransferMachine : MonoBehaviour
         CatapultManager fromChannel = CatapultManager.GetByChannel(targetChannel);
         if (fromChannel != null) return fromChannel;
 
-        // Fallback: Sahnede bu kanala sahip yöneticiyi doğrudan tara
         var allManagers = FindObjectsByType<CatapultManager>(FindObjectsSortMode.None);
         for (int i = 0; i < allManagers.Length; i++)
         {
@@ -223,7 +218,7 @@ public class WallTransferMachine : MonoBehaviour
         return CatapultManager.Instance;
     }
 
-   private IEnumerator SingleItemProcessRoutine()
+    private IEnumerator SingleItemProcessRoutine()
     {
         _isProcessing = true;
 
@@ -243,7 +238,6 @@ public class WallTransferMachine : MonoBehaviour
             TriggerMechanicalRecoil();
             if (_burstSmokePS != null) _burstSmokePS.Play();
 
-            // EMNİYET KONTROLÜ: Doğrudan mancınık atanmışsa VEYA profilde feedDirectlyToCatapult açıksa mancınık ara!
             CatapultManager targetCatapult = ResolveTargetCatapult();
             bool hasValidCatapultTarget = targetCatapult != null;
             bool profileWantsCatapult = (_currentProfile == null || _currentProfile.feedDirectlyToCatapult);
@@ -343,6 +337,7 @@ public class WallTransferMachine : MonoBehaviour
         _burstSmokePS.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
         ParticleSystemRenderer burstRend = burstObj.GetComponent<ParticleSystemRenderer>();
         burstRend.sharedMaterial = smoothParticleMat;
+        burstRend.sortingLayerName = "Fx";
         burstRend.sortingOrder = 500;
         var bMain = _burstSmokePS.main;
         bMain.playOnAwake = false; bMain.loop = false; bMain.duration = 0.2f;
@@ -371,7 +366,9 @@ public class WallTransferMachine : MonoBehaviour
         _idleSteamPS = idleObj.AddComponent<ParticleSystem>();
         _idleSteamPS.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
         ParticleSystemRenderer idleRend = idleObj.GetComponent<ParticleSystemRenderer>();
-        idleRend.sharedMaterial = smoothParticleMat; idleRend.sortingOrder = 499;
+        idleRend.sharedMaterial = smoothParticleMat;
+        idleRend.sortingLayerName = "Fx";
+        idleRend.sortingOrder = 499;
         var iMain = _idleSteamPS.main;
         iMain.playOnAwake = false; iMain.loop = true; iMain.startLifetime = new ParticleSystem.MinMaxCurve(0.6f, 1.0f);
         iMain.startSpeed = new ParticleSystem.MinMaxCurve(0.5f, 1.0f);
