@@ -55,12 +55,16 @@ public class GameManager : MonoBehaviour
     {
         totalPlayTime += Time.deltaTime;
 
+#if UNITY_EDITOR
         if (Input.GetKeyDown(KeyCode.Backspace))
         {
             AddCheatResources();
         }
+#endif
     }
 
+#if UNITY_EDITOR
+    [ContextMenu("Hile: Para ve Deterjanı Maksimum Yap")]
     private void AddCheatResources()
     {
         currentCash = int.MaxValue;
@@ -73,6 +77,7 @@ public class GameManager : MonoBehaviour
 
         Debug.Log("<color=green>[CHEAT]</color> Para ve Deterjan maksimum sınıra (int.MaxValue) ayarlandı!");
     }
+#endif
 
     public void AddDetergent(int amount)
     {

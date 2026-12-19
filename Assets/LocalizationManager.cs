@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public enum GameLanguage
 {
@@ -12,6 +13,7 @@ public enum GameLanguage
     ChineseSimplified
 }
 
+[DefaultExecutionOrder(-100)]
 public class LocalizationManager : MonoBehaviour
 {
     public static LocalizationManager Instance { get; private set; }
@@ -54,6 +56,26 @@ public class LocalizationManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
+    }
+
+    private void OnEnable()
+    {
+        SceneManager.sceneLoaded += HandleSceneLoaded;
+    }
+
+    private void OnDisable()
+    {
+        SceneManager.sceneLoaded -= HandleSceneLoaded;
+    }
+
+    private void Start()
+    {
+        OnLanguageChanged?.Invoke();
+    }
+
+    private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        OnLanguageChanged?.Invoke();
     }
 
     private void InitializeLanguage()

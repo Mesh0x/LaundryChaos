@@ -1,0 +1,1570 @@
+fileFormatVersion: 2
+guid: 730be3cd388e8ba42800bc1daf016de0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1654926626484608931
+    second: QuestImgs3_0
+  - first:
+      213: -3438130972125830525
+    second: QuestImgs3_1
+  - first:
+      213: 873144959878379462
+    second: QuestImgs3_2
+  - first:
+      213: -5224655514551492931
+    second: QuestImgs3_3
+  - first:
+      213: -6257350477375577042
+    second: QuestImgs3_4
+  - first:
+      213: -7381478230871778081
+    second: QuestImgs3_5
+  - first:
+      213: -8937853627562240405
+    second: QuestImgs3_6
+  - first:
+      213: 5124329836934601192
+    second: QuestImgs3_7
+  - first:
+      213: 6985850381991546496
+    second: QuestImgs3_8
+  - first:
+      213: 6315456135069589430
+    second: QuestImgs3_9
+  - first:
+      213: 8207119512165615671
+    second: QuestImgs3_10
+  - first:
+      213: -307740060217843123
+    second: QuestImgs3_11
+  - first:
+      213: 3720141433727159008
+    second: QuestImgs3_12
+  - first:
+      213: -8178871461060679166
+    second: QuestImgs3_13
+  - first:
+      213: -653183717406418601
+    second: QuestImgs3_14
+  - first:
+      213: 2994769996887332313
+    second: QuestImgs3_15
+  - first:
+      213: 310268440819541956
+    second: QuestImgs3_16
+  - first:
+      213: 6671404010333136949
+    second: QuestImgs3_17
+  - first:
+      213: -7808423210814437600
+    second: QuestImgs3_18
+  - first:
+      213: -762415223806867778
+    second: QuestImgs3_19
+  - first:
+      213: -649551286762862103
+    second: QuestImgs3_20
+  - first:
+      213: 3722191287278569014
+    second: QuestImgs3_21
+  - first:
+      213: -6509687947152202165
+    second: QuestImgs3_22
+  - first:
+      213: -6226338917535803392
+    second: QuestImgs3_23
+  - first:
+      213: -8457639101672268039
+    second: QuestImgs3_24
+  - first:
+      213: -2997272367332855611
+    second: QuestImgs3_25
+  - first:
+      213: -4403562303999304794
+    second: QuestImgs3_26
+  - first:
+      213: -9049700859585938147
+    second: QuestImgs3_27
+  - first:
+      213: -8046815560270022043
+    second: QuestImgs3_28
+  - first:
+      213: -9055220267183218500
+    second: QuestImgs3_29
+  - first:
+      213: -5950783599358278153
+    second: QuestImgs3_30
+  - first:
+      213: 3563788997773448280
+    second: QuestImgs3_31
+  - first:
+      213: 8705153665649498896
+    second: QuestImgs3_32
+  - first:
+      213: -8984680491789774603
+    second: QuestImgs3_33
+  - first:
+      213: -1795741026655157211
+    second: QuestImgs3_34
+  - first:
+      213: -3611412518596488391
+    second: QuestImgs3_35
+  - first:
+      213: -785684134946082457
+    second: QuestImgs3_36
+  - first:
+      213: -1196894136759137751
+    second: QuestImgs3_37
+  - first:
+      213: -5553767293867533055
+    second: QuestImgs3_38
+  - first:
+      213: 8018709575613998278
+    second: QuestImgs3_39
+  - first:
+      213: 8699217959130070997
+    second: QuestImgs3_40
+  - first:
+      213: -8467736869744966411
+    second: QuestImgs3_41
+  - first:
+      213: 8536945309166229434
+    second: QuestImgs3_42
+  - first:
+      213: -352551559222223427
+    second: QuestImgs3_43
+  - first:
+      213: 843608334600219141
+    second: QuestImgs3_44
+  - first:
+      213: 4376329614093549561
+    second: QuestImgs3_45
+  - first:
+      213: -2171930368093540246
+    second: QuestImgs3_46
+  - first:
+      213: 2500892234988186149
+    second: QuestImgs3_47
+  - first:
+      213: 4463556106985306188
+    second: QuestImgs3_48
+  - first:
+      213: -1803285333815093908
+    second: QuestImgs3_49
+  - first:
+      213: 4045411583034602526
+    second: QuestImgs3_50
+  - first:
+      213: -2376995964603353356
+    second: QuestImgs3_51
+  - first:
+      213: -4153476006934914798
+    second: QuestImgs3_52
+  - first:
+      213: -6424913092137701368
+    second: QuestImgs3_53
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: QuestImgs3_0
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 823
+        width: 90
+        height: 88
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d50ac0b50058809e0800000000000000
+      internalID: -1654926626484608931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_1
+      rect:
+        serializedVersion: 2
+        x: 827
+        y: 823
+        width: 78
+        height: 83
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 382eb2bc81e4940d0800000000000000
+      internalID: -3438130972125830525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_2
+      rect:
+        serializedVersion: 2
+        x: 908
+        y: 823
+        width: 92
+        height: 90
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c739f207b80e1c00800000000000000
+      internalID: 873144959878379462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_3
+      rect:
+        serializedVersion: 2
+        x: 1011
+        y: 824
+        width: 83
+        height: 76
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbe5f5dad7b4e77b0800000000000000
+      internalID: -5224655514551492931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_4
+      rect:
+        serializedVersion: 2
+        x: 1066
+        y: 886
+        width: 19
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2468e8c4ec6929a0800000000000000
+      internalID: -6257350477375577042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_5
+      rect:
+        serializedVersion: 2
+        x: 1079
+        y: 875
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdcdb9368a8bf8990800000000000000
+      internalID: -7381478230871778081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_6
+      rect:
+        serializedVersion: 2
+        x: 1110
+        y: 824
+        width: 79
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6657b20b7d56f380800000000000000
+      internalID: -8937853627562240405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_7
+      rect:
+        serializedVersion: 2
+        x: 730
+        y: 724
+        width: 68
+        height: 83
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e91c6a36d64d1740800000000000000
+      internalID: 5124329836934601192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_8
+      rect:
+        serializedVersion: 2
+        x: 823
+        y: 724
+        width: 72
+        height: 83
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08e02a8e8e9b2f060800000000000000
+      internalID: 6985850381991546496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_9
+      rect:
+        serializedVersion: 2
+        x: 904
+        y: 720
+        width: 101
+        height: 87
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bf5265e4e105a750800000000000000
+      internalID: 6315456135069589430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_10
+      rect:
+        serializedVersion: 2
+        x: 1010
+        y: 724
+        width: 86
+        height: 80
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7380fcf86bb85e170800000000000000
+      internalID: 8207119512165615671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_11
+      rect:
+        serializedVersion: 2
+        x: 1110
+        y: 720
+        width: 83
+        height: 74
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d42ee83bb00babbf0800000000000000
+      internalID: -307740060217843123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_12
+      rect:
+        serializedVersion: 2
+        x: 1165
+        y: 785
+        width: 21
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ea058f7ce890a330800000000000000
+      internalID: 3720141433727159008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_13
+      rect:
+        serializedVersion: 2
+        x: 1076
+        y: 756
+        width: 20
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20ae5eb5dbfce7e80800000000000000
+      internalID: -8178871461060679166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_14
+      rect:
+        serializedVersion: 2
+        x: 723
+        y: 625
+        width: 91
+        height: 75
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 759dbe6aedc6fe6f0800000000000000
+      internalID: -653183717406418601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_15
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 678
+        width: 28
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d59778f17f8f8920800000000000000
+      internalID: 2994769996887332313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_16
+      rect:
+        serializedVersion: 2
+        x: 819
+        y: 622
+        width: 76
+        height: 87
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c72018c08b4e4400800000000000000
+      internalID: 310268440819541956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_17
+      rect:
+        serializedVersion: 2
+        x: 909
+        y: 625
+        width: 48
+        height: 63
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 538e50dc996959c50800000000000000
+      internalID: 6671404010333136949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_18
+      rect:
+        serializedVersion: 2
+        x: 956
+        y: 625
+        width: 47
+        height: 88
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0278d77e578e2a390800000000000000
+      internalID: -7808423210814437600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_19
+      rect:
+        serializedVersion: 2
+        x: 1016
+        y: 618
+        width: 83
+        height: 79
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb644a5b46b5b65f0800000000000000
+      internalID: -762415223806867778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_20
+      rect:
+        serializedVersion: 2
+        x: 1105
+        y: 618
+        width: 88
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e90a11db845cf6f0800000000000000
+      internalID: -649551286762862103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_21
+      rect:
+        serializedVersion: 2
+        x: 722
+        y: 514
+        width: 86
+        height: 94
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6360b483141e7a330800000000000000
+      internalID: 3722191287278569014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_22
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 514
+        width: 87
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b46e9574d41f8a5a0800000000000000
+      internalID: -6509687947152202165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_23
+      rect:
+        serializedVersion: 2
+        x: 907
+        y: 513
+        width: 97
+        height: 90
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00896193eb99799a0800000000000000
+      internalID: -6226338917535803392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_24
+      rect:
+        serializedVersion: 2
+        x: 954
+        y: 586
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fede5a2c0e60aa80800000000000000
+      internalID: -8457639101672268039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_25
+      rect:
+        serializedVersion: 2
+        x: 1012
+        y: 513
+        width: 89
+        height: 81
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c0f70289ac8766d0800000000000000
+      internalID: -2997272367332855611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_26
+      rect:
+        serializedVersion: 2
+        x: 1112
+        y: 514
+        width: 85
+        height: 87
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ab12d36a6763e2c0800000000000000
+      internalID: -4403562303999304794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_27
+      rect:
+        serializedVersion: 2
+        x: 733
+        y: 421
+        width: 73
+        height: 81
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1d35dcf301096280800000000000000
+      internalID: -9049700859585938147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_28
+      rect:
+        serializedVersion: 2
+        x: 817
+        y: 419
+        width: 92
+        height: 73
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56af40db1e7f35090800000000000000
+      internalID: -8046815560270022043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_29
+      rect:
+        serializedVersion: 2
+        x: 926
+        y: 419
+        width: 74
+        height: 84
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb060a3c425655280800000000000000
+      internalID: -9055220267183218500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_30
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 419
+        width: 85
+        height: 83
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f5870158d19a6da0800000000000000
+      internalID: -5950783599358278153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_31
+      rect:
+        serializedVersion: 2
+        x: 1108
+        y: 424
+        width: 78
+        height: 67
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8545bb2363f157130800000000000000
+      internalID: 3563788997773448280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_32
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 484
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01b5a34132beec870800000000000000
+      internalID: 8705153665649498896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_33
+      rect:
+        serializedVersion: 2
+        x: 730
+        y: 354
+        width: 77
+        height: 65
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f01d7212b0005380800000000000000
+      internalID: -8984680491789774603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_34
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 355
+        width: 93
+        height: 60
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 524cf9dec0f3417e0800000000000000
+      internalID: -1795741026655157211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_35
+      rect:
+        serializedVersion: 2
+        x: 917
+        y: 356
+        width: 80
+        height: 60
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93358abc27fa1edc0800000000000000
+      internalID: -3611412518596488391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_36
+      rect:
+        serializedVersion: 2
+        x: 980
+        y: 390
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 761f0e62170b815f0800000000000000
+      internalID: -785684134946082457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_37
+      rect:
+        serializedVersion: 2
+        x: 1011
+        y: 354
+        width: 82
+        height: 56
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92a49b0cf17c36fe0800000000000000
+      internalID: -1196894136759137751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_38
+      rect:
+        serializedVersion: 2
+        x: 1074
+        y: 397
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10dd7d3421e0de2b0800000000000000
+      internalID: -5553767293867533055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_39
+      rect:
+        serializedVersion: 2
+        x: 1079
+        y: 390
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c4ee73cfdd284f60800000000000000
+      internalID: 8018709575613998278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_40
+      rect:
+        serializedVersion: 2
+        x: 1107
+        y: 354
+        width: 84
+        height: 68
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5df75a5b4a4d9b870800000000000000
+      internalID: 8699217959130070997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_41
+      rect:
+        serializedVersion: 2
+        x: 726
+        y: 296
+        width: 85
+        height: 51
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f48f535e2e8c7a80800000000000000
+      internalID: -8467736869744966411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_42
+      rect:
+        serializedVersion: 2
+        x: 827
+        y: 295
+        width: 79
+        height: 52
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab75acb2782597670800000000000000
+      internalID: 8536945309166229434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_43
+      rect:
+        serializedVersion: 2
+        x: 1007
+        y: 295
+        width: 92
+        height: 55
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbd9c8b893c7b1bf0800000000000000
+      internalID: -352551559222223427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_44
+      rect:
+        serializedVersion: 2
+        x: 1110
+        y: 294
+        width: 86
+        height: 56
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50aa7698f4915bb00800000000000000
+      internalID: 843608334600219141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_45
+      rect:
+        serializedVersion: 2
+        x: 739
+        y: 235
+        width: 95
+        height: 55
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ff7114e898dbbc30800000000000000
+      internalID: 4376329614093549561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_46
+      rect:
+        serializedVersion: 2
+        x: 846
+        y: 232
+        width: 98
+        height: 58
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a60b6ec66d0cbd1e0800000000000000
+      internalID: -2171930368093540246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_47
+      rect:
+        serializedVersion: 2
+        x: 955
+        y: 231
+        width: 95
+        height: 59
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52ae008cc34f4b220800000000000000
+      internalID: 2500892234988186149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_48
+      rect:
+        serializedVersion: 2
+        x: 1066
+        y: 229
+        width: 116
+        height: 61
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4872ef51acb1fd30800000000000000
+      internalID: 4463556106985306188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_49
+      rect:
+        serializedVersion: 2
+        x: 758
+        y: 166
+        width: 97
+        height: 60
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6597490b8179f6e0800000000000000
+      internalID: -1803285333815093908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_50
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 181
+        width: 30
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e143709b660342830800000000000000
+      internalID: 4045411583034602526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_51
+      rect:
+        serializedVersion: 2
+        x: 904
+        y: 169
+        width: 89
+        height: 52
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f6b74993c6330fd0800000000000000
+      internalID: -2376995964603353356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_52
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 181
+        width: 31
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2195987e393eb56c0800000000000000
+      internalID: -4153476006934914798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_53
+      rect:
+        serializedVersion: 2
+        x: 1051
+        y: 166
+        width: 85
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8003066559f16d6a0800000000000000
+      internalID: -6424913092137701368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: QuestImgs3_54
+      rect:
+        serializedVersion: 2
+        x: 915
+        y: 295
+        width: 83
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f161d7d6a6e5420438250c95967e12ee
+      internalID: -1314039673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 141787e54e4d38b4785b10c5b5873486
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      QuestImgs3_0: -1654926626484608931
+      QuestImgs3_1: -3438130972125830525
+      QuestImgs3_10: 8207119512165615671
+      QuestImgs3_11: -307740060217843123
+      QuestImgs3_12: 3720141433727159008
+      QuestImgs3_13: -8178871461060679166
+      QuestImgs3_14: -653183717406418601
+      QuestImgs3_15: 2994769996887332313
+      QuestImgs3_16: 310268440819541956
+      QuestImgs3_17: 6671404010333136949
+      QuestImgs3_18: -7808423210814437600
+      QuestImgs3_19: -762415223806867778
+      QuestImgs3_2: 873144959878379462
+      QuestImgs3_20: -649551286762862103
+      QuestImgs3_21: 3722191287278569014
+      QuestImgs3_22: -6509687947152202165
+      QuestImgs3_23: -6226338917535803392
+      QuestImgs3_24: -8457639101672268039
+      QuestImgs3_25: -2997272367332855611
+      QuestImgs3_26: -4403562303999304794
+      QuestImgs3_27: -9049700859585938147
+      QuestImgs3_28: -8046815560270022043
+      QuestImgs3_29: -9055220267183218500
+      QuestImgs3_3: -5224655514551492931
+      QuestImgs3_30: -5950783599358278153
+      QuestImgs3_31: 3563788997773448280
+      QuestImgs3_32: 8705153665649498896
+      QuestImgs3_33: -8984680491789774603
+      QuestImgs3_34: -1795741026655157211
+      QuestImgs3_35: -3611412518596488391
+      QuestImgs3_36: -785684134946082457
+      QuestImgs3_37: -1196894136759137751
+      QuestImgs3_38: -5553767293867533055
+      QuestImgs3_39: 8018709575613998278
+      QuestImgs3_4: -6257350477375577042
+      QuestImgs3_40: 8699217959130070997
+      QuestImgs3_41: -8467736869744966411
+      QuestImgs3_42: 8536945309166229434
+      QuestImgs3_43: -352551559222223427
+      QuestImgs3_44: 843608334600219141
+      QuestImgs3_45: 4376329614093549561
+      QuestImgs3_46: -2171930368093540246
+      QuestImgs3_47: 2500892234988186149
+      QuestImgs3_48: 4463556106985306188
+      QuestImgs3_49: -1803285333815093908
+      QuestImgs3_5: -7381478230871778081
+      QuestImgs3_50: 4045411583034602526
+      QuestImgs3_51: -2376995964603353356
+      QuestImgs3_52: -4153476006934914798
+      QuestImgs3_53: -6424913092137701368
+      QuestImgs3_54: -1314039673
+      QuestImgs3_6: -8937853627562240405
+      QuestImgs3_7: 5124329836934601192
+      QuestImgs3_8: 6985850381991546496
+      QuestImgs3_9: 6315456135069589430
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

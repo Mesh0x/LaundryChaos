@@ -17,7 +17,7 @@ MonoBehaviour:
   skillName: Reinforced Storage Hopper
   description: Expands internal hopper storage capacity, preventing queue blockages
     during peak operational surges.
-  icon: {fileID: 0}
+  icon: {fileID: 7127106001713472531, guid: bba0aafdf2b3bd14fafdcba924e4bef1, type: 3}
   maxLevel: 10
   baseCost: 900
   costs: 84030000c904000072060000b1080000b80b0000b90f000018150000e81c0000ac26000058340000

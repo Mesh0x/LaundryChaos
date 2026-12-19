@@ -12,11 +12,15 @@ public class CargoTruckManager : MonoBehaviour
     [SerializeField] private bool isUnlockedByDefault = false;
     [SerializeField] private string saveKey = "CargoTruck_Purchased";
 
+    [Header("Oda Kilidi Şartı")]
+    [SerializeField] private RoomUnlockZone requiredRoom;
+
     [Header("Referanslar")]
     [SerializeField] private CargoTruck truck;
 
     private bool _isPurchased = false;
     public bool IsPurchased => _isPurchased;
+    public bool IsRequiredRoomUnlocked => requiredRoom == null || requiredRoom.IsUnlocked;
 
     private void Awake()
     {
@@ -41,8 +45,9 @@ public class CargoTruckManager : MonoBehaviour
 
     public bool CanBuy()
     {
+        bool roomUnlocked = IsRequiredRoomUnlocked;
         bool packagingUnlocked = PackagingManager.Instance != null && PackagingManager.Instance.IsUnlocked;
-        return packagingUnlocked && !_isPurchased && GameManager.Instance != null && GameManager.Instance.CurrentCash >= baseCost;
+        return roomUnlocked && packagingUnlocked && !_isPurchased && GameManager.Instance != null && GameManager.Instance.CurrentCash >= baseCost;
     }
 
     public bool TryBuyTruck()

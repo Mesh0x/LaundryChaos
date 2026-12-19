@@ -8,11 +8,11 @@ public class SceneTransitionManager : MonoBehaviour
     public static SceneTransitionManager Instance { get; private set; }
 
     [Header("Geçiş Hızı")]
-    [SerializeField] private float fadeDuration = 0.45f;
+    [SerializeField] private float fadeDuration = 0.25f;
 
     [Header("Açılış Isınma Süresi (Warmup)")]
     [Tooltip("Siyah perdenin arkasında havuzun ve sahnenin oturması için tanınan minimum bekleme (saniye)")]
-    [SerializeField] private float initialWarmupDelay = 1.2f;
+    [SerializeField] private float initialWarmupDelay = 0.15f;
 
     private CanvasGroup _fadeCanvasGroup;
     private bool _isTransitioning = false;
@@ -45,20 +45,7 @@ public class SceneTransitionManager : MonoBehaviour
 
     private IEnumerator InitialWarmupAndRevealRoutine()
     {
-        // 1. Minimum ısınma payı (Kritik Awake/Start çağrıları geçsin)
         yield return new WaitForSeconds(initialWarmupDelay);
-
-        // 2. LaundryPool aktif olarak prewarm yapıyorsa bitmesini bekle
-        float safetyTimeout = 3.0f;
-        float elapsed = 0f;
-        while (elapsed < safetyTimeout)
-        {
-            // Sahneye ilk düşen nesnelerin oturması için frame beklemesi
-            elapsed += Time.deltaTime;
-            yield return null;
-        }
-
-        // 3. Sistem hazır olduğunda siyah perdeyi kaldır
         yield return StartCoroutine(FadeRoutine(0f));
     }
 
@@ -89,7 +76,7 @@ public class SceneTransitionManager : MonoBehaviour
         }
 
         // Sahne mimarisi, pool ve botlar oturana kadar perde arkasında nefes al
-        yield return new WaitForSeconds(0.6f);
+        yield return new WaitForSeconds(0.25f);
 
         // 3. Açılma (Fade In)
         yield return StartCoroutine(FadeRoutine(0f));
@@ -109,7 +96,7 @@ public class SceneTransitionManager : MonoBehaviour
             yield return null;
         }
 
-        yield return new WaitForSeconds(0.6f);
+        yield return new WaitForSeconds(0.25f);
 
         yield return StartCoroutine(FadeRoutine(0f));
 

@@ -296,4 +296,27 @@ public class QuestUI : MonoBehaviour
         if (target != null)
             target.localScale = baseScale;
     }
+    #if UNITY_EDITOR
+    [ContextMenu("Eksik Tüm QuestObjectiveType Türlerini Listeye Ekle")]
+    private void PopulateAllObjectiveTypes()
+    {
+        var existing = new HashSet<QuestObjectiveType>();
+        for (int i = 0; i < typeVisuals.Count; i++)
+        {
+            if (typeVisuals[i] != null)
+                existing.Add(typeVisuals[i].objectiveType);
+        }
+
+        foreach (QuestObjectiveType val in Enum.GetValues(typeof(QuestObjectiveType)))
+        {
+            if (!existing.Contains(val))
+            {
+                typeVisuals.Add(new QuestTypeVisual { objectiveType = val });
+            }
+        }
+
+        UnityEditor.EditorUtility.SetDirty(this);
+        Debug.Log($"[QuestUI] Toplam {typeVisuals.Count} görev türü listeye eklendi!");
+    }
+#endif
 }

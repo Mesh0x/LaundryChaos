@@ -17,7 +17,7 @@ MonoBehaviour:
   skillName: High-Speed Pneumatic Tubes
   description: Overclocks pneumatic transfer tubes, drastically increasing item throughput
     to match end-game catapult speeds.
-  icon: {fileID: 0}
+  icon: {fileID: 7127106001713472531, guid: bba0aafdf2b3bd14fafdcba924e4bef1, type: 3}
   maxLevel: 10
   baseCost: 1200
   costs: b00400008b0600002e090000e40c0000f811000064190000282300003831000024450000e0600000
